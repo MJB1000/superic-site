@@ -55,7 +55,7 @@ Environment Variables.
 | `AGENTS.md` | Rules for anyone (human or AI) changing the code. |
 | `CONTEXT-DECISIONS.md` | Why things look the way they do, and what was rejected. |
 | `memory/` | Brand, tone, design-system and feature notes. |
-| `docs/` | Design plans and the original Lovable export record. |
+| `docs/` | Design plans and the original Lovable export record (`docs/lovable-export-2026-11-26.md`). |
 
 ## Newsletter signups
 
@@ -67,8 +67,9 @@ filter by form in Beehiiv. A hidden honeypot field drops bot submissions.
 
 ## Deploying to Vercel
 
-1. Import `MJB1000/superic-site` in Vercel. `vercel.json` sets bun, the build
-   and SPA rewrites — no other settings needed.
+1. The Vercel project `superic-site` is linked to this repo: pushes to `main`
+   deploy to production, other branches and PRs get preview URLs. `vercel.json`
+   sets bun, the build and SPA rewrites — no other settings needed.
 2. Add `BEEHIIV_API_KEY` under Environment Variables (Production and Preview).
 3. **Sanity CORS:** in sanity.io/manage → project `qs95bq7w` → API → CORS
    origins, add every origin the site is served from — the production domain,
