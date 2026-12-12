@@ -22,3 +22,11 @@ test("unknown deep links show the 404 page", async ({ page }) => {
   await page.goto("/v4-matrix");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/not found/i);
 });
+
+test("project screenshots served from public/projects load", async ({ page }) => {
+  await page.goto("/projects");
+  const img = page.locator('img[src="/projects/countdown-studio.png"]').first();
+  await img.scrollIntoViewIfNeeded();
+  await expect(img).toBeVisible();
+  expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+});

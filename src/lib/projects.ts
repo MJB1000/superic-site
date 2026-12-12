@@ -2,8 +2,6 @@
 // Add a high-resolution screenshot URL on each non-reserved project — these
 // render as the card cover. Place files in /public/projects/ or use a CDN.
 
-import countdownAsset from "@/assets/countdown-studio.png.asset.json";
-
 export interface ProjectItem {
   slug: string;
   name: string;
@@ -72,7 +70,7 @@ KNOWN LIMITS (TRUE OF EVERY EMAIL COUNTDOWN)
 Apple Mail Privacy Protection pre-fetches and caches images at delivery, freezing the timer at send time for those opens; a per-recipient cache-buster (&cb={{ person.id }}) stops Gmail's proxy sharing one frozen image across recipients. Outlook's Windows/Word engine shows only the first GIF frame — but that first frame is still the correct time at open, so it degrades to an accurate static number rather than breaking.`,
     tags: ["Vercel", "Node", "Canvas", "GIF", "Klaviyo"],
     demo: "https://countdown-timer-smoky-phi.vercel.app/",
-    screenshot: countdownAsset.url,
+    screenshot: "/projects/countdown-studio.png",
     date: "2026-06-25",
   },
 ];
