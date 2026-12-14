@@ -7,24 +7,24 @@ const homepageForms = [
   { source: "community", form: (page: Page) => page.locator("#community form"), button: "Join the lab" },
 ];
 
-test("forms go through /api/subscribe, never straight to Beehiiv", async ({ page }) => {
-  const beehiivCalls: string[] = [];
+test("forms go through /api/subscribe, never straight to Google", async ({ page }) => {
+  const directCalls: string[] = [];
   page.on("request", (req) => {
-    if (req.url().includes("beehiiv.com")) beehiivCalls.push(req.url());
+    if (req.url().includes("script.google.com")) directCalls.push(req.url());
   });
 
   await page.goto("/");
   const hero = page.locator("form").first();
   await hero.getByRole("textbox").fill("e2e@example.com");
 
-  // Real dev handler, no API key configured → 503 → friendly error, not a crash.
+  // Real dev handler, no sheet URL configured → 503 → friendly error, not a crash.
   const responsePromise = page.waitForResponse("**/api/subscribe");
   await hero.getByRole("button", { name: "Subscribe" }).click();
   const response = await responsePromise;
 
   expect(response.status()).toBe(503);
   await expect(hero.getByRole("alert")).toHaveText(/Something went wrong/);
-  expect(beehiivCalls).toEqual([]);
+  expect(directCalls).toEqual([]);
 });
 
 for (const { source, form, button } of homepageForms) {

@@ -12,7 +12,7 @@ Tone is direct, operator-driven ("Super Eye See (IC)"). Zero "AI" fluff.
 - [Design System](style/design-system.md) — Visual styling, colors, typography, and animations
 - [Tech Stack](tech/stack.md) — Core technologies and removed legacy systems
 - [Blog](features/blog.md) — Blog index and post layout logic
-- [Newsletter](features/newsletter.md) — Beehiiv integration and subscriber count copy
+- [Newsletter](features/newsletter.md) — Signup transport (Google Sheet) and subscriber count copy
 - [Good Reads](features/reads.md) — Configuration for curated essays on /reads
 - [Instagram](features/social.md) — /social page: Instagram reels/carousels as blog companions
 

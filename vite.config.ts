@@ -4,7 +4,7 @@ import path from "path";
 
 /**
  * Serves api/subscribe.ts at /api/subscribe during `bun run dev`, so signup
- * forms work locally exactly as they do on Vercel. Reads BEEHIIV_API_KEY etc.
+ * forms work locally exactly as they do on Vercel. Reads SIGNUP_SHEET_URL
  * from .env.local (never committed). Not used in production builds.
  */
 function devSubscribeApi(env: Record<string, string>): Plugin {

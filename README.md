@@ -4,7 +4,7 @@ An open AI lab for Australian e-commerce operators — builds, training waitlist
 community and field notes. Built in Melbourne.
 
 React 18 · Vite 5 · TypeScript · Tailwind CSS · shadcn/ui · Sanity CMS ·
-Beehiiv newsletter · hosted on Vercel.
+signups saved to a Google Sheet · hosted on Vercel.
 
 ## Quick start
 
@@ -12,20 +12,18 @@ Requires [bun](https://bun.sh) (`bun.lock` is the only lockfile).
 
 ```bash
 bun install
-cp .env.example .env.local   # then add your Beehiiv API key
+cp .env.example .env.local   # then add your signup sheet URL
 bun run dev                  # http://localhost:8080
 ```
 
-Without `BEEHIIV_API_KEY` the site runs normally; signup forms just show
+Without `SIGNUP_SHEET_URL` the site runs normally; signup forms just show
 "Something went wrong" because `/api/subscribe` answers 503.
 
 ## Environment variables
 
 | Name | Required | What it's for |
 | --- | --- | --- |
-| `BEEHIIV_API_KEY` | yes, for signups | Beehiiv → Settings → Integrations → API. Server-side only — never commit it. |
-| `BEEHIIV_PUBLICATION_ID` | no | Defaults to the SuperIC publication. |
-| `SITE_URL` | no | Sent to Beehiiv as `referring_site`. Defaults to `https://supereyesee.com`. |
+| `SIGNUP_SHEET_URL` | yes, for signups | The Google Apps Script web-app URL (`https://script.google.com/macros/s/…/exec`) — see [Newsletter signups](#newsletter-signups). Server-side only; treat it like a password and never commit it. |
 
 Locally they live in `.env.local` (git-ignored). On Vercel: Project → Settings →
 Environment Variables.
@@ -50,7 +48,8 @@ Environment Variables.
 | `src/lib/builds.ts` | Homepage "current experiments" cards (kept separate from `projects.ts`). |
 | `src/lib/projects.ts`, `tools.ts`, `config.ts`, `social.ts`, `now.ts` | Code-driven content. |
 | `src/lib/sanity.ts` | Sanity client, GROQ queries and content types. Blog posts come from Sanity. |
-| `api/subscribe.ts` | The only server code: Beehiiv signups for every form. |
+| `api/subscribe.ts` | The only server code: saves signups from every form to the Google Sheet. |
+| `google-apps-script/signups.gs` | The script that lives inside the signup sheet and writes the rows. |
 | `e2e/` | Playwright tests. |
 | `AGENTS.md` | Rules for anyone (human or AI) changing the code. |
 | `CONTEXT-DECISIONS.md` | Why things look the way they do, and what was rejected. |
@@ -60,20 +59,42 @@ Environment Variables.
 ## Newsletter signups
 
 Every form uses `src/components/NewsletterForm.tsx`, which posts
-`{ email, source }` to `/api/subscribe`. The function adds the API key and
-forwards to Beehiiv, tagging the signup with `utm_campaign = source`
-(`hero`, `training`, `community`, `footer`, `post`, `newsletter`) so you can
-filter by form in Beehiiv. A hidden honeypot field drops bot submissions.
+`{ email, source }` to `/api/subscribe`. The function validates the email and
+appends a row to a Google Sheet you own — **Signed up | Email | Form** — via a
+small Google Apps Script web app. `Form` is the `source` (`hero`, `training`,
+`community`, `footer`, `post`, `newsletter`), so you can filter by form. An email
+that's already listed isn't added twice, and a hidden honeypot field drops bot
+submissions. No newsletter service and no cost; export the sheet as CSV whenever
+you pick a tool to send newsletters with.
+
+### Setting up the sheet (once, ~5 minutes)
+
+1. Create a blank Google Sheet (sheets.new) and name it, e.g. "SuperIC signups".
+2. **Extensions → Apps Script.** Delete what's in the editor, paste the whole of
+   `google-apps-script/signups.gs`, and click **Save**.
+3. **Deploy → New deployment →** gear icon → **Web app**. Set *Execute as*:
+   **Me**, *Who has access*: **Anyone**. Click **Deploy**.
+4. Google asks you to authorise. Because the script is yours and unpublished it
+   shows "Google hasn't verified this app": choose **Advanced → Go to … (unsafe)
+   → Allow**. It can only touch this one spreadsheet (`@OnlyCurrentDoc`).
+5. Copy the **Web app URL** (ends in `/exec`). Opening it in a browser should
+   show `{"ok":true,"service":"superic-signups"}`.
+6. In Vercel → `superic-site` → Settings → Environment Variables, add
+   `SIGNUP_SHEET_URL` with that URL for Production and Preview, then redeploy.
+
+If you later edit the script, use **Deploy → Manage deployments → Edit → New
+version** so the URL stays the same.
 
 ## Deploying to Vercel
 
 1. The Vercel project `superic-site` is linked to this repo: pushes to `main`
    deploy to production, other branches and PRs get preview URLs. `vercel.json`
    sets bun, the build and SPA rewrites — no other settings needed.
-2. Add `BEEHIIV_API_KEY` under Environment Variables (Production and Preview).
+2. Add `SIGNUP_SHEET_URL` under Environment Variables (Production and Preview) —
+   see [Setting up the sheet](#setting-up-the-sheet-once-5-minutes).
 3. **Sanity CORS:** in sanity.io/manage → project `qs95bq7w` → API → CORS
    origins, add every origin the site is served from — the production domain,
    your `*.vercel.app` URLs, and `http://localhost:8080` for local dev. Without
    this the browser blocks Sanity and the blog / field notes render empty.
-4. Point the domain at Vercel, then submit one real signup and confirm it
-   appears in Beehiiv → Audience.
+4. Point the domain at Vercel, then submit one real signup and confirm a row
+   appears on the sheet's "Signups" tab.

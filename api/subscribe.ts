@@ -1,16 +1,18 @@
 /**
- * POST /api/subscribe — the single newsletter transport behind every signup
- * form on the site (hero, training waitlist, community, footer, posts,
- * /newsletter). Forms send { email, source }; this function adds the Beehiiv
- * API key server-side, so the key never reaches the browser.
+ * POST /api/subscribe — the single signup transport behind every form on the
+ * site (hero, training waitlist, community, footer, posts, /newsletter).
+ * Forms send { email, source }; this function validates them and appends a row
+ * to the owner's Google Sheet through a Google Apps Script web app
+ * (google-apps-script/signups.gs). The sheet's web-app URL stays server-side,
+ * so the browser never learns where signups are stored.
  *
  * Runs as a Vercel Function (Web API signature). `bun run dev` serves the same
  * handler through a Vite middleware (see vite.config.ts).
  *
  * Env:
- *   BEEHIIV_API_KEY         required — Beehiiv API key (never commit it)
- *   BEEHIIV_PUBLICATION_ID  optional — defaults to the SuperIC publication
- *   SITE_URL                optional — sent to Beehiiv as referring_site
+ *   SIGNUP_SHEET_URL  required — the Apps Script web-app URL
+ *                     (https://script.google.com/macros/s/…/exec). Treat it like
+ *                     a password: anyone holding it can add rows. Never commit it.
  *
  * Kept in one file on purpose: Vercel compiles each function file on its own,
  * and extensionless relative imports break under "type": "module".
@@ -19,10 +21,9 @@
 /** Environment variables (see the list above); compatible with process.env. */
 export type SubscribeEnv = Record<string, string | undefined>;
 
-/** Public identifier (not a secret) — the same ID Beehiiv shows in its UI. */
-const DEFAULT_PUBLICATION_ID = "pub_8115cd79-d2a8-48ff-a97b-2ca6b47b9ac1";
-const DEFAULT_SITE_URL = "https://supereyesee.com";
-const BEEHIIV_TIMEOUT_MS = 8000;
+/** Apps Script can take a few seconds on a cold start. */
+const UPSTREAM_TIMEOUT_MS = 10_000;
+const SHEET_URL_PREFIX = "https://script.google.com/macros/s/";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SOURCE_RE = /^[a-z0-9-]{1,32}$/;
@@ -42,7 +43,7 @@ export function normaliseEmail(value: unknown): string | null {
   return email;
 }
 
-/** Form label → utm_campaign. Anything unexpected collapses to "website". */
+/** Form label → the sheet's "Form" column. Anything unexpected collapses to "website". */
 export function normaliseSource(value: unknown): string {
   return typeof value === "string" && SOURCE_RE.test(value) ? value : "website";
 }
@@ -68,7 +69,7 @@ export async function handleSubscribe(
   const fields = body as Record<string, unknown>;
 
   // Honeypot: a visually hidden field people never fill in. Bots that do get a
-  // fake success so they don't retry, and nothing is sent to Beehiiv.
+  // fake success so they don't retry, and nothing is written to the sheet.
   if (typeof fields.company === "string" && fields.company.trim() !== "") {
     return json(200, { ok: true });
   }
@@ -76,40 +77,47 @@ export async function handleSubscribe(
   const email = normaliseEmail(fields.email);
   if (!email) return json(400, { error: "invalid_email" });
 
-  const apiKey = env.BEEHIIV_API_KEY?.trim();
-  if (!apiKey) {
-    console.error("[subscribe] BEEHIIV_API_KEY is not set — signups cannot be delivered.");
+  const sheetUrl = env.SIGNUP_SHEET_URL?.trim();
+  if (!sheetUrl) {
+    console.error("[subscribe] SIGNUP_SHEET_URL is not set — signups cannot be saved.");
     return json(503, { error: "not_configured" });
   }
-  const publicationId = env.BEEHIIV_PUBLICATION_ID?.trim() || DEFAULT_PUBLICATION_ID;
+  if (!sheetUrl.startsWith(SHEET_URL_PREFIX)) {
+    // Most likely the editor or spreadsheet link was pasted instead of the
+    // web-app URL from Deploy → Manage deployments.
+    console.error(`[subscribe] SIGNUP_SHEET_URL must start with ${SHEET_URL_PREFIX} — check the deployment URL.`);
+    return json(503, { error: "not_configured" });
+  }
 
   try {
-    const upstream = await fetchImpl(
-      `https://api.beehiiv.com/v2/publications/${encodeURIComponent(publicationId)}/subscriptions`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          email,
-          reactivate_existing: true,
-          send_welcome_email: true,
-          utm_source: "website",
-          utm_medium: "signup_form",
-          utm_campaign: normaliseSource(fields.source),
-          referring_site: env.SITE_URL?.trim() || DEFAULT_SITE_URL,
-        }),
-        signal: AbortSignal.timeout(BEEHIIV_TIMEOUT_MS),
-      },
-    );
+    // Apps Script answers a POST with a redirect to the script's output;
+    // fetch follows it (as a GET), which is how web apps are meant to be called.
+    const upstream = await fetchImpl(sheetUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email, source: normaliseSource(fields.source) }),
+      redirect: "follow",
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
 
-    if (upstream.ok) return json(200, { ok: true });
+    const text = await upstream.text().catch(() => "");
+    let reply: unknown;
+    try {
+      reply = JSON.parse(text);
+    } catch {
+      reply = null;
+    }
 
-    // Log Beehiiv's reason for us; never forward it to the browser.
-    const detail = await upstream.text().catch(() => "");
-    console.error(`[subscribe] Beehiiv responded ${upstream.status}: ${detail.slice(0, 500)}`);
+    if (upstream.ok && typeof reply === "object" && reply !== null && (reply as { ok?: unknown }).ok === true) {
+      return json(200, { ok: true });
+    }
+
+    // An HTML reply usually means the deployment's "Who has access" isn't
+    // "Anyone" (Google shows a sign-in page). Log for us; never forward it.
+    console.error(`[subscribe] Signup sheet responded ${upstream.status}: ${text.slice(0, 300)}`);
     return json(502, { error: "upstream_error" });
   } catch (error) {
-    console.error("[subscribe] Beehiiv request failed:", error);
+    console.error("[subscribe] Signup sheet request failed:", error);
     return json(502, { error: "upstream_unreachable" });
   }
 }

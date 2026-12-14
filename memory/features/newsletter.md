@@ -1,8 +1,8 @@
 ---
 name: Newsletter Integration
-description: Beehiiv integration and subscriber count copy
+description: Signup transport (Google Sheet) and subscriber count copy
 type: feature
 ---
-Beehiiv Publication ID: pub_8115cd79-d2a8-48ff-a97b-2ca6b47b9ac1
-Transport: every signup form posts to `/api/subscribe` (`api/subscribe.ts`, a Vercel Function) which adds `BEEHIIV_API_KEY` server-side — the browser never calls Beehiiv. Each form passes a `source` (hero, training, community, footer, post, newsletter) that lands in Beehiiv as `utm_campaign`. Local dev: put the key in `.env.local`.
+Storage: a Google Sheet the owner controls (Beehiiv was dropped on 2026-12-14 — no paid or third-party newsletter service).
+Transport: every signup form posts to `/api/subscribe` (`api/subscribe.ts`, a Vercel Function), which validates the email and POSTs it to the sheet's Apps Script web app (`google-apps-script/signups.gs`) using the server-side `SIGNUP_SHEET_URL`. Each form passes a `source` (hero, training, community, footer, post, newsletter) that lands in the sheet's "Form" column. Duplicate emails are not re-added. Local dev: put the URL in `.env.local`.
 Social Proof: Hardcode subscriber count as "12 operators" in all trust lines/CTAs (e.g., "Join 12 operators — shipped every Tuesday").

@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * Browser tests (e2e/). Run with `bun run test:e2e`.
  * Starts the Vite dev server, which also serves /api/subscribe locally.
- * BEEHIIV_API_KEY is blanked so tests can never create real subscribers.
+ * SIGNUP_SHEET_URL is blanked so tests can never write to the real signup sheet.
  */
 export default defineConfig({
   testDir: "e2e",
@@ -25,6 +25,6 @@ export default defineConfig({
     url: "http://localhost:8080",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
-    env: { BEEHIIV_API_KEY: "" },
+    env: { SIGNUP_SHEET_URL: "" },
   },
 });

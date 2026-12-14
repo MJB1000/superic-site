@@ -79,7 +79,7 @@ workspace rules that govern this project.
 - "Learned so far" is deliberately omitted — no real learnings exist yet, so cards
   show "Log in progress" instead of invented learnings.
 - Training (`#training`) and community (`#community`) both capture emails through
-  the existing Beehiiv transport with different button labels: "Join the waitlist"
+  the existing signup transport with different button labels: "Join the waitlist"
   and "Join the lab". No course names, prices, member counts or testimonials.
 
 ### Metadata (current, consistent across `index.html` and the homepage `SEOHead`)
@@ -125,6 +125,11 @@ workspace rules that govern this project.
 ## 6. Post-export rebuild decisions (2026-11-26)
 - The project left Lovable. Lovable tooling was removed; `bun.lock` is the only
   lockfile; hosting target is Vercel (per the original `BEEHIIV-SETUP.md` plan).
+- 2026-12-14: Beehiiv dropped at the owner's request (no newsletter service, no
+  paid email). `/api/subscribe` now appends signups to an owner-controlled Google
+  Sheet through an Apps Script web app (`google-apps-script/signups.gs`, env
+  `SIGNUP_SHEET_URL`). Same transport and form labels; no welcome email is sent.
+  Porkbun's free email forwarding is unchanged.
 - Alternate homepage variants removed at the owner's request: routes `/v3`
   (duplicate of `/`), `/v4` (`IndexCRT.tsx`, CRT "night drive" hero) and
   `/v4-matrix` (`IndexVariant.tsx`). Code used only by them was deleted too:

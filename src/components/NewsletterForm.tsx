@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 
-/** Where a form sits. Sent to Beehiiv as utm_campaign so signups can be told apart. */
+/** Where a form sits. Saved in the signup sheet's "Form" column so signups can be told apart. */
 export type SignupSource = "hero" | "training" | "community" | "footer" | "post" | "newsletter";
 
 interface NewsletterFormProps {
@@ -14,8 +14,9 @@ interface NewsletterFormProps {
 type Status = "idle" | "loading" | "success" | "invalid" | "error";
 
 /**
- * Every signup form posts here. /api/subscribe holds the Beehiiv key
- * server-side (api/subscribe.ts) — the browser never talks to Beehiiv.
+ * Every signup form posts to /api/subscribe (api/subscribe.ts), which saves
+ * the email to the Google signup sheet server-side — the browser never learns
+ * where signups are stored.
  */
 export default function NewsletterForm({
   compact,
