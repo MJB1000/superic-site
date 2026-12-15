@@ -1,10 +1,10 @@
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ImageOff } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Kicker from "@/components/Kicker";
-import HandUnderline from "@/components/HandUnderline";
 import BitBand from "@/components/BitBand";
 import { PixelRule } from "@/components/BitGraphics";
-import { sectionStyle } from "@/lib/sectionTheme";
+import PageHeader from "@/components/PageHeader";
 import { projects, type ProjectItem } from "@/lib/projects";
 
 const BLOG_URL = "/blog";
@@ -13,76 +13,35 @@ export default function Projects() {
   return (
     <>
       <SEOHead
-        title="My experiments — projects you can try and rebuild"
+        title="Live builds"
         description="Live marketing tools and web apps I built while learning AI — try them, take the idea, and build your own version."
       />
 
-      <div className="min-h-screen bg-background" style={sectionStyle("projects")}>
-        {/* HERO */}
-        <section className="blend-bottom relative isolate overflow-hidden">
-          <MatrixBackdrop />
-          <div className="relative mx-auto max-w-[1200px] px-[clamp(20px,5vw,68px)] py-[clamp(56px,10vh,104px)]">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="flex flex-col items-start gap-7">
-                <Kicker note="built while learning">things I've made</Kicker>
-                <h1 className="m-0 font-sans text-[clamp(48px,8vw,96px)] font-black leading-[1.02] tracking-[-0.035em] text-foreground">
-                  Vibe Code Projects.
-                  <br />
-                  Ready To{" "}
-                  <span className="relative inline-block">
-                    <span
-                      className="text-primary"
-                      style={{ textShadow: "0 0 38px hsl(var(--primary) / 0.45)" }}
-                    >
-                      Run
-                    </span>
-                    <HandUnderline
-                      width={120}
-                      className="absolute -bottom-3 left-0 text-primary"
-                    />
-                  </span>
-                </h1>
-                <p className="m-0 max-w-[560px] text-[clamp(15px,1.4vw,18px)] leading-[1.6] text-body">
-                  These are the things I've built while learning — small tools,
-                  web apps and automations that solved a real problem for me. Every
-                  one is live, so click in and play with it. The notes explain what
-                  it is, why I made it and how it works, so you can go build your
-                  own version.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href="#projects"
-                    className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-[14px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-                    style={{ boxShadow: "0 0 32px hsl(var(--primary) / 0.35)" }}
-                  >
-                    Have a look <ArrowRight size={16} />
-                  </a>
-                  <a
-                    href={BLOG_URL}
-                    className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card/40 px-6 text-[14px] font-semibold text-foreground transition-colors hover:bg-card"
-                  >
-                    Read the notes <ArrowUpRight size={16} />
-                  </a>
-                </div>
-                <div className="mt-2 flex items-center gap-2.5 font-mono text-[12px] text-muted-text">
-                  <span
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-primary"
-                    style={{ boxShadow: "0 0 8px hsl(var(--primary) / 0.6)" }}
-                  />
-                  live demos below — click into any of them
-                </div>
-              </div>
+      <PageHeader
+        section="/projects"
+        title="Live builds"
+        intro="The software I'm building right now. Every one is live, so click in and try it. The build notes explain what it does, why it exists and how it works."
+      >
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 bg-signal-green-light px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-terminal-black shadow-[3px_3px_0_0_hsl(var(--signal-green-deep))]"
+          >
+            See the builds <ArrowRight size={14} />
+          </a>
+          <a
+            href={BLOG_URL}
+            className="inline-flex items-center gap-2 border border-signal-green/50 px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal-green-light hover:border-signal-green-light"
+          >
+            Read the workflows <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </PageHeader>
 
-              <div className="hidden min-w-0 lg:block">
-                <HeroConsole />
-              </div>
-            </div>
-          </div>
-        </section>
-
+      <div className="bg-background">
         {/* PROJECTS */}
-        <section id="projects" className="blend-dark-top relative isolate">
-          <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,68px)] py-[clamp(64px,10vh,120px)]">
+        <section id="projects" className="relative isolate scroll-mt-16">
+          <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,68px)] pb-[clamp(64px,10vh,120px)] pt-6">
             <div className="mb-12">
               <Kicker>the work</Kicker>
               <h2 className="mt-3.5 font-sans text-[clamp(32px,4.5vw,56px)] font-black leading-[1.05] tracking-[-0.03em] text-foreground">
@@ -132,65 +91,6 @@ export default function Projects() {
 }
 
 
-/* ------------------------------ Hero console ----------------------------- */
-function HeroConsole() {
-  const Line = ({ a, b }: { a: string; b: string }) => (
-    <div className="flex gap-2.5 py-[7px] font-mono text-[12.5px]">
-      <span className="text-primary">{a}</span>
-      <span className="text-muted-text">{b}</span>
-    </div>
-  );
-  return (
-    <div
-      className="overflow-hidden rounded-xl border border-border bg-card"
-      style={{ boxShadow: "0 20px 60px -20px hsl(0 0% 0% / 0.6)" }}
-    >
-      <div className="flex h-[38px] items-center gap-2 border-b border-border bg-background/60 px-3.5">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="h-2 w-2 rounded-full bg-muted" />
-        ))}
-        <span className="ml-2 font-mono text-[11px] text-muted-text">
-          ~/ships
-        </span>
-      </div>
-      <div className="px-[18px] py-3.5">
-        <div className="font-mono text-[12.5px] text-muted-text">
-          $ ls --status
-        </div>
-        <Line a="framedrop" b="creator → frame.io portal   ● live" />
-        <Line a="project_02" b="scaffolding ...             ○ soon" />
-        <Line a="project_03" b="in design ...               ○ soon" />
-        <div className="mt-2.5 font-mono text-[12.5px] text-secondary-text">
-          $ open framedrop<span className="animate-blink">▌</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------ Matrix backdrop -------------------------- */
-function MatrixBackdrop() {
-  return (
-    <div className="pointer-events-none absolute inset-0">
-      <div
-        className="absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(0deg, transparent 0 22px, hsl(var(--primary) / 0.25) 22px 23px), repeating-linear-gradient(90deg, transparent 0 22px, hsl(var(--primary) / 0.15) 22px 23px)",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(110% 80% at 50% -10%, transparent 30%, hsl(var(--background) / 0.6) 70%, hsl(var(--background)) 100%), linear-gradient(180deg, hsl(var(--background) / 0.55), hsl(var(--background) / 0.2) 40%, hsl(var(--background)))",
-        }}
-      />
-    </div>
-  );
-}
-
-/* ------------------------------ Project card ----------------------------- */
 function ProjectCard({ project }: { project: ProjectItem }) {
   const { name, desc, details, tags = [], demo = "#", url, reserved, secondary, screenshot } = project;
   return (
@@ -328,14 +228,27 @@ function ScreenshotCover({
       </div>
     );
   }
-  if (!screenshot) {
+  return <ScreenshotImage screenshot={screenshot} name={name} />;
+}
+
+/* A screenshot, or a CRT "no signal" card when it's missing or fails to load,
+ * so a visitor never sees a broken image or a developer note. */
+function ScreenshotImage({ screenshot, name }: { screenshot?: string; name: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!screenshot || failed) {
     return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background text-muted-text">
-        <ImageOff size={22} />
-        <div className="font-mono text-[11px]">screenshot required</div>
-        <div className="font-mono text-[10px] opacity-70">
-          add a high-res image in src/lib/projects.ts
-        </div>
+      <div className="panel-dark absolute inset-0 flex flex-col items-center justify-center gap-2">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(0deg, transparent 0 3px, hsl(var(--terminal-white) / 0.04) 3px 4px)",
+          }}
+        />
+        <ImageOff size={20} className="text-signal-green-light" aria-hidden />
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">no signal</div>
+        <div className="font-mono text-[10px] text-terminal-white/50">{name}: screenshot coming soon</div>
       </div>
     );
   }
@@ -344,6 +257,7 @@ function ScreenshotCover({
       src={screenshot}
       alt={`${name} — product screenshot`}
       loading="lazy"
+      onError={() => setFailed(true)}
       className="absolute inset-0 h-full w-full object-cover object-top"
     />
   );

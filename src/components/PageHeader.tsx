@@ -1,56 +1,73 @@
-// Shared page header used across every inner page so the branding
-// pattern (kicker + heading + hand underline + intro) is identical.
+// Shared page header for every inner page: a short dark CRT banner that
+// continues the homepage's 8-bit night drive (pixel hills, scanlines, green
+// phosphor title), then fades into the light page body. Pages pass `section`
+// so the step number and label match the sidebar and the homepage.
 
-import Kicker from "./Kicker";
-import HandUnderline from "./HandUnderline";
-import { PixelRule, PixelStep } from "./BitGraphics";
+import type { ReactNode } from "react";
+import { sectionFor } from "@/lib/nav";
+import { PixelHills, PixelStep } from "./BitGraphics";
 
 interface PageHeaderProps {
-  kicker: string;
-  note?: string;
+  /** One of the paths in src/lib/nav.ts; supplies the step number and kicker. */
+  section?: string;
+  /** Kicker text when the page is not one of the four sections. */
+  kicker?: string;
   title: string;
-  intro?: string;
-  step?: string;
-  underlineWidth?: number;
-  children?: React.ReactNode;
+  intro?: ReactNode;
+  children?: ReactNode;
 }
 
-export default function PageHeader({
-  kicker,
-  note,
-  title,
-  intro,
-  step,
-  underlineWidth = 150,
-  children,
-}: PageHeaderProps) {
+export default function PageHeader({ section, kicker, title, intro, children }: PageHeaderProps) {
+  const s = section ? sectionFor(section) : undefined;
+
   return (
-    <header className="relative isolate mb-9">
-      {/* faint 8-bit dither wash behind the heading, fading out downward */}
+    <header className="panel-dark relative isolate overflow-hidden">
+      {/* scanlines */}
       <div
         aria-hidden
-        className="bit-dither pointer-events-none absolute -inset-x-4 -top-6 h-40 -z-10"
+        className="pointer-events-none absolute inset-0"
         style={{
-          maskImage: "linear-gradient(to bottom, black, transparent)",
-          WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+          backgroundImage:
+            "repeating-linear-gradient(0deg, transparent 0 3px, hsl(var(--terminal-white) / 0.03) 3px 4px)",
         }}
       />
-      <div className="mb-4 flex items-center gap-2.5">
-        {step && <PixelStep n={step} />}
-        <Kicker note={note}>{kicker}</Kicker>
-      </div>
-      <h1 className="mb-1 text-3xl font-extrabold tracking-[-0.03em] text-foreground md:text-[42px]">
-        {title}
-      </h1>
-      <HandUnderline width={underlineWidth} className="mb-4 text-primary" />
-      {intro && (
-        <p className="max-w-[58ch] text-[15px] leading-relaxed text-secondary-text">
-          {intro}
+      {/* phosphor bloom behind the title */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(60% 90% at 20% 30%, hsl(var(--signal-green) / 0.12) 0%, transparent 70%)",
+        }}
+      />
+      <PixelHills
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10"
+        height={96}
+        transparent
+        opacity={0.6}
+      />
+      {/* fade into the light page */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16"
+        style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0) 100%)" }}
+      />
+
+      <div className="relative z-30 mx-auto max-w-[1180px] px-5 pb-28 pt-12 sm:px-8 md:pt-16">
+        <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
+          {s && <PixelStep n={s.step} />}
+          {s ? s.label : kicker}
         </p>
-      )}
-      {children}
-      <div className="mt-7 max-w-[420px] opacity-70">
-        <PixelRule />
+        <h1
+          className="text-[clamp(32px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.035em] text-signal-green-light"
+          style={{ textShadow: "0 0 2px hsl(var(--signal-green) / 0.8), 0 0 32px hsl(var(--signal-green) / 0.35)" }}
+        >
+          {title}
+        </h1>
+        {intro && (
+          <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-terminal-white/75 md:text-[16px]">{intro}</p>
+        )}
+        {children}
       </div>
     </header>
   );

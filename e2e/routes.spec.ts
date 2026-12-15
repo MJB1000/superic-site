@@ -39,3 +39,14 @@ test("homepage shows the 8-bit SUPER EYE SEE hero with the CRT drive running", a
   // The CRT effect sizes its canvas to the hero once it starts drawing.
   await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThan(0);
 });
+
+test("quick nav lists exactly the four sections, in homepage order, with matching page headers", async ({ page }) => {
+  // Mobile keeps its menu closed until tapped, so only check the desktop sidebar here.
+  test.skip((page.viewportSize()?.width ?? 1280) < 768, "sidebar is desktop-only");
+  await page.goto("/projects");
+  const nav = page.getByRole("navigation", { name: "Quick nav" }).first();
+  const labels = (await nav.getByRole("link").allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim().toLowerCase());
+  expect(labels).toEqual(["home", "01 live builds", "02 systems & workflows", "03 reels & training", "04 discoveries"]);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Live builds");
+  await expect(nav.getByRole("link", { name: /live builds/i })).toHaveAttribute("aria-current", "page");
+});

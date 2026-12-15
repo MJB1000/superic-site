@@ -1,6 +1,7 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import SEOHead from "@/components/SEOHead";
+import PageHeader from "@/components/PageHeader";
 
 const NotFound = () => {
   const location = useLocation();
@@ -12,23 +13,15 @@ const NotFound = () => {
   return (
     <>
       <SEOHead title="404 — Super Eye See (IC)" description="This page doesn't exist yet." />
-      <div className="flex min-h-[60vh] items-center justify-center px-6">
-        <div className="text-center">
-          <p className="mb-4 font-mono text-sm text-primary">{"> error 404"}</p>
-          <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-foreground">
-            Route not found
-          </h1>
-          <p className="mb-8 text-[15px] text-secondary-text">
-            This page doesn't exist yet. Maybe it will soon.
-          </p>
-          <Link
-            to="/"
-            className="font-mono text-sm text-primary transition-colors hover:text-primary/80"
-          >
-            {">"} cd /home
-          </Link>
-        </div>
-      </div>
+      <PageHeader kicker="error 404" title="Route not found" intro="This page doesn't exist yet. Maybe it will soon.">
+        <Link
+          to="/"
+          className="mt-6 inline-flex items-center gap-2 bg-signal-green-light px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-terminal-black shadow-[3px_3px_0_0_hsl(var(--signal-green-deep))]"
+        >
+          {">"} cd /home
+        </Link>
+      </PageHeader>
+      <div className="min-h-[20vh]" />
     </>
   );
 };

@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    /* v2 — light editorial surface, indigo signal */
+    /* light editorial surface, 8-bit signal green (matches the CRT hero) */
     --background: 0 0% 98%;
     --foreground: 0 0% 10%;
 
@@ -16,7 +16,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 243 75% 59%;
+    --primary: 160 90% 26%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 96%;
@@ -25,7 +25,7 @@
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 243 75% 59%;
+    --accent: 160 90% 26%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
@@ -33,7 +33,7 @@
 
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 243 75% 59%;
+    --ring: 160 90% 26%;
 
     --radius: 0.625rem;
 
@@ -53,12 +53,12 @@
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 0 0% 40%;
-    --sidebar-primary: 243 75% 59%;
+    --sidebar-primary: 160 90% 26%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 96%;
     --sidebar-accent-foreground: 0 0% 10%;
     --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 243 75% 59%;
+    --sidebar-ring: 160 90% 26%;
   }
 }
 

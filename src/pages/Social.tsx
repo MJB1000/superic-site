@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import SEOHead from "@/components/SEOHead";
 import PageHeader from "@/components/PageHeader";
-import { sectionStyle } from "@/lib/sectionTheme";
 import { sanityClient, queries } from "@/lib/sanity";
 import { socialPosts, INSTAGRAM_URL, INSTAGRAM_HANDLE, type SocialItem } from "@/lib/social";
 
@@ -32,30 +31,26 @@ export default function Social() {
   return (
     <>
       <SEOHead
-        title="Instagram — companions to the blog | Super Eye See"
+        title="Reels & training"
         description="Short-form breakdowns on Instagram that pair with the longer write-ups here — the reel version of each build."
       />
 
-      <div
-        className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8 md:py-14"
-        style={sectionStyle("social")}
+      <PageHeader
+        section="/social"
+        title="Reels & training"
+        intro="Each build cut down to a short walkthrough on Instagram, plus the resources to learn the tools behind it. Watch the quick take, then read the full workflow."
       >
-        <PageHeader
-          kicker="the short version"
-          note="same ideas, 30 seconds"
-          title="On Instagram"
-          underlineWidth={165}
-          intro="Every build here gets a short-form companion — the reel or carousel version of the write-up. Watch the quick take, then read the long one for the wiring."
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 bg-signal-green-light px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-terminal-black shadow-[3px_3px_0_0_hsl(var(--signal-green-deep))]"
         >
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            <Instagram size={14} />@{INSTAGRAM_HANDLE}
-          </a>
-        </PageHeader>
+          <Instagram size={14} />@{INSTAGRAM_HANDLE}
+        </a>
+      </PageHeader>
+
+      <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-4 sm:px-8">
 
         {items.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">

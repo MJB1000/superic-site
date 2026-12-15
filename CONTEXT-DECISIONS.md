@@ -18,6 +18,8 @@ workspace rules that govern this project.
   homepage — alternate variants stay removed (see section 6).
 - Every signup form reuses the existing subscription transport; a `source` label
   distinguishes each form's purpose without introducing another service.
+- The four site sections are defined once in `src/lib/nav.ts`; nav, homepage and
+  page headers read from it (added 2026-12-16).
 
 **From workspace rules:**
 - `/` renders `src/pages/Index.tsx`. *(Superseded 2026-11-26: the former rule to
@@ -145,3 +147,12 @@ workspace rules that govern this project.
   training/community waitlists, `.homepage-lab` palette) was dropped. Cleanup
   work was kept: Google Sheet signups, no Lovable tooling, tests, code splitting.
   The "STEAL" homepage stays recoverable from commit `0d2f0c2`.
+- 2026-12-16 design pass (owner's brief): the sidebar and mobile nav became dark
+  CRT panels matching the hero; the quick nav lists only Home plus the four
+  homepage sections (Reads removed; it lives under Discoveries); the four
+  sections are named Live builds, Systems & workflows, Reels & training and
+  Discoveries, defined once in `src/lib/nav.ts`. Hero copy halved; every signup
+  CTA is "Stay updated" (project updates on the workflows being built); homepage
+  sections condensed to one line + one real example each; the single accent is
+  signal green (indigo and the per-section colours retired); every inner page
+  opens with the dark pixel banner (`PageHeader`).

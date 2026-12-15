@@ -1,13 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** The two homepage forms: the hero and the "Join the newsletter" section near the bottom. */
+/** The two homepage forms: the hero and the newsletter section near the bottom. */
 const homepageForms = [
-  { source: "hero", form: (page: Page) => page.locator("form").first(), button: "Subscribe" },
+  { source: "hero", form: (page: Page) => page.locator("form").first(), button: "Stay updated" },
   {
     source: "home-newsletter",
     form: (page: Page) =>
-      page.locator("section", { has: page.getByRole("heading", { name: "Join the newsletter" }) }).locator("form"),
-    button: "Subscribe",
+      page
+        .locator("section", { has: page.getByRole("heading", { name: "Projects and insights you can act on" }) })
+        .locator("form"),
+    button: "Stay updated",
   },
 ];
 
@@ -23,7 +25,7 @@ test("forms go through /api/subscribe, never straight to Google", async ({ page 
 
   // Real dev handler, no sheet URL configured → 503 → friendly error, not a crash.
   const responsePromise = page.waitForResponse("**/api/subscribe");
-  await hero.getByRole("button", { name: "Subscribe" }).click();
+  await hero.getByRole("button", { name: "Stay updated" }).click();
   const response = await responsePromise;
 
   expect(response.status()).toBe(503);

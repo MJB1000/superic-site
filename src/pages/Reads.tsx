@@ -2,7 +2,6 @@ import { useState, useMemo } from "react";
 import { ExternalLink, Search } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import PageHeader from "@/components/PageHeader";
-import { sectionStyle } from "@/lib/sectionTheme";
 import { goodReads } from "@/lib/config";
 
 const categoryColors: Record<string, string> = {
@@ -43,14 +42,13 @@ export default function Reads() {
         description="Essays and resources that changed how I think about marketing, systems and AI — shared as I find them."
       />
 
-      <div className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8 md:py-14" style={sectionStyle("reads")}>
-        <PageHeader
-          kicker="what shaped my thinking"
-          note="hope one lands"
-          title="Good Reads"
-          underlineWidth={170}
-          intro="Essays and frameworks I keep coming back to. Everything here changed how I think about marketing, systems or work — I hope one lands for you too."
-        />
+      <PageHeader
+        section="/tools"
+        title="Good reads"
+        intro="Essays and frameworks I keep coming back to. Each one changed how I think about marketing, systems or work."
+      />
+
+      <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-4 sm:px-8">
 
 
         {/* Search & filter */}
