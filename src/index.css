@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 5% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 35 4% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 35 4% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 35 4% 12%;
+    --secondary-foreground: 35 3% 76%;
+
+    --muted: 35 3% 16%;
+    --muted-foreground: 35 2% 40%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 5% 20%;
+    --input: 35 3% 16%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --terminal-black: 35 5% 8%;
+    --terminal-white: 0 0% 98%;
+    --body-text: 35 3% 76%;
+    --secondary-text: 35 2% 57%;
+    --muted-text: 35 2% 40%;
+    --signal-green: 160 84% 39%;
+    --signal-green-light: 160 73% 52%;
+    --signal-green-deep: 160 90% 30%;
+    --surface: 35 4% 12%;
+    --surface-border: 35 5% 20%;
+
+    --sidebar-background: 35 5% 8%;
+    --sidebar-foreground: 35 3% 76%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 35 4% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 35 4% 11%;
+    --sidebar-ring: 160 84% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans tracking-tight text-foreground;
+  }
+}
+
+@layer components {
+  .text-body {
+    @apply text-secondary-text;
+  }
+
+  .text-meta {
+    @apply font-mono text-muted-text text-xs;
+  }
+
+  .green-glow {
+    background: radial-gradient(circle, hsl(var(--signal-green) / 0.06) 0%, transparent 70%);
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(hsl(var(--signal-green) / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--signal-green) / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@layer utilities {
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+}
