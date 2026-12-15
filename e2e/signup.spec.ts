@@ -1,10 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** The three homepage forms, located by the section they live in. */
+/** The two homepage forms: the hero and the "Join the newsletter" section near the bottom. */
 const homepageForms = [
   { source: "hero", form: (page: Page) => page.locator("form").first(), button: "Subscribe" },
-  { source: "training", form: (page: Page) => page.locator("#training form"), button: "Join the waitlist" },
-  { source: "community", form: (page: Page) => page.locator("#community form"), button: "Join the lab" },
+  {
+    source: "home-newsletter",
+    form: (page: Page) =>
+      page.locator("section", { has: page.getByRole("heading", { name: "Join the newsletter" }) }).locator("form"),
+    button: "Subscribe",
+  },
 ];
 
 test("forms go through /api/subscribe, never straight to Google", async ({ page }) => {

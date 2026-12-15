@@ -9,13 +9,13 @@ interface SEOHeadProps {
 }
 
 export default function SEOHead({
-  title = "SuperIC: an AI lab for Australian e-commerce",
-  description = "An open AI lab for Australian e-commerce operators. We test AI systems on real brands, log what we learn, and teach you to build them. Built in Melbourne.",
+  title = "Super Eye See | Become an AI Native Super Contributor",
+  description = "One marketer building AI powered brand and growth systems. AI handles the boring work so there's more time for the fun marketing stuff.",
   ogImage,
   ogType = "website",
   canonical,
 }: SEOHeadProps) {
-  const fullTitle = title.includes("Super Eye See") || title.includes("SuperIC") ? title : `${title} — Super Eye See (IC)`;
+  const fullTitle = title.includes("Super Eye See") ? title : `${title} — Super Eye See (IC)`;
 
   return (
     <Helmet>

@@ -20,7 +20,7 @@ export default function MatrixHeader({
   eyebrow = "@supereyesee  —  building in the open",
   title = "Let's build cool",
   highlight = "shit with AI",
-  subtitle = "Case studies, teardowns and half-finished experiments from a marketer building with AI. Real builds, what broke, what shipped — steal any of it.",
+  subtitle = "Case studies, teardowns and half-finished experiments from a marketer building AI systems. Real builds, what broke, what shipped. Steal any of it.",
   theme = "green",
   glyphSet = "matrix",
   speed = 1,

@@ -30,3 +30,12 @@ test("project screenshots served from public/projects load", async ({ page }) =>
   await expect(img).toBeVisible();
   expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
 });
+
+test("homepage shows the 8-bit SUPER EYE SEE hero with the CRT drive running", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/SUPER\s*EYE\s*SEE/);
+  const canvas = page.locator("section canvas").first();
+  await expect(canvas).toBeVisible();
+  // The CRT effect sizes its canvas to the hero once it starts drawing.
+  await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThan(0);
+});

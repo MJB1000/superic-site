@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 
 /** Where a form sits. Saved in the signup sheet's "Form" column so signups can be told apart. */
-export type SignupSource = "hero" | "training" | "community" | "footer" | "post" | "newsletter";
+export type SignupSource = "hero" | "home-newsletter" | "footer" | "post" | "newsletter";
 
 interface NewsletterFormProps {
   compact?: boolean;

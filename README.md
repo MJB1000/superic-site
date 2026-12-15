@@ -1,7 +1,7 @@
-# SuperIC (Super Eye See)
+# Super Eye See
 
-An open AI lab for Australian e-commerce operators — builds, training waitlist,
-community and field notes. Built in Melbourne.
+One marketer building AI-powered brand and growth systems, written down while
+it happens. Blog, projects, tools and reads, with an 8-bit "night drive" homepage.
 
 React 18 · Vite 5 · TypeScript · Tailwind CSS · shadcn/ui · Sanity CMS ·
 signups saved to a Google Sheet · hosted on Vercel.
@@ -43,9 +43,8 @@ Environment Variables.
 
 | Path | What |
 | --- | --- |
-| `src/pages/` | One file per route. `/` is `Index.tsx`; the others are lazy-loaded (`src/App.tsx`). |
+| `src/pages/` | One file per route. `/` is `Index.tsx` (the 8-bit homepage, CRT effect in `src/lib/crt-drive.js`); the others are lazy-loaded (`src/App.tsx`). |
 | `src/components/` | Site components; `ui/` is shadcn. |
-| `src/lib/builds.ts` | Homepage "current experiments" cards (kept separate from `projects.ts`). |
 | `src/lib/projects.ts`, `tools.ts`, `config.ts`, `social.ts`, `now.ts` | Code-driven content. |
 | `src/lib/sanity.ts` | Sanity client, GROQ queries and content types. Blog posts come from Sanity. |
 | `api/subscribe.ts` | The only server code: saves signups from every form to the Google Sheet. |

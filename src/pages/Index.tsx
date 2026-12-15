@@ -1,68 +1,75 @@
 import { useEffect, useRef } from "react";
-import MatrixRain from "@/lib/matrix-rain.js";
-import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Database, BarChart3, MessageSquare, Radar, Users, Terminal } from "lucide-react";
-import { sanityClient, queries } from "@/lib/sanity";
-import { builds } from "@/lib/builds";
-import { goodReads } from "@/lib/config";
+import CRTDrive from "@/lib/crt-drive.js";
 import SEOHead from "@/components/SEOHead";
+
 import NewsletterForm from "@/components/NewsletterForm";
-import PostCard from "@/components/PostCard";
-import { PixelRule } from "@/components/BitGraphics";
+import { FlaskConical, BookOpen, Layers, Instagram } from "lucide-react";
+import {
+  PixelHills,
+  PixelRoad,
+  PixelRule,
+  PixelStep,
+  PixelArrow,
+  PixelDither,
+  PixelCorners,
+} from "@/components/BitGraphics";
+import { BIT_GREEN, BIT_GREEN_LIGHT } from "@/lib/bit-palette";
+import {
+  SpriteOperator,
+  SpriteStack,
+  SpriteCommunity,
+  SpriteMail,
+} from "@/components/BitSprites";
 
-const WORDS = ["STEAL", "MY AI", "WORKFLOW"];
-
-const buildIcons = [Database, BarChart3, MessageSquare, Radar, Users, Terminal];
-type Post = Parameters<typeof PostCard>[0]["post"];
+const WORDS = ["SUPER", "EYE", "SEE"];
 
 export default function Index() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (!canvasRef.current) return;
-    const rain = new MatrixRain(canvasRef.current, {
-      theme: "green",
-      glyphSet: "mixed",
-      speed: 1.5,
-      density: 0.8,
-      trail: 0.055,
-      glow: true,
-      fontSize: 22,
+    const drive = new CRTDrive(canvasRef.current, {
+      tint: "green",
+      grain: 4,
+      noise: 0.16,
+      speed: 1,
+      fps: 24,
+      scanlines: true,
+      rollbar: true,
     });
-    rain.start();
-    return () => rain.destroy();
+    drive.start();
+    return () => drive.destroy();
   }, []);
-
-  const { data: posts = [], isLoading, isError } = useQuery<Post[]>({
-    queryKey: ["homePosts"],
-    queryFn: () => sanityClient.fetch(queries.latestPosts(0, 2)),
-  });
 
   return (
     <>
       <SEOHead
-        title="SuperIC: an AI lab for Australian e-commerce"
-        description="An open AI lab for Australian e-commerce operators. We test AI systems on real brands, log what we learn, and teach you to build them. Built in Melbourne."
-        canonical="https://supereyesee.com/"
+        title="Super Eye See | Become an AI Native Super Contributor"
+        description="One marketer building AI powered brand and growth systems. AI handles the boring work so there's more time for the fun marketing stuff."
       />
-      {/* Full-bleed chaotic hero */}
+
+      {/* CRT tube hero */}
       <section className="panel-dark blend-bottom relative isolate flex min-h-[88vh] flex-col justify-center overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 z-0 block h-full w-full" />
 
+        {/* Tube vignette + phosphor bloom */}
         <div
           className="pointer-events-none absolute inset-0 z-10"
           style={{
             background: `
-              linear-gradient(180deg, hsl(var(--terminal-black) / 0.72) 0%, hsl(var(--terminal-black) / 0.25) 40%, hsl(var(--terminal-black) / 0.85) 100%)
+              radial-gradient(120% 100% at 50% 50%, hsl(var(--terminal-black) / 0.35) 0%, hsl(var(--terminal-black) / 0.8) 62%, hsl(var(--terminal-black) / 0.97) 100%),
+              linear-gradient(180deg, hsl(var(--terminal-black) / 0.65) 0%, hsl(var(--terminal-black) / 0.2) 42%, hsl(var(--terminal-black) / 0.9) 100%)
             `,
           }}
         />
+
+        {/* Aperture grille — fine RGB mask of a real tube */}
         <div
-          className="pointer-events-none absolute inset-0 z-20 opacity-20"
+          className="pointer-events-none absolute inset-0 z-20 opacity-[0.18] mix-blend-overlay"
           style={{
-            background:
-              "repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,0.3) 3px, rgba(0,0,0,0) 4px)",
+            backgroundImage:
+              "repeating-linear-gradient(90deg, rgba(255,0,0,.5) 0 1px, rgba(0,255,0,.5) 1px 2px, rgba(0,0,255,.5) 2px 3px)",
           }}
         />
 
@@ -88,7 +95,8 @@ export default function Index() {
                   animationDelay: `${i * 140}ms`,
                   animationFillMode: "both",
                   color: "hsl(var(--signal-green-light))",
-                  textShadow: "0 0 60px hsl(var(--signal-green) / 0.45), 0 4px 40px rgba(0,0,0,.8)",
+                  textShadow:
+                    "0 0 2px hsl(var(--signal-green) / 0.9), 0 0 40px hsl(var(--signal-green) / 0.5), 2px 0 0 rgba(255,0,80,.28), -2px 0 0 rgba(0,180,255,.28)",
                   textWrap: "balance",
                 }}
               >
@@ -99,127 +107,296 @@ export default function Index() {
 
           <div className="mt-10 max-w-[520px]">
             <p className="text-[clamp(15px,1.5vw,18px)] leading-[1.6] text-terminal-white/75">
-              Every AI marketing system, build and teardown I actually run, written
-              down while it's still messy. Copy it, break it, make it yours.
+              I'm on a mission to become an AI native super contributor. I build
+              the systems that do the boring marketing work, so there's more
+              time for the fun stuff. Everything I learn gets written down here.
+              Steal what works.
             </p>
             <div className="mt-6 max-w-[420px]">
               <NewsletterForm source="hero" />
               <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-white/55">
                 one email a week, nothing gated
               </p>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-white/55">
-                built in Melbourne, tested on real Australian brands
-              </p>
             </div>
+          </div>
+        </div>
+
+        {/* the drive ends: pixel horizon sits inside the tube, not as a band */}
+        <PixelHills
+          className="pointer-events-none absolute bottom-0 left-0 right-0 z-20"
+          height={120}
+          transparent
+          opacity={0.5}
+        />
+      </section>
+
+      {/* Quick nav band */}
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto grid max-w-[1180px] gap-px px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+          {[
+            { icon: FlaskConical, title: "Case studies", body: "Full builds. The brief, the wrong turns, what shipped.", href: "/projects" },
+            { icon: Layers, title: "Teardowns and systems", body: "How the brand and growth machines are wired.", href: "/blog" },
+            { icon: Instagram, title: "The short version", body: "Reels and carousels. The 30 second cut.", href: "/social" },
+            { icon: BookOpen, title: "Discoveries", body: "Tools and reading I keep going back to.", href: "/tools" },
+          ].map(({ icon: Icon, title, body, href }) => (
+            <Link
+              key={title}
+              to={href}
+              className="group relative flex flex-col gap-3 border-border py-9 sm:border-l sm:px-8 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+            >
+              <Icon className="h-5 w-5 text-primary" />
+              <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-foreground group-hover:text-primary">
+                {title}
+                <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                  <PixelArrow color={BIT_GREEN} size={8} />
+                </span>
+              </h2>
+              <p className="max-w-[34ch] text-[14px] leading-relaxed text-secondary-text">{body}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* One man team */}
+      <section className="relative isolate overflow-hidden bg-background">
+        {/* faint 8-bit road receding behind the copy — texture, not a band */}
+        <PixelRoad
+          className="pointer-events-none absolute bottom-0 left-1/2 w-[620px] max-w-none -translate-x-1/2"
+          height={200}
+          opacity={0.07}
+        />
+        <div className="relative mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <div className="max-w-[680px]">
+            <div className="mb-4">
+              <SpriteOperator />
+            </div>
+            <p
+              className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em]"
+              style={{ color: "hsl(var(--signal-green-deep))" }}
+            >
+              <PixelStep n="01" />
+              the setup
+            </p>
+            <h2 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-[-0.035em] text-foreground">
+              One marketer. One AI stack. Zero boring work.
+            </h2>
+            <div className="mt-6 max-w-[220px]">
+              <PixelRule />
+            </div>
+            <p className="mt-6 text-[17px] leading-[1.7] text-secondary-text">
+              I'm a solo marketer running the whole growth stack for startups.
+              No agency, no big team. I build AI systems that take the boring,
+              repetitive work off my desk, so there's more time for the fun
+              marketing stuff: the ideas, the brand, the growth plays. The goal
+              is simple: 10x my output, 100x my impact, and run brand and growth
+              systems that once took a full team of five.
+            </p>
+            <p className="mt-4 text-[17px] leading-[1.7] text-secondary-text">
+              Everything here is the real work. The systems I run, the tools I
+              actually use, and the lessons from becoming an AI native super
+              contributor with AI as my only teammate.
+            </p>
           </div>
         </div>
       </section>
 
-      <div className="homepage-lab panel-dark">
-      <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
-        <section className="py-12 sm:py-16" aria-labelledby="builds-heading">
-          <p className="label-mono mb-3">// in the lab</p>
-          <h2 id="builds-heading" className="text-2xl font-bold sm:text-3xl">Current experiments</h2>
-          <p className="mb-8 mt-4 max-w-[65ch] text-base leading-relaxed text-secondary-text">
-            What we're testing right now. Each experiment starts with a real problem on a real Australian brand. Here's what we built, where it's at, and what we've learned so far.
+      {/* Platforms */}
+      <section className="relative isolate overflow-hidden border-y border-border/60 bg-card">
+        <PixelDither style={{ opacity: 0.45 }} />
+        <div className="relative mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <div className="mb-4">
+            <SpriteStack />
+          </div>
+          <p
+            className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em]"
+            style={{ color: "hsl(var(--signal-green-deep))" }}
+          >
+            <PixelStep n="02" />
+            the stack
           </p>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {builds.map((build, index) => {
-              const Icon = buildIcons[index] || Terminal;
-              return (
-                <article key={build.name} className="bit-corners flex flex-col rounded-lg border border-border bg-card p-5 sm:p-6">
-                  <div className="mb-5 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs text-signal-green-light"><Icon className="h-4 w-4" aria-hidden="true" />EXP-{String(index + 1).padStart(2, "0")}</span>
-                    <span className={`rounded border px-2 py-1 font-mono text-[11px] uppercase ${build.status === "live" ? "border-signal-green/30 bg-signal-green/10 text-signal-green-light" : "border-border bg-muted text-muted-foreground"}`} title={build.status === "wip" ? "Work in progress" : "Live"}>
-                      {build.status}
-                    </span>
-                  </div>
-                  <h3 className="mb-4 break-words font-mono text-base font-bold">{build.name}</h3>
-                  <dl className="mb-5 space-y-4 text-sm leading-relaxed">
-                    <div><dt className="mb-1 font-mono text-xs uppercase text-signal-green-light">Problem</dt><dd className="text-secondary-text">{build.problem}</dd></div>
-                    <div><dt className="mb-1 font-mono text-xs uppercase text-signal-green-light">What we built</dt><dd className="text-secondary-text">{build.built}</dd></div>
-                    <div><dt className="mb-1 font-mono text-xs uppercase text-signal-green-light">Status</dt><dd className="text-secondary-text">{build.status === "live" ? "Live" : "Work in progress"}</dd></div>
-                    <div className="border-t border-border pt-4 font-mono text-xs text-muted-text">Log in progress</div>
-                  </dl>
-                  <a href="#training" className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Learn to build this <ArrowRight size={14} /></a>
-                </article>
-              );
-            })}
+          <h2 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-[-0.035em] text-foreground">
+            The platforms I build on
+          </h2>
+          <div className="mt-6 max-w-[220px]">
+            <PixelRule />
           </div>
-        </section>
-        <PixelRule />
-        <section id="training" className="scroll-mt-20 py-12 sm:py-16" aria-labelledby="training-heading">
-          <div className="grid gap-8 sm:grid-cols-2 sm:gap-12">
-            <div>
-              <BookOpen className="mb-4 h-6 w-6 text-primary" aria-hidden="true" />
-              <p className="label-mono mb-3">// coming soon</p>
-              <h2 id="training-heading" className="text-2xl font-bold sm:text-3xl">Learn the builds</h2>
-            </div>
-            <div>
-              <p className="mb-5 text-base leading-relaxed text-secondary-text">We're turning these experiments into hands-on walkthroughs, so you can rebuild them for your own brand step by step.</p>
-              <p className="mb-4 text-sm text-secondary-text">Join the waitlist for training updates through our existing email list.</p>
-              <NewsletterForm source="training" buttonLabel="Join the waitlist" emailLabel="Email address for training updates" />
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section id="community" className="panel-dark relative isolate scroll-mt-20 py-12 sm:py-16" aria-labelledby="community-heading">
-        <div className="mx-auto grid max-w-[1000px] gap-8 px-5 sm:grid-cols-2 sm:gap-12 sm:px-8">
-          <div>
-            <Users className="mb-4 h-6 w-6 text-signal-green" aria-hidden="true" />
-            <p className="mb-3 font-mono text-[11px] uppercase text-terminal-white/60">// open lab</p>
-            <h2 id="community-heading" className="text-2xl font-bold text-terminal-white sm:text-3xl">Experiment with us</h2>
-          </div>
-          <div>
-            <p className="mb-5 text-base leading-relaxed text-terminal-white/75">Bring your own experiments. We're a group of Australian e-commerce operators sharing what we're testing, what broke and what worked, and helping each other get unstuck.</p>
-            <p className="mb-4 text-sm text-terminal-white/65">Join the community waitlist through our existing email list.</p>
-            <NewsletterForm source="community" buttonLabel="Join the lab" emailLabel="Email address for the community waitlist" />
+          <p className="mt-6 max-w-[560px] text-[15px] leading-relaxed text-secondary-text">
+            A working stack, not a hype list. These are the tools I open every
+            day to ship marketing and product.
+          </p>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {[
+              { name: "Shopify", note: "storefront" },
+              { name: "Claude", note: "the brain" },
+              { name: "Codes", note: "shipping" },
+              { name: "Notion", note: "the docs" },
+              { name: "Lovable", note: "builds" },
+              { name: "+ more", note: "always testing" },
+            ].map((p) => (
+              <div
+                key={p.name}
+                className="group relative flex flex-col gap-1 border bg-background px-4 py-5 transition-colors"
+                style={{
+                  borderColor: "hsl(var(--border))",
+                  borderRadius: 0,
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.borderColor = BIT_GREEN)}
+                onMouseLeave={(e) => (e.currentTarget.style.borderColor = "hsl(var(--border))")}
+              >
+                <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                  <PixelCorners color={BIT_GREEN} />
+                </span>
+                <span className="text-[15px] font-bold text-foreground">{p.name}</span>
+                <span
+                  className="font-mono text-[10px] uppercase tracking-[0.12em]"
+                  style={{ color: "hsl(var(--signal-green))" }}
+                >
+                  {p.note}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
-        <section className="py-12 sm:py-16" aria-labelledby="notes-heading">
-          <p className="label-mono mb-3">// field notes</p>
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-4">
-            <h2 id="notes-heading" className="text-2xl font-bold sm:text-3xl">Field notes</h2>
-            <Link to="/blog" className="text-sm font-semibold text-primary hover:underline">All field notes →</Link>
+      {/* Project files & code */}
+      <section className="relative isolate overflow-hidden border-b border-border bg-background">
+        <div className="relative mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <div className="mb-4">
+            <SpriteOperator />
           </div>
-          <p className="mb-7 text-base leading-relaxed text-secondary-text">I'm Matthew. These are my notes on what I've tried, what worked and what I'm still figuring out.</p>
-          {isLoading ? (
-            <p role="status" className="text-sm text-muted-text">Loading field notes…</p>
-          ) : isError ? (
-            <p role="status" className="text-sm text-muted-text">Field notes couldn't load just now. <Link to="/blog" className="text-primary hover:underline">Visit the blog →</Link></p>
-          ) : posts.length > 0 ? (
-            <div>{posts.map((post) => <PostCard key={post._id} post={post} />)}</div>
-          ) : (
-            <p className="text-sm text-muted-text">No field notes published yet.</p>
-          )}
-        </section>
-        <PixelRule />
-        <section className="py-12 sm:py-16" aria-labelledby="reads-heading">
-          <p className="label-mono mb-3">// good reads</p>
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="reads-heading" className="text-2xl font-bold sm:text-3xl">Good Reads</h2>
-            <Link to="/reads" className="text-sm font-semibold text-primary hover:underline">All reads →</Link>
+          <p
+            className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em]"
+            style={{ color: "hsl(var(--signal-green-deep))" }}
+          >
+            <PixelStep n="03" />
+            project files & code
+          </p>
+          <h2 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-[-0.035em] text-foreground">
+            Pull the project files apart
+          </h2>
+          <div className="mt-6 max-w-[220px]">
+            <PixelRule />
           </div>
-          {goodReads.length > 0 ? (
-            <ul className="divide-y divide-border">
-              {goodReads.slice(0, 2).map((read) => (
-                <li key={read.url} className="py-5">
-                  <a href={read.url} target="_blank" rel="noopener noreferrer" className="group block">
-                    <p className="label-mono mb-2">{read.source}</p>
-                    <h3 className="text-lg font-bold group-hover:text-primary">{read.title} ↗</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-secondary-text">{read.description}</p>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : <p className="text-sm text-muted-text">No reads shared yet.</p>}
-        </section>
-      </div>
-      </div>
+          <p className="mt-6 max-w-[560px] text-[16px] leading-[1.7] text-secondary-text">
+            I drop project files and source on GitHub so you can pull them
+            apart, reuse them, and break them. Everything I build ships with
+            the receipts.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center gap-2.5 border bg-card px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors"
+              style={{ borderRadius: 0, borderColor: "hsl(var(--border))" }}
+              onMouseEnter={(e) => (e.currentTarget.style.borderColor = BIT_GREEN)}
+              onMouseLeave={(e) => (e.currentTarget.style.borderColor = "hsl(var(--border))")}
+            >
+              <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                <PixelCorners color={BIT_GREEN_LIGHT} />
+              </span>
+              GitHub
+              <PixelArrow color={BIT_GREEN} size={8} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Community — its own night-drive plate */}
+      <section className="panel-dark blend-top blend-bottom relative isolate overflow-hidden">
+        <PixelRoad
+          className="pointer-events-none absolute bottom-0 left-1/2 w-[620px] max-w-none -translate-x-1/2"
+          height={200}
+          opacity={0.1}
+        />
+        <div className="relative mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <div className="mb-4">
+            <SpriteCommunity />
+          </div>
+          <p
+            className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em]"
+            style={{ color: "hsl(var(--signal-green-light))" }}
+          >
+            <PixelStep n="04" />
+            community
+          </p>
+          <h2
+            className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-[-0.035em]"
+            style={{ color: "hsl(var(--signal-green-light))" }}
+          >
+            Build with me, not alone
+          </h2>
+          <div className="mt-6 max-w-[220px]">
+            <PixelRule />
+          </div>
+          <p
+            className="mt-6 max-w-[560px] text-[16px] leading-[1.7]"
+            style={{ color: "hsl(var(--terminal-white) / 0.75)" }}
+          >
+            I run a WhatsApp community where I share builds, early experiments,
+            and the stuff that doesn't make it to the blog. Show up, ask
+            questions, and steal whatever helps.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="https://whatsapp.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center gap-2.5 border px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors"
+              style={{
+                borderRadius: 0,
+                borderColor: "hsl(var(--signal-green) / 0.4)",
+                color: "hsl(var(--signal-green-light))",
+                backgroundColor: "hsl(var(--signal-green) / 0.08)",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.borderColor = BIT_GREEN)}
+              onMouseLeave={(e) => (e.currentTarget.style.borderColor = "hsl(var(--signal-green) / 0.4)")}
+            >
+              <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                <PixelCorners color={BIT_GREEN_LIGHT} />
+              </span>
+              WhatsApp community
+              <PixelArrow color={BIT_GREEN} size={8} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Monthly drop / newsletter */}
+      <section className="relative isolate overflow-hidden bg-card">
+        <PixelDither style={{ opacity: 0.45 }} />
+        <div className="relative mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <div className="mb-4">
+            <SpriteMail />
+          </div>
+          <p
+            className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em]"
+            style={{ color: "hsl(var(--signal-green-deep))" }}
+          >
+            <PixelStep n="05" />
+            monthly drop
+          </p>
+          <h2 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-[-0.035em] text-foreground">
+            Join the newsletter
+          </h2>
+          <div className="mt-6 max-w-[220px]">
+            <PixelRule />
+          </div>
+          <p className="mt-6 max-w-[560px] text-[16px] leading-[1.7] text-secondary-text">
+            One email a month. The best build I shipped, the tool that
+            changed how I work, and one thing worth reading. No noise, no
+            gated content.
+          </p>
+          <div className="mt-7 max-w-[420px]">
+            <NewsletterForm source="home-newsletter" />
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-text">
+              monthly, unsubscribe anytime
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
+

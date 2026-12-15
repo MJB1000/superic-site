@@ -247,9 +247,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         )}
         <div className="mt-auto flex flex-wrap items-center gap-4 pt-2">
           {reserved ? (
-            <span className="inline-flex flex-col gap-2 text-[13px] text-muted-text">
-              <span className="inline-flex items-center gap-2 font-mono"><span className="h-1.5 w-1.5 rounded-full bg-muted-text" /> in the lab</span>
-              <span className="text-xs leading-relaxed">Where we test new AI tools on real brands before teaching them.</span>
+            <span className="inline-flex items-center gap-2 font-mono text-[13px] text-muted-text">
+              <span className="h-1.5 w-1.5 rounded-full bg-muted-text" /> in the lab
             </span>
           ) : (
             <a

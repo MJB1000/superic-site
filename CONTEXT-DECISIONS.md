@@ -13,19 +13,18 @@ These come from the project's own instructions file (`AGENTS.md`) and the
 workspace rules that govern this project.
 
 **From `AGENTS.md`:**
-- Render the community homepage from `src/pages/Index.tsx` at `/`. It is the only
-  homepage — the alternate variants were removed on 2026-11-26 (see section 6).
-- Keep homepage build summaries in `src/lib/builds.ts`, separate from the Projects
-  catalogue so community positioning does not replace existing projects.
-- Reuse the existing newsletter subscription transport for homepage waitlists;
-  configurable labels distinguish their purpose without introducing another service.
+- Render the homepage from `src/pages/Index.tsx` at `/`: the 8-bit "SUPER EYE SEE"
+  CRT night-drive design ported from SuperEyeSee V2 on 2026-12-15. It is the only
+  homepage — alternate variants stay removed (see section 6).
+- Every signup form reuses the existing subscription transport; a `source` label
+  distinguishes each form's purpose without introducing another service.
 
 **From workspace rules:**
 - `/` renders `src/pages/Index.tsx`. *(Superseded 2026-11-26: the former rule to
   keep alternate homepage routes accessible no longer applies — see section 6.)*
-- Homepage build summaries stay in `src/lib/builds.ts`, separate from the Projects
-  catalogue.
-- Homepage waitlists reuse the existing newsletter subscription transport.
+- *(Superseded 2026-12-15: the `src/lib/builds.ts` build summaries and the
+  homepage waitlists belonged to the community homepage, which was replaced by
+  the V2 design — see section 6.)*
 
 **From project memory (`memory/`):**
 - Design: light editorial surface (#fafafa) with indigo #4F46E5 accent, mono
@@ -136,3 +135,13 @@ workspace rules that govern this project.
   `src/lib/crt-drive.js`, `src/lib/crt-static.js`, `src/components/BitSprites.tsx`
   and the unused `PixelArrow` / `PixelDither` / `PixelCorners` exports of
   `BitGraphics.tsx`. Both pages remain recoverable from the baseline commit.
+- 2026-12-15: the owner chose the SuperEyeSee V2 Lovable design
+  (`MJB1000/supereyesee-v2`, Lovable project `1cafcb14`) over the
+  "STEAL MY AI WORKFLOW" community homepage. V2's own changes since the shared
+  ancestor `58f2732` (2026-08-07) were ported: its CRT "night drive" page is now
+  `src/pages/Index.tsx` at `/`, with V2's title/description and copy, and the
+  CRT/sprite code restored. V1's October "SuperIC: an AI lab for Australian
+  e-commerce" repositioning (community homepage, `src/lib/builds.ts`,
+  training/community waitlists, `.homepage-lab` palette) was dropped. Cleanup
+  work was kept: Google Sheet signups, no Lovable tooling, tests, code splitting.
+  The "STEAL" homepage stays recoverable from commit `0d2f0c2`.

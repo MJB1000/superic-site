@@ -286,30 +286,6 @@
     border-radius: 0.25em;
   }
 
-  /* Local terminal palette: other pages keep their existing theme. */
-  .homepage-lab {
-    --background: var(--terminal-black);
-    --foreground: var(--terminal-white);
-    --card: 240 6% 10%;
-    --card-foreground: var(--terminal-white);
-    --primary: var(--signal-green-light);
-    --primary-foreground: var(--terminal-black);
-    --border: 240 5% 22%;
-    --input: 240 5% 22%;
-    --ring: var(--signal-green-light);
-    --muted: 240 6% 14%;
-    --muted-foreground: 0 0% 65%;
-    --secondary-text: 0 0% 74%;
-    --muted-text: 0 0% 60%;
-    background-image: repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 3px,
-      hsl(var(--terminal-white) / 0.015) 3px,
-      hsl(var(--terminal-white) / 0.015) 4px
-    );
-  }
-
 }
 
 @layer utilities {
