@@ -1,0 +1,3 @@
+# Tests live next to the code they test, but Vercel turns every file in api/
+# into a serverless function. Keep test files out of deployments.
+api/**/*.test.ts
