@@ -99,7 +99,7 @@ export default function Index() {
               public. Follow along and steal what works.
             </p>
             <div className="mt-6 max-w-[420px]">
-              <NewsletterForm source="hero" buttonLabel={STAY_UPDATED} />
+              <NewsletterForm source="hero" buttonLabel={STAY_UPDATED} tone="dark" />
               <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-white/55">
                 weekly project updates · nothing gated
               </p>
@@ -144,13 +144,14 @@ export default function Index() {
       <BuildJourney />
 
       {/* Newsletter: actionable projects and insights */}
-      <section className="panel-dark blend-top blend-bottom relative isolate overflow-hidden">
+      <section className="panel-dark blend-top relative isolate overflow-hidden">
         <PixelRoad
           className="pointer-events-none absolute bottom-0 left-1/2 w-[620px] max-w-none -translate-x-1/2"
           height={200}
           opacity={0.1}
         />
-        <div className="relative z-30 mx-auto grid max-w-[1180px] gap-8 px-5 pb-44 pt-32 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,420px)] md:items-end">
+        <PixelHills className="pointer-events-none absolute inset-x-0 bottom-0 z-10" height={72} transparent opacity={0.45} />
+        <div className="relative z-30 mx-auto grid max-w-[1180px] gap-8 px-5 pb-24 pt-32 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,420px)] md:items-end">
           <div>
             <div className="mb-4">
               <SpriteMail />
@@ -167,7 +168,7 @@ export default function Index() {
             </p>
           </div>
           <div>
-            <NewsletterForm source="home-newsletter" buttonLabel={STAY_UPDATED} />
+            <NewsletterForm source="home-newsletter" buttonLabel={STAY_UPDATED} tone="dark" />
             <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-white/55">
               weekly · unsubscribe anytime
             </p>

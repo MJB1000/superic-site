@@ -97,7 +97,8 @@ export default function BlogPost() {
         }
       />
 
-      <article className="mx-auto max-w-[720px] px-5 py-12 md:py-16">
+      <article className="mx-auto max-w-[1180px] px-5 pb-12 pt-4 sm:px-8 md:pb-16">
+        <div className="max-w-[720px]">
         {/* Title + meta strip (re-stated for in-article context) */}
         <header ref={titleRef} className="mb-10" style={{ opacity: 0 }}>
           <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -128,18 +129,6 @@ export default function BlogPost() {
           </div>
         </header>
 
-        {/* Thesis pull-quote — anchors the page around the argument */}
-        {(post.thesis || post.excerpt) && (
-          <aside className="mb-12 border-l-2 border-primary pl-5 md:pl-6">
-            <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
-              Thesis
-            </div>
-            <p className="text-[18px] leading-[1.55] tracking-[-0.005em] text-foreground md:text-[20px]">
-              {post.thesis || post.excerpt}
-            </p>
-          </aside>
-        )}
-
         {/* Body */}
         <div className="pb-12">
           <PortableTextRenderer content={post.body} />
@@ -151,6 +140,7 @@ export default function BlogPost() {
             <AuthorCard author={post.author} />
           </div>
         )}
+        </div>
       </article>
 
       {/* Related */}

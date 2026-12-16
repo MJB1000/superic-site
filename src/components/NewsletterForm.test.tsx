@@ -4,7 +4,7 @@ import NewsletterForm from "./NewsletterForm";
 
 function submit(email: string) {
   fireEvent.change(screen.getByLabelText("Email address"), { target: { value: email } });
-  fireEvent.click(screen.getByRole("button", { name: "Subscribe" }));
+  fireEvent.click(screen.getByRole("button", { name: "Stay updated" }));
 }
 
 describe("NewsletterForm", () => {

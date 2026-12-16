@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { STAY_UPDATED } from "@/lib/nav";
 
 /** Where a form sits. Saved in the signup sheet's "Form" column so signups can be told apart. */
 export type SignupSource = "hero" | "home-newsletter" | "footer" | "post" | "newsletter";
@@ -9,6 +10,8 @@ interface NewsletterFormProps {
   buttonLabel?: string;
   emailLabel?: string;
   source: SignupSource;
+  /** "dark" when the form sits on a dark CRT panel, so messages stay readable. */
+  tone?: "light" | "dark";
 }
 
 type Status = "idle" | "loading" | "success" | "invalid" | "error";
@@ -20,10 +23,13 @@ type Status = "idle" | "loading" | "success" | "invalid" | "error";
  */
 export default function NewsletterForm({
   compact,
-  buttonLabel = "Subscribe",
+  buttonLabel = STAY_UPDATED,
   emailLabel = "Email address",
   source,
+  tone = "light",
 }: NewsletterFormProps) {
+  const okText = tone === "dark" ? "text-signal-green-light" : "text-primary";
+  const errText = tone === "dark" ? "text-red-300" : "text-destructive";
   const emailId = useId();
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState(""); // honeypot — real people never see it
@@ -53,7 +59,7 @@ export default function NewsletterForm({
 
   if (status === "success") {
     return (
-      <p role="status" className="font-mono text-sm text-primary">
+      <p role="status" className={`font-mono text-sm ${okText}`}>
         You're in — see you in your inbox.
       </p>
     );
@@ -82,24 +88,24 @@ export default function NewsletterForm({
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@company.com"
         required
-        className={`min-w-0 flex-[1_1_160px] rounded-lg border border-border bg-card px-4 font-sans text-sm text-foreground placeholder:text-muted-text transition-all duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/10 ${
+        className={`min-w-0 flex-[1_1_160px] border border-border bg-card px-4 font-sans text-sm text-foreground placeholder:text-muted-text transition-colors duration-200 focus:border-signal-green focus:outline-none focus:ring-2 focus:ring-signal-green-light ${
           compact ? "py-2.5" : "py-3.5"
         }`}
       />
       <Button
         type="submit"
         disabled={status === "loading"}
-        className={`h-auto rounded-lg bg-primary font-semibold text-primary-foreground transition-colors duration-200 hover:opacity-90 active:opacity-80 disabled:opacity-50 ${
-          compact ? "px-4 py-2.5 text-sm" : "px-6 py-3.5 text-sm"
+        className={`h-auto bg-signal-green-light font-mono font-bold uppercase tracking-[0.12em] text-terminal-black shadow-[3px_3px_0_0_hsl(var(--signal-green-deep))] transition-transform duration-150 hover:-translate-y-px hover:bg-signal-green-light active:translate-y-0 disabled:opacity-50 ${
+          compact ? "px-4 py-2.5 text-[11px]" : "px-5 py-3.5 text-[12px]"
         }`}
       >
         {status === "loading" ? "Sending…" : buttonLabel}
       </Button>
       {status === "invalid" && (
-        <p role="alert" className="mt-2 w-full font-mono text-xs text-destructive">That email doesn't look right — check it and try again.</p>
+        <p role="alert" className={`mt-2 w-full font-mono text-xs ${errText}`}>That email doesn't look right — check it and try again.</p>
       )}
       {status === "error" && (
-        <p role="alert" className="mt-2 w-full font-mono text-xs text-destructive">Something went wrong. Try again.</p>
+        <p role="alert" className={`mt-2 w-full font-mono text-xs ${errText}`}>Something went wrong. Try again.</p>
       )}
     </form>
   );

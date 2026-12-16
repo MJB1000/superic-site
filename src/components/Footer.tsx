@@ -1,80 +1,76 @@
 import { Link, useLocation } from "react-router-dom";
 import NewsletterForm from "./NewsletterForm";
-import NowStrip from "./NowStrip";
 import BitBand from "./BitBand";
 import { PixelRule } from "./BitGraphics";
-import { STAY_UPDATED } from "@/lib/nav";
+import { STAY_UPDATED, siteSections } from "@/lib/nav";
 
 /** Pages that already end with a signup form, so the footer doesn't repeat it. */
 const PAGES_WITH_SIGNUP = new Set(["/", "/newsletter"]);
+/** Pages whose last section is already the dark plate, so no light-to-dark horizon is needed. */
+const PAGES_ENDING_DARK = new Set(["/"]);
 
+/**
+ * The page drives into the night: BitBand fades the light page into the dark
+ * plate, and the whole footer stays on that plate, full width, so there is no
+ * seam or boxed gradient under the horizon.
+ */
 export default function Footer() {
   const { pathname } = useLocation();
   const showSignup = !PAGES_WITH_SIGNUP.has(pathname);
-  return (
-    <footer className="relative bg-card">
-      {/* 8-bit horizon: the page white drives down into the night plate */}
-      <BitBand height={128} />
-      <div className="blend-dark-top relative mx-auto max-w-[1180px] px-5 py-14 sm:px-8">
+  const endsDark = PAGES_ENDING_DARK.has(pathname);
 
+  return (
+    <footer className="panel-dark relative">
+      {!endsDark && <BitBand height={128} />}
+      <div className="mx-auto max-w-[1180px] px-5 pb-12 pt-6 sm:px-8">
         {showSignup && (
-          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
-            {/* Newsletter CTA */}
-            <div>
-              <h3 className="label-mono !text-foreground">Follow the build, weekly</h3>
-              <p className="mb-5 mt-2 max-w-[42ch] text-[14px] leading-relaxed text-secondary-text">
-                Project updates by email: what I built, the workflow behind it, and how to run it yourself.
-              </p>
-              <div className="max-w-md">
-                <NewsletterForm compact source="footer" buttonLabel={STAY_UPDATED} />
-              </div>
-            </div>
-            <div className="md:max-w-[280px] md:justify-self-end">
-              <NowStrip />
-            </div>
+          <div className="mb-12 max-w-[520px]">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-signal-green-light">
+              Follow the build, weekly
+            </h2>
+            <p className="mb-5 mt-2 max-w-[44ch] text-[14px] leading-relaxed text-terminal-white/70">
+              Project updates by email: what I built, the workflow behind it, and how to run it yourself.
+            </p>
+            <NewsletterForm compact source="footer" buttonLabel={STAY_UPDATED} tone="dark" />
           </div>
         )}
 
-        {/* Bottom bar */}
-        <div className={showSignup ? "mt-12 opacity-60" : "opacity-60"}>
+        <div className="opacity-60">
           <PixelRule />
         </div>
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <span className="font-mono text-[11px] text-muted-text">
-            © {new Date().getFullYear()} Super Eye See (IC)
-          </span>
-          <div className="flex gap-5 font-mono text-[11px] uppercase tracking-[0.12em]">
-            <Link
-              to="/social"
-              className="text-muted-text transition-colors hover:text-foreground"
-            >
-              Instagram
-            </Link>
+        <div className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+            {siteSections.map((s) => (
+              <Link key={s.to} to={s.to} className="text-terminal-white/60 transition-colors hover:text-signal-green-light">
+                {s.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em]">
             <a
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-text transition-colors hover:text-foreground"
+              className="text-terminal-white/60 transition-colors hover:text-signal-green-light"
             >
               Twitter/X
             </a>
-
             <a
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-text transition-colors hover:text-foreground"
+              className="text-terminal-white/60 transition-colors hover:text-signal-green-light"
             >
               LinkedIn
             </a>
-            <Link
-              to="/newsletter"
-              className="text-muted-text transition-colors hover:text-foreground"
-            >
+            <Link to="/newsletter" className="text-terminal-white/60 transition-colors hover:text-signal-green-light">
               Newsletter
             </Link>
           </div>
         </div>
+        <p className="mt-8 font-mono text-[11px] text-terminal-white/45">
+          © {new Date().getFullYear()} Super Eye See (IC) · building in the open
+        </p>
       </div>
     </footer>
   );

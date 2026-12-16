@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Home, Menu, X } from "lucide-react";
 import { siteSections, STAY_UPDATED } from "@/lib/nav";
 import { PixelStep } from "./BitGraphics";
 import { BIT_GREEN_LIGHT } from "@/lib/bit-palette";
@@ -42,6 +42,19 @@ export default function TopNav() {
 
       {open && (
         <nav aria-label="Quick nav" className="border-t border-terminal-white/10 px-5 py-3">
+          <Link
+            to="/"
+            onClick={() => setOpen(false)}
+            aria-current={isActive("/") ? "page" : undefined}
+            className={`flex items-center gap-3 py-2.5 font-mono text-[12px] uppercase tracking-[0.14em] ${
+              isActive("/") ? "text-signal-green-light" : "text-terminal-white/70 hover:text-terminal-white"
+            }`}
+          >
+            <span className="flex w-[22px] justify-center">
+              <Home size={13} aria-hidden />
+            </span>
+            Home
+          </Link>
           {siteSections.map((s) => (
             <Link
               key={s.to}

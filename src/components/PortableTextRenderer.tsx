@@ -1,5 +1,6 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import NewsletterForm from "./NewsletterForm";
+import { STAY_UPDATED } from "@/lib/nav";
 import type { ComponentProps } from "react";
 
 const components: PortableTextComponents = {
@@ -129,13 +130,13 @@ const components: PortableTextComponents = {
     newsletterCta: ({ value }) => (
       <div className="my-8 rounded-xl border border-border bg-card p-7 text-center">
         <h3 className="mb-1.5 text-lg font-bold text-foreground">
-          {value.heading || "Get the operator's briefing"}
+          {value.heading || "Follow the build"}
         </h3>
         <p className="mb-4 text-[13px] text-secondary-text">
-          {value.body || "One insight, one system, one link. Every Tuesday."}
+          {value.body || "Weekly project updates: what I built, the workflow behind it, and how to run it yourself."}
         </p>
         <div className="mx-auto max-w-sm">
-          <NewsletterForm compact source="post" />
+          <NewsletterForm compact source="post" buttonLabel={STAY_UPDATED} />
         </div>
       </div>
     ),

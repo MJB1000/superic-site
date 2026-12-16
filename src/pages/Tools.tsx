@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { goodReads } from "@/lib/config";
 import SEOHead from "@/components/SEOHead";
 import ToolCard from "@/components/ToolCard";
 import PageHeader from "@/components/PageHeader";
@@ -43,12 +44,14 @@ export default function Tools() {
         title="Discoveries"
         intro="The tools, repos and reading I keep going back to. If one helps you, take it and build something."
       >
+        {goodReads.length > 0 && (
         <Link
           to="/reads"
           className="mt-6 inline-flex items-center gap-2 border border-signal-green/50 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal-green-light hover:border-signal-green-light"
         >
           Good reads too <span aria-hidden>→</span>
         </Link>
+        )}
       </PageHeader>
 
       <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-4 sm:px-8">

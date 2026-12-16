@@ -24,7 +24,7 @@ export default function Newsletter() {
         intro="Follow the build by email. Each week: what I built, the workflow behind it, and how to run it yourself. No noise, nothing gated."
       >
         <div className="mt-7 max-w-[440px]">
-          <NewsletterForm source="newsletter" buttonLabel={STAY_UPDATED} />
+          <NewsletterForm source="newsletter" buttonLabel={STAY_UPDATED} tone="dark" />
           <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-white/55">
             weekly · unsubscribe anytime
           </p>

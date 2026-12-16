@@ -4,8 +4,11 @@
 
 import { FlaskConical, Layers, Instagram, BookOpen, type LucideIcon } from "lucide-react";
 
+/** The four section routes. Typing them means a wrong path fails the build, not the page. */
+export type SectionPath = "/projects" | "/blog" | "/social" | "/tools";
+
 export interface SiteSection {
-  to: string;
+  to: SectionPath;
   /** Journey step shown as a pixel marker: 01, 02, ... */
   step: string;
   label: string;
@@ -45,10 +48,9 @@ export const siteSections: SiteSection[] = [
   },
 ];
 
-export function sectionFor(path: string): SiteSection {
-  const found = siteSections.find((s) => s.to === path);
-  if (!found) throw new Error(`No site section for ${path}`);
-  return found;
+export function sectionFor(path: SectionPath): SiteSection {
+  // Every SectionPath has an entry above, so this lookup always succeeds.
+  return siteSections.find((s) => s.to === path) as SiteSection;
 }
 
 /** Call to action used on every signup form and the nav. */

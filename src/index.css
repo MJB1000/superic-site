@@ -35,7 +35,7 @@
     --input: 0 0% 90%;
     --ring: 160 90% 26%;
 
-    --radius: 0.625rem;
+    --radius: 0px;
 
     /* Custom tokens */
     --terminal-black: 240 6% 7%;
@@ -283,7 +283,7 @@
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
     padding: 0.1em 0.28em;
-    border-radius: 0.25em;
+    border-radius: 0;
   }
 
 }

@@ -4,12 +4,12 @@
 // so the step number and label match the sidebar and the homepage.
 
 import type { ReactNode } from "react";
-import { sectionFor } from "@/lib/nav";
+import { sectionFor, type SectionPath } from "@/lib/nav";
 import { PixelHills, PixelStep } from "./BitGraphics";
 
 interface PageHeaderProps {
   /** One of the paths in src/lib/nav.ts; supplies the step number and kicker. */
-  section?: string;
+  section?: SectionPath;
   /** Kicker text when the page is not one of the four sections. */
   kicker?: string;
   title: string;
@@ -49,8 +49,11 @@ export default function PageHeader({ section, kicker, title, intro, children }: 
       {/* fade into the light page */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16"
-        style={{ background: "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-12"
+        style={{
+          background:
+            "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0.85) 30%, hsl(var(--background) / 0.35) 65%, hsl(var(--background) / 0) 100%)",
+        }}
       />
 
       <div className="relative z-30 mx-auto max-w-[1180px] px-5 pb-28 pt-12 sm:px-8 md:pt-16">

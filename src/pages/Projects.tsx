@@ -2,8 +2,8 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ImageOff } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Kicker from "@/components/Kicker";
-import BitBand from "@/components/BitBand";
-import { PixelRule } from "@/components/BitGraphics";
+import { PixelArrow, PixelRule } from "@/components/BitGraphics";
+import { BIT_GREEN } from "@/lib/bit-palette";
 import PageHeader from "@/components/PageHeader";
 import { projects, type ProjectItem } from "@/lib/projects";
 
@@ -41,17 +41,17 @@ export default function Projects() {
       <div className="bg-background">
         {/* PROJECTS */}
         <section id="projects" className="relative isolate scroll-mt-16">
-          <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,68px)] pb-[clamp(64px,10vh,120px)] pt-6">
-            <div className="mb-12">
+          <div className="mx-auto max-w-[1180px] px-5 pb-16 pt-6 sm:px-8">
+            <div className="mb-10">
               <Kicker>the work</Kicker>
-              <h2 className="mt-3.5 font-sans text-[clamp(32px,4.5vw,56px)] font-black leading-[1.05] tracking-[-0.03em] text-foreground">
+              <h2 className="mt-3 text-[clamp(26px,3.6vw,40px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground">
                 Have a look. Then go make yours.
               </h2>
-              <p className="mt-3.5 max-w-[560px] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-muted-text">
+              <p className="mt-3 max-w-[560px] text-[15px] leading-relaxed text-secondary-text">
                 Real screenshots, live demos, honest notes. The list grows every
                 time I learn something new.
               </p>
-              <div className="mt-7 max-w-[360px] opacity-70">
+              <div className="mt-6 max-w-[220px]">
                 <PixelRule />
               </div>
             </div>
@@ -66,9 +66,9 @@ export default function Projects() {
 
         {/* AUTHOR BAND */}
         <section>
-          <div className="mx-auto max-w-[1200px] grid items-start gap-[clamp(24px,5vw,72px)] px-[clamp(20px,5vw,68px)] py-[clamp(48px,8vh,96px)] md:grid-cols-[minmax(0,220px)_1fr]">
+          <div className="mx-auto grid max-w-[1180px] items-start gap-4 border-t border-border px-5 py-12 sm:px-8 md:grid-cols-[minmax(0,220px)_1fr] md:gap-10">
             <Kicker className="whitespace-nowrap">who's behind this</Kicker>
-            <p className="m-0 max-w-[760px] font-sans text-[clamp(20px,2.4vw,28px)] font-medium leading-[1.45] tracking-[-0.015em] text-foreground">
+            <p className="m-0 max-w-[62ch] text-[17px] leading-[1.65] text-foreground">
               I'm Matthew — a marketer learning to build with AI, in public. Each
               project here started as something I needed, then became something I
               could share. I write up the how and why on{" "}
@@ -83,8 +83,6 @@ export default function Projects() {
           </div>
         </section>
 
-        {/* closing horizon */}
-        <BitBand height={132} road={false} />
       </div>
     </>
   );
@@ -155,10 +153,10 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               href={demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 font-sans text-[15px] font-semibold text-primary"
+              className="group inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary hover:text-foreground"
             >
-              Try the live demo{" "}
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+              Try the live demo
+              <PixelArrow color={BIT_GREEN} size={7} />
             </a>
           )}
           {secondary && !reserved && (

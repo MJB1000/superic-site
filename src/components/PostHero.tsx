@@ -1,5 +1,9 @@
 import { useEffect, useRef } from "react";
 import MatrixRain from "@/lib/matrix-rain.js";
+import { sectionFor } from "@/lib/nav";
+import { PixelHills, PixelStep } from "./BitGraphics";
+
+const blogSection = sectionFor("/blog");
 
 export type HeroAnimationKey =
   | "matrix"
@@ -70,8 +74,8 @@ export default function PostHero({
 
   return (
     <section
-      className="relative isolate w-full overflow-hidden border-b border-border bg-background"
-      style={{ minHeight: 420, height: "62vh", maxHeight: 680 }}
+      className="panel-dark relative isolate w-full overflow-hidden"
+      style={{ minHeight: 400, height: "58vh", maxHeight: 620 }}
     >
       {/* Animation slot */}
       {usesCanvas && (
@@ -89,54 +93,56 @@ export default function PostHero({
         />
       )}
 
-      {/* Scrim for legibility */}
+      {/* Dark scrim so the copy reads over the animation (same CRT plate as the page headers) */}
       <div
         className="pointer-events-none absolute inset-0 z-10"
         style={{
           background: `
-            radial-gradient(120% 100% at 12% 85%, hsl(var(--background) / 0.95) 0%, hsl(var(--background) / 0.55) 40%, hsl(var(--background) / 0) 72%),
-            linear-gradient(180deg, hsl(var(--background) / 0.55) 0%, hsl(var(--background) / 0) 28%),
-            linear-gradient(0deg, hsl(var(--background)) 2%, hsl(var(--background) / 0) 36%)
+            radial-gradient(110% 100% at 10% 90%, hsl(var(--terminal-black) / 0.92) 0%, hsl(var(--terminal-black) / 0.6) 45%, hsl(var(--terminal-black) / 0.25) 75%),
+            linear-gradient(180deg, hsl(var(--terminal-black) / 0.5) 0%, hsl(var(--terminal-black) / 0) 30%)
           `,
         }}
       />
 
-      {/* Subtle scanlines */}
+      {/* Scanlines */}
       <div
-        className="pointer-events-none absolute inset-0 z-20 opacity-25 mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 z-20"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(0deg, transparent 0 3px, hsl(var(--terminal-white) / 0.03) 3px 4px)",
+        }}
+      />
+
+      {/* Horizon + fade into the article, matching PageHeader */}
+      <PixelHills className="pointer-events-none absolute inset-x-0 bottom-0 z-20" height={88} transparent opacity={0.55} />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-12"
         style={{
           background:
-            "repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,0.22) 3px, rgba(0,0,0,0) 4px)",
+            "linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0.85) 30%, hsl(var(--background) / 0.35) 65%, hsl(var(--background) / 0) 100%)",
         }}
       />
 
       {/* Thesis copy */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1080px] flex-col justify-end px-[clamp(24px,5vw,68px)] pb-[clamp(34px,5vw,64px)] pt-[clamp(48px,8vw,96px)]">
-        {eyebrow && (
-          <span className="mb-5 inline-flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-primary">
-            <span className="h-px w-[28px] bg-primary" />
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))]" />
-            {eyebrow}
-          </span>
-        )}
+      <div className="relative z-30 mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-24 pt-12 sm:px-8">
+        <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
+          <PixelStep n={blogSection.step} />
+          {eyebrow ? `${blogSection.label} · ${eyebrow}` : blogSection.label}
+        </p>
         <h1
-          className="m-0 max-w-[22ch] font-bold leading-[0.98] tracking-[-0.03em] text-foreground"
+          className="m-0 max-w-[24ch] font-extrabold leading-[1.02] tracking-[-0.035em] text-signal-green-light"
           style={{
-            fontSize: "clamp(34px, 5.2vw, 68px)",
-            textShadow: "0 2px 44px rgba(0,0,0,.9)",
+            fontSize: "clamp(30px, 4.6vw, 58px)",
+            textShadow: "0 0 2px hsl(var(--signal-green) / 0.8), 0 0 32px hsl(var(--signal-green) / 0.35)",
             textWrap: "balance",
           }}
         >
           {title}
         </h1>
         {thesis && (
-          <p
-            className="mt-6 max-w-[58ch] text-[clamp(16px,1.55vw,21px)] leading-[1.5] text-body-text"
-            style={{ textShadow: "0 1px 18px rgba(0,0,0,.8)" }}
-          >
-            <span className="bg-primary/15 px-1.5 py-0.5 text-foreground decoration-primary/60 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
-              {thesis}
-            </span>
+          <p className="mt-5 max-w-[62ch] text-[clamp(15px,1.4vw,18px)] leading-[1.6] text-terminal-white/80">
+            {thesis}
           </p>
         )}
       </div>
@@ -185,7 +191,7 @@ function GradientLayer() {
       className="absolute inset-0 z-0"
       style={{
         background:
-          "linear-gradient(135deg, hsl(var(--primary) / 0.35), hsl(var(--background)) 55%), radial-gradient(80% 60% at 80% 20%, hsl(var(--primary) / 0.25), transparent 70%)",
+          "linear-gradient(135deg, hsl(var(--signal-green) / 0.3), hsl(var(--terminal-black)) 55%), radial-gradient(80% 60% at 80% 20%, hsl(var(--signal-green) / 0.2), transparent 70%)",
       }}
     />
   );

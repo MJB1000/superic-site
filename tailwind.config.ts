@@ -79,10 +79,19 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      // Pixel style: square corners everywhere. Every rounded-* utility
+      // (including shadcn's lg/md/sm) resolves to 0, so cards, tags, inputs,
+      // buttons and status dots all read as 8-bit blocks.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        none: "0px",
+        sm: "0px",
+        DEFAULT: "0px",
+        md: "0px",
+        lg: "0px",
+        xl: "0px",
+        "2xl": "0px",
+        "3xl": "0px",
+        full: "0px",
       },
       keyframes: {
         "accordion-down": {
