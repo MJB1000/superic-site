@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { sanityClient, queries } from "@/lib/sanity";
 import SEOHead from "@/components/SEOHead";
+import NextExit from "@/components/NextExit";
 import PostCard from "@/components/PostCard";
 import PageHeader from "@/components/PageHeader";
 import { PixelRule } from "@/components/BitGraphics";
@@ -59,6 +60,7 @@ export default function Blog() {
         )}
         </div>
       </div>
+      <NextExit from="/blog" />
     </>
   );
 }

@@ -20,7 +20,8 @@ for (const route of routes) {
 
 test("unknown deep links show the 404 page", async ({ page }) => {
   await page.goto("/v4-matrix");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/not found/i);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/wrong turn/i);
+  await expect(page.getByRole("link", { name: /u-turn to home/i })).toHaveAttribute("href", "/");
 });
 
 test("project screenshots served from public/projects load", async ({ page }) => {
@@ -49,4 +50,26 @@ test("quick nav lists exactly the four sections, in homepage order, with matchin
   expect(labels).toEqual(["home", "01 live builds", "02 systems & workflows", "03 reels & training", "04 discoveries"]);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Live builds");
   await expect(nav.getByRole("link", { name: /live builds/i })).toHaveAttribute("aria-current", "page");
+});
+
+test("each section ends with a next-exit sign that drives on to the next section", async ({ page }) => {
+  const chain: [string, string, RegExp][] = [
+    ["/projects", "/blog", /next exit/i],
+    ["/blog", "/social", /next exit/i],
+    ["/social", "/tools", /next exit/i],
+    ["/tools", "/projects", /back to the start/i],
+  ];
+  for (const [from, to, label] of chain) {
+    await page.goto(from);
+    const sign = page.getByRole("navigation", { name: "Next section" }).getByRole("link");
+    await expect(sign).toHaveAttribute("href", to);
+    await expect(sign).toContainText(label);
+  }
+});
+
+test("the link preview image and favicon are served", async ({ request }) => {
+  for (const path of ["/og-image.png", "/favicon.svg", "/favicon.ico"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+  }
 });

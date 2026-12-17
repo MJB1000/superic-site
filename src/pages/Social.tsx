@@ -3,6 +3,7 @@ import { Instagram, ExternalLink, Film, Images, Image as ImageIcon, FileText, ty
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import SEOHead from "@/components/SEOHead";
+import NextExit from "@/components/NextExit";
 import PageHeader from "@/components/PageHeader";
 import { sanityClient, queries } from "@/lib/sanity";
 import { socialPosts, INSTAGRAM_URL, INSTAGRAM_HANDLE, type SocialItem } from "@/lib/social";
@@ -145,6 +146,7 @@ export default function Social() {
           </div>
         )}
       </div>
+      <NextExit from="/social" />
     </>
   );
 }

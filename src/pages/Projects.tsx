@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ImageOff } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
+import NextExit from "@/components/NextExit";
 import Kicker from "@/components/Kicker";
 import { PixelArrow, PixelRule } from "@/components/BitGraphics";
 import { BIT_GREEN } from "@/lib/bit-palette";
@@ -84,6 +85,7 @@ export default function Projects() {
         </section>
 
       </div>
+      <NextExit from="/projects" />
     </>
   );
 }

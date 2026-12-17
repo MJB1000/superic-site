@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { STAY_UPDATED } from "@/lib/nav";
+import { PixelCar, RoadStrip } from "./RoadBits";
 
 /** Where a form sits. Saved in the signup sheet's "Form" column so signups can be told apart. */
 export type SignupSource = "hero" | "home-newsletter" | "footer" | "post" | "newsletter";
@@ -59,9 +60,13 @@ export default function NewsletterForm({
 
   if (status === "success") {
     return (
-      <p role="status" className={`font-mono text-sm ${okText}`}>
-        You're in — see you in your inbox.
-      </p>
+      <div role="status" className={`font-mono text-sm ${okText}`}>
+        <p>You're in. See you down the road.</p>
+        {/* the car drives off (parked for reduced-motion visitors) */}
+        <RoadStrip height={22} className="mt-3 max-w-[420px]">
+          <PixelCar px={2} className="road-drive-off absolute bottom-[2px] left-[8%]" />
+        </RoadStrip>
+      </div>
     );
   }
 

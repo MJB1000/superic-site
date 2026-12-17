@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { goodReads } from "@/lib/config";
 import SEOHead from "@/components/SEOHead";
+import NextExit from "@/components/NextExit";
 import ToolCard from "@/components/ToolCard";
 import PageHeader from "@/components/PageHeader";
 import { sanityClient, queries } from "@/lib/sanity";
@@ -85,6 +86,7 @@ export default function Tools() {
           </div>
         )}
       </div>
+      <NextExit from="/tools" />
     </>
   );
 }

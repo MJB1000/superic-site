@@ -44,8 +44,9 @@ Environment Variables.
 | Path | What |
 | --- | --- |
 | `src/pages/` | One file per route. `/` is `Index.tsx` (the 8-bit homepage, CRT effect in `src/lib/crt-drive.js`); the others are lazy-loaded (`src/App.tsx`). |
+| `public/og-image.png`, `favicon.svg` | Link preview image (1200×630) and pixel-road favicon. |
 | `src/lib/nav.ts` | The four site sections (name, number, link). Sidebar, mobile menu, homepage and page headers all read from it. |
-| `src/components/` | Site components; `ui/` is shadcn. `PageHeader` is the dark pixel banner every inner page starts with; `home/BuildJourney` is the homepage "follow the build" section. |
+| `src/components/` | Site components; `ui/` is shadcn. `RoadBits` (pixel car + road strip) powers the "next exit" signs (`NextExit`), the signup drive-off and the 404. `PageHeader` is the dark pixel banner every inner page starts with; `home/BuildJourney` is the homepage "follow the build" section. |
 | `src/lib/projects.ts`, `tools.ts`, `config.ts`, `social.ts` | Code-driven content. |
 | `src/lib/sanity.ts` | Sanity client, GROQ queries and content types. Blog posts come from Sanity. |
 | `api/subscribe.ts` | The only server code: saves signups from every form to the Google Sheet. |

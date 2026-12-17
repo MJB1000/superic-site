@@ -1,5 +1,8 @@
 import { Helmet } from "react-helmet-async";
 
+/** The site-wide link preview (public/og-image.png); posts pass their own hero image. */
+const DEFAULT_OG_IMAGE = "https://supereyesee.com/og-image.png";
+
 interface SEOHeadProps {
   title?: string;
   description?: string;
@@ -11,7 +14,7 @@ interface SEOHeadProps {
 export default function SEOHead({
   title = "Super Eye See | Become an AI Native Super Contributor",
   description = "One marketer building AI powered brand and growth systems. AI handles the boring work so there's more time for the fun marketing stuff.",
-  ogImage,
+  ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
   canonical,
 }: SEOHeadProps) {

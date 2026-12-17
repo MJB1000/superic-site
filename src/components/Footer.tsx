@@ -3,6 +3,7 @@ import NewsletterForm from "./NewsletterForm";
 import BitBand from "./BitBand";
 import { PixelRule } from "./BitGraphics";
 import { STAY_UPDATED, siteSections } from "@/lib/nav";
+import { useFooterTone } from "./FooterTone";
 
 /** Pages that already end with a signup form, so the footer doesn't repeat it. */
 const PAGES_WITH_SIGNUP = new Set(["/", "/newsletter"]);
@@ -17,7 +18,8 @@ const PAGES_ENDING_DARK = new Set(["/"]);
 export default function Footer() {
   const { pathname } = useLocation();
   const showSignup = !PAGES_WITH_SIGNUP.has(pathname);
-  const endsDark = PAGES_ENDING_DARK.has(pathname);
+  const pageSaysDark = useFooterTone();
+  const endsDark = pageSaysDark || PAGES_ENDING_DARK.has(pathname);
 
   return (
     <footer className="panel-dark relative">

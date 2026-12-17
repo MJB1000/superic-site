@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import TopNav from "@/components/TopNav";
 import SideNav from "@/components/SideNav";
 import Footer from "@/components/Footer";
+import { FooterToneProvider } from "@/components/FooterTone";
 import Index from "./pages/Index";
 
 // The homepage ships in the main bundle; every other page loads on demand.
@@ -29,29 +30,31 @@ const App = () => (
     <TooltipProvider>
       <Sonner />
       <BrowserRouter>
-        <div className="flex min-h-screen w-full">
-          <SideNav />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <TopNav />
-            <main className="flex-1">
-              <Suspense fallback={<PageFallback />}>
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/blog" element={<Blog />} />
-                  <Route path="/blog/:slug" element={<BlogPost />} />
-                  <Route path="/category/:slug" element={<CategoryPage />} />
-                  <Route path="/newsletter" element={<Newsletter />} />
-                  <Route path="/projects" element={<Projects />} />
-                  <Route path="/tools" element={<Tools />} />
-                  <Route path="/reads" element={<Reads />} />
-                  <Route path="/social" element={<Social />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
-            </main>
-            <Footer />
+        <FooterToneProvider>
+          <div className="flex min-h-screen w-full">
+            <SideNav />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <TopNav />
+              <main className="flex-1">
+                <Suspense fallback={<PageFallback />}>
+                  <Routes>
+                    <Route path="/" element={<Index />} />
+                    <Route path="/blog" element={<Blog />} />
+                    <Route path="/blog/:slug" element={<BlogPost />} />
+                    <Route path="/category/:slug" element={<CategoryPage />} />
+                    <Route path="/newsletter" element={<Newsletter />} />
+                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/tools" element={<Tools />} />
+                    <Route path="/reads" element={<Reads />} />
+                    <Route path="/social" element={<Social />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </Suspense>
+              </main>
+              <Footer />
+            </div>
           </div>
-        </div>
+        </FooterToneProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0A0A0A"/>
-  <text x="4" y="22" font-family="monospace" font-size="14" font-weight="bold" fill="#10B981">&gt;_</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- 8-bit night road: dark sky, green road edges, dashed centre line, pixel hills -->
+  <rect width="16" height="16" fill="#111113"/>
+  <rect x="3" y="2" width="1" height="1" fill="#e5fff5" opacity=".7"/>
+  <rect x="12" y="3" width="1" height="1" fill="#e5fff5" opacity=".5"/>
+  <polygon points="7.5,5 8.5,5 14,16 2,16" fill="#1f2937"/>
+  <polygon points="7.5,5 8,5 3,16 2,16" fill="#10b981"/>
+  <polygon points="8,5 8.5,5 14,16 13,16" fill="#10b981"/>
+  <rect x="7.5" y="7" width="1" height="1" fill="#34d399"/>
+  <rect x="7.5" y="9.5" width="1" height="1.5" fill="#34d399"/>
+  <rect x="7.25" y="12.5" width="1.5" height="2" fill="#34d399"/>
+  <path d="M0 9 L2 8 L4 9 L6 7.5 L6 16 L0 16 Z" fill="#048a5e" opacity=".8"/>
+  <path d="M10 7.5 L12 8.5 L14 7.5 L16 8.5 L16 16 L10 16 Z" fill="#048a5e" opacity=".8"/>
 </svg>

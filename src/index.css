@@ -298,3 +298,13 @@
     animation: blink 1s step-end infinite;
   }
 }
+
+/* Road touches: the signup car drives off; reduced-motion visitors see it parked. */
+@keyframes road-drive-off {
+  0% { transform: translateX(0); }
+  15% { transform: translateX(-4px); }
+  100% { transform: translateX(110vw); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .road-drive-off { animation: road-drive-off 1.8s cubic-bezier(0.55, 0, 0.9, 0.4) 0.5s forwards; }
+}
