@@ -2,8 +2,6 @@
 // menu, the homepage card bar, the homepage "follow the build" steps and each
 // page's header all read from here, so names and numbers always match.
 
-import { FlaskConical, Layers, Instagram, BookOpen, type LucideIcon } from "lucide-react";
-
 /** The four section routes. Typing them means a wrong path fails the build, not the page. */
 export type SectionPath = "/projects" | "/blog" | "/social" | "/tools";
 
@@ -14,8 +12,12 @@ export interface SiteSection {
   label: string;
   /** One line for the homepage card bar. */
   blurb: string;
-  icon: LucideIcon;
+  /** The section's stop on the night drive: its header scene and pixel icon (src/components/scenes). */
+  motif: SceneMotif;
 }
+
+/** Visual direction: the site is one night drive; each section is a stop with one looping scene. */
+export type SceneMotif = "roadworks" | "interchange" | "drivein" | "roadside" | "postcard";
 
 export const siteSections: SiteSection[] = [
   {
@@ -23,28 +25,28 @@ export const siteSections: SiteSection[] = [
     step: "01",
     label: "Live builds",
     blurb: "The software I'm building right now, shipped in public.",
-    icon: FlaskConical,
+    motif: "roadworks",
   },
   {
     to: "/blog",
     step: "02",
     label: "Systems & workflows",
     blurb: "The marketing workflows behind the builds, written up to copy.",
-    icon: Layers,
+    motif: "interchange",
   },
   {
     to: "/social",
     step: "03",
     label: "Reels & training",
     blurb: "Short walkthroughs on Instagram and resources to learn the tools.",
-    icon: Instagram,
+    motif: "drivein",
   },
   {
     to: "/tools",
     step: "04",
     label: "Discoveries",
     blurb: "Tools and reading I keep going back to.",
-    icon: BookOpen,
+    motif: "roadside",
   },
 ];
 

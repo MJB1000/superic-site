@@ -4,8 +4,9 @@
 // so the step number and label match the sidebar and the homepage.
 
 import type { ReactNode } from "react";
-import { sectionFor, type SectionPath } from "@/lib/nav";
+import { sectionFor, type SceneMotif, type SectionPath } from "@/lib/nav";
 import { PixelHills, PixelStep } from "./BitGraphics";
+import SectionScene from "./scenes/Scenes";
 
 interface PageHeaderProps {
   /** One of the paths in src/lib/nav.ts; supplies the step number and kicker. */
@@ -15,10 +16,13 @@ interface PageHeaderProps {
   title: string;
   intro?: ReactNode;
   children?: ReactNode;
+  /** Header scene; defaults to the section's motif. Pass null for none. */
+  scene?: SceneMotif | null;
 }
 
-export default function PageHeader({ section, kicker, title, intro, children }: PageHeaderProps) {
+export default function PageHeader({ section, kicker, title, intro, children, scene }: PageHeaderProps) {
   const s = section ? sectionFor(section) : undefined;
+  const motif = scene === undefined ? s?.motif : scene ?? undefined;
 
   return (
     <header className="panel-dark relative isolate overflow-hidden">
@@ -40,6 +44,12 @@ export default function PageHeader({ section, kicker, title, intro, children }: 
             "radial-gradient(60% 90% at 20% 30%, hsl(var(--signal-green) / 0.12) 0%, transparent 70%)",
         }}
       />
+      {motif && (
+        <SectionScene
+          motif={motif}
+          className="pointer-events-none absolute bottom-[40px] right-[2%] z-[15] hidden w-[46%] max-w-[540px] md:block"
+        />
+      )}
       <PixelHills
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10"
         height={96}
@@ -56,21 +66,25 @@ export default function PageHeader({ section, kicker, title, intro, children }: 
         }}
       />
 
-      <div className="relative z-30 mx-auto max-w-[1180px] px-5 pb-28 pt-12 sm:px-8 md:pt-16">
-        <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
-          {s && <PixelStep n={s.step} />}
-          {s ? s.label : kicker}
-        </p>
-        <h1
-          className="text-[clamp(32px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.035em] text-signal-green-light"
-          style={{ textShadow: "0 0 2px hsl(var(--signal-green) / 0.8), 0 0 32px hsl(var(--signal-green) / 0.35)" }}
-        >
-          {title}
-        </h1>
-        {intro && (
-          <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-terminal-white/75 md:text-[16px]">{intro}</p>
-        )}
-        {children}
+      <div className={`relative z-30 mx-auto max-w-[1180px] px-5 pb-28 pt-12 sm:px-8 md:pt-16 ${motif ? "md:min-h-[360px]" : ""}`}>
+        <div className={motif ? "md:max-w-[52%]" : undefined}>
+          <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
+            {s && <PixelStep n={s.step} />}
+            {s ? s.label : kicker}
+          </p>
+          <h1
+            className="text-[clamp(32px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.035em] text-signal-green-light"
+            style={{ textShadow: "0 0 2px hsl(var(--signal-green) / 0.8), 0 0 32px hsl(var(--signal-green) / 0.35)" }}
+          >
+            {title}
+          </h1>
+          {intro && (
+            <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-terminal-white/75 md:text-[16px]">{intro}</p>
+          )}
+          {children}
+          {/* phones: the scene sits under the copy instead of behind it */}
+          {motif && <SectionScene motif={motif} className="pointer-events-none -mb-16 mt-8 block w-full max-w-[420px] md:hidden" />}
+        </div>
       </div>
     </header>
   );

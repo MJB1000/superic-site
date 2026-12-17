@@ -10,6 +10,7 @@ Tone is direct, operator-driven ("Super Eye See (IC)"). Zero "AI" fluff.
 ## Memories
 - [Brand Concept](brand/concept.md) — Brand identity, tone, and core copy guidelines
 - [Design System](style/design-system.md) — Visual styling, colors, typography, and animations
+- [Visual direction](style/visual-direction.md) — The night-drive metaphor: one looping scene per section header, icons in content
 - [Tech Stack](tech/stack.md) — Core technologies and removed legacy systems
 - [Blog](features/blog.md) — Blog index and post layout logic
 - [Newsletter](features/newsletter.md) — Signup transport (Google Sheet) and subscriber count copy

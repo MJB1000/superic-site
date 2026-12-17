@@ -91,7 +91,7 @@ export default function BlogPost() {
         title={post.title}
         thesis={post.thesis || post.excerpt}
         eyebrow={eyebrow}
-        animation={(post.heroAnimation as HeroAnimationKey) || "matrix"}
+        animation={(post.heroAnimation as HeroAnimationKey) || "scene"}
         fallbackImage={
           post.heroImage ? urlFor(post.heroImage).width(1600).height(900).url() : undefined
         }
