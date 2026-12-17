@@ -2,10 +2,13 @@ import { useEffect, useRef } from "react";
 import MatrixRain from "@/lib/matrix-rain.js";
 import { sectionFor } from "@/lib/nav";
 import { PixelHills, PixelStep } from "./BitGraphics";
+import { InterchangeScene } from "./scenes/Scenes";
 
 const blogSection = sectionFor("/blog");
 
 export type HeroAnimationKey =
+  /** Default: the Systems & workflows interchange scene, like the section header. */
+  | "scene"
   | "matrix"
   | "beams"
   | "grid"
@@ -33,7 +36,7 @@ export default function PostHero({
   title,
   thesis,
   eyebrow,
-  animation = "matrix",
+  animation = "scene",
   fallbackImage,
 }: PostHeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -74,8 +77,8 @@ export default function PostHero({
 
   return (
     <section
-      className="panel-dark relative isolate w-full overflow-hidden"
-      style={{ minHeight: 400, height: "58vh", maxHeight: 620 }}
+      className="panel-dark relative isolate flex w-full flex-col justify-end overflow-hidden"
+      style={{ minHeight: 440 }}
     >
       {/* Animation slot */}
       {usesCanvas && (
@@ -113,6 +116,10 @@ export default function PostHero({
         }}
       />
 
+      {animation === "scene" && (
+        <InterchangeScene className="pointer-events-none absolute bottom-[40px] right-[2%] z-[15] hidden w-[42%] max-w-[500px] opacity-90 md:block" />
+      )}
+
       {/* Horizon + fade into the article, matching PageHeader */}
       <PixelHills className="pointer-events-none absolute inset-x-0 bottom-0 z-20" height={88} transparent opacity={0.55} />
       <div
@@ -125,15 +132,15 @@ export default function PostHero({
       />
 
       {/* Thesis copy */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-24 pt-12 sm:px-8">
+      <div className="relative z-30 mx-auto w-full max-w-[1180px] px-5 pb-24 pt-14 sm:px-8">
         <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
           <PixelStep n={blogSection.step} />
           {eyebrow ? `${blogSection.label} · ${eyebrow}` : blogSection.label}
         </p>
         <h1
-          className="m-0 max-w-[24ch] font-extrabold leading-[1.02] tracking-[-0.035em] text-signal-green-light"
+          className={`m-0 max-w-[24ch] ${animation === "scene" ? "md:max-w-[56%]" : ""} font-extrabold leading-[1.02] tracking-[-0.035em] text-signal-green-light`}
           style={{
-            fontSize: "clamp(30px, 4.6vw, 58px)",
+            fontSize: animation === "scene" ? "clamp(28px, 3.6vw, 46px)" : "clamp(30px, 4.6vw, 58px)",
             textShadow: "0 0 2px hsl(var(--signal-green) / 0.8), 0 0 32px hsl(var(--signal-green) / 0.35)",
             textWrap: "balance",
           }}
@@ -141,7 +148,7 @@ export default function PostHero({
           {title}
         </h1>
         {thesis && (
-          <p className="mt-5 max-w-[62ch] text-[clamp(15px,1.4vw,18px)] leading-[1.6] text-terminal-white/80">
+          <p className={`mt-5 max-w-[62ch] ${animation === "scene" ? "md:max-w-[52%]" : ""} text-[clamp(15px,1.4vw,18px)] leading-[1.6] text-terminal-white/80`}>
             {thesis}
           </p>
         )}

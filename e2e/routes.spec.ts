@@ -73,3 +73,26 @@ test("the link preview image and favicon are served", async ({ request }) => {
     expect(res.status(), path).toBe(200);
   }
 });
+
+test("each section header shows its own scene", async ({ page }) => {
+  const scenes: [string, string][] = [
+    ["/projects", "roadworks"],
+    ["/blog", "interchange"],
+    ["/social", "drivein"],
+    ["/tools", "roadside"],
+    ["/newsletter", "postcard"],
+  ];
+  for (const [path, scene] of scenes) {
+    await page.goto(path);
+    await expect(page.locator(`header [data-scene="${scene}"]:visible`).first()).toBeVisible();
+  }
+});
+
+test.describe("reduced motion", () => {
+  test("header scenes stand still", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/blog");
+    const moving = page.locator("header .scene-move").first();
+    await expect(moving).toHaveCSS("animation-name", "none");
+  });
+});

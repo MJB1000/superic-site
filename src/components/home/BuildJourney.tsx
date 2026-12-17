@@ -9,8 +9,8 @@ import { projects } from "@/lib/projects";
 import { localTools } from "@/lib/tools";
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE, socialPosts } from "@/lib/social";
 import { BIT_GREEN } from "@/lib/bit-palette";
-import { PixelArrow, PixelCorners, PixelRule, PixelStep, PixelDither } from "@/components/BitGraphics";
-import { SpriteOperator } from "@/components/BitSprites";
+import { PixelArrow, PixelCorners, PixelRule, PixelStep } from "@/components/BitGraphics";
+import SectionIcon from "@/components/scenes/SectionIcon";
 
 const latestBuild = [...projects]
   .filter((p) => !p.reserved)
@@ -167,13 +167,9 @@ const EXAMPLES: Record<string, () => JSX.Element | null> = {
 export default function BuildJourney() {
   return (
     <section aria-labelledby="follow-the-build" className="relative isolate overflow-hidden bg-background">
-      <PixelDither style={{ opacity: 0.35 }} />
       <div className="relative mx-auto max-w-[1180px] px-5 py-16 sm:px-8 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[560px]">
-            <div className="mb-3">
-              <SpriteOperator size={60} />
-            </div>
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
               follow the build
             </p>
@@ -203,6 +199,7 @@ export default function BuildJourney() {
               >
                 <div>
                   <p className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
+                    <SectionIcon motif={s.motif} size={18} />
                     <PixelStep n={s.step} />
                     {s.label}
                   </p>

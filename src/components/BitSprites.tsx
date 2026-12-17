@@ -47,54 +47,6 @@ function Frame({
   );
 }
 
-/* 01 — the setup: a lone operator sprite at a desk terminal */
-export function SpriteOperator({ size = 76 }: { size?: number }) {
-  return (
-    <Frame size={size}>
-      {/* terminal */}
-      <g fill={GD}>
-        <rect x="16" y="6" width="13" height="9" />
-      </g>
-      <rect x="17" y="7" width="11" height="7" fill={GL} opacity="0.85" className="bit-blink" />
-      <rect x="20" y="15" width="5" height="2" fill={GD} />
-      {/* desk */}
-      <rect x="4" y="17" width="26" height="2" fill={G} />
-      {/* operator */}
-      <g className="bit-bob" fill={G}>
-        <rect x="7" y="4" width="6" height="5" />
-        <rect x="6" y="10" width="8" height="7" />
-      </g>
-      <g className="bit-bob" fill={GL}>
-        <rect x="8" y="5" width="1" height="1" />
-        <rect x="11" y="5" width="1" height="1" />
-        <rect x="13" y="12" width="4" height="2" />
-      </g>
-    </Frame>
-  );
-}
-
-/* 02 — the stack: stacked crates that bob in sequence */
-export function SpriteStack({ size = 76 }: { size?: number }) {
-  return (
-    <Frame size={size}>
-      <rect x="2" y="20" width="28" height="2" fill={G} opacity="0.5" />
-      <g className="bit-p1" fill={GL}>
-        <rect x="12" y="2" width="8" height="4" />
-      </g>
-      <g fill={G}>
-        <rect x="8" y="14" width="8" height="6" />
-        <rect x="17" y="14" width="8" height="6" />
-        <rect x="12" y="7" width="8" height="6" />
-      </g>
-      <g fill={GD}>
-        <rect x="10" y="16" width="4" height="2" />
-        <rect x="19" y="16" width="4" height="2" />
-        <rect x="14" y="9" width="4" height="2" />
-      </g>
-    </Frame>
-  );
-}
-
 /* 03 — community: two sprites with rising chat pixels */
 export function SpriteCommunity({ size = 76 }: { size?: number }) {
   return (
@@ -117,24 +69,6 @@ export function SpriteCommunity({ size = 76 }: { size?: number }) {
         <rect className="bit-p2" x="16" y="12" width="2" height="2" />
         <rect className="bit-p3" x="19" y="12" width="2" height="2" />
       </g>
-    </Frame>
-  );
-}
-
-/* 04 — monthly drop: a pixel envelope with a waving flag */
-export function SpriteMail({ size = 76 }: { size?: number }) {
-  return (
-    <Frame size={size}>
-      <g className="bit-bob">
-        <rect x="7" y="8" width="18" height="12" fill={GD} />
-        <rect x="8" y="9" width="16" height="10" fill={G} />
-        <path d="M8 9 L16 15 L24 9 L24 11 L16 17 L8 11 Z" fill={GL} />
-      </g>
-      <g fill={GL} className="bit-flag">
-        <rect x="24" y="3" width="1" height="6" />
-        <rect x="25" y="3" width="5" height="3" />
-      </g>
-      <rect x="4" y="21" width="24" height="1" fill={G} opacity="0.4" />
     </Frame>
   );
 }

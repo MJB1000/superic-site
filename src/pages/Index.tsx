@@ -4,9 +4,10 @@ import CRTDrive from "@/lib/crt-drive.js";
 import SEOHead from "@/components/SEOHead";
 
 import NewsletterForm from "@/components/NewsletterForm";
-import { PixelHills, PixelRoad, PixelStep, PixelArrow } from "@/components/BitGraphics";
+import { PixelHills, PixelStep, PixelArrow } from "@/components/BitGraphics";
 import { BIT_GREEN, BIT_GREEN_LIGHT } from "@/lib/bit-palette";
-import { SpriteCommunity, SpriteMail } from "@/components/BitSprites";
+import { SpriteCommunity } from "@/components/BitSprites";
+import SectionIcon from "@/components/scenes/SectionIcon";
 import BuildJourney from "@/components/home/BuildJourney";
 import { siteSections, STAY_UPDATED } from "@/lib/nav";
 
@@ -119,15 +120,15 @@ export default function Index() {
       {/* Section bar: the same four sections as the sidebar, in the same order */}
       <section className="border-b border-border bg-card">
         <div className="mx-auto grid max-w-[1180px] gap-px px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
-          {siteSections.map(({ to, step, label, blurb, icon: Icon }) => (
+          {siteSections.map(({ to, step, label, blurb, motif }) => (
             <Link
               key={to}
               to={to}
               className="group relative flex flex-col gap-3 border-border py-8 sm:border-l sm:px-7 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
             >
               <span className="flex items-center gap-2.5">
+                <SectionIcon motif={motif} size={22} />
                 <PixelStep n={step} />
-                <Icon className="h-4 w-4 text-primary" aria-hidden />
               </span>
               <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-foreground group-hover:text-primary">
                 {label}
@@ -145,17 +146,10 @@ export default function Index() {
 
       {/* Newsletter: actionable projects and insights */}
       <section className="panel-dark blend-top relative isolate overflow-hidden">
-        <PixelRoad
-          className="pointer-events-none absolute bottom-0 left-1/2 w-[620px] max-w-none -translate-x-1/2"
-          height={200}
-          opacity={0.1}
-        />
         <PixelHills className="pointer-events-none absolute inset-x-0 bottom-0 z-10" height={72} transparent opacity={0.45} />
         <div className="relative z-30 mx-auto grid max-w-[1180px] gap-8 px-5 pb-24 pt-32 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,420px)] md:items-end">
           <div>
-            <div className="mb-4">
-              <SpriteMail />
-            </div>
+            <SectionIcon motif="postcard" size={40} className="mb-5" />
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
               the newsletter
             </p>

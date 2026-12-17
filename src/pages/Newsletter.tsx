@@ -20,6 +20,7 @@ export default function Newsletter() {
 
       <PageHeader
         kicker="the newsletter"
+        scene="postcard"
         title="Projects and insights you can act on"
         intro="Follow the build by email. Each week: what I built, the workflow behind it, and how to run it yourself. No noise, nothing gated."
       >
