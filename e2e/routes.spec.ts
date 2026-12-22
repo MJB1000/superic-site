@@ -24,12 +24,30 @@ test("unknown deep links show the 404 page", async ({ page }) => {
   await expect(page.getByRole("link", { name: /u-turn to home/i })).toHaveAttribute("href", "/");
 });
 
-test("project screenshots served from public/projects load", async ({ page }) => {
+test("every project cover served from public/projects loads", async ({ page }) => {
   await page.goto("/projects");
-  const img = page.locator('img[src="/projects/countdown-studio.png"]').first();
-  await img.scrollIntoViewIfNeeded();
-  await expect(img).toBeVisible();
-  expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  const covers = page.locator('img[src^="/projects/"]');
+  const count = await covers.count();
+  expect(count).toBeGreaterThanOrEqual(6);
+  for (let i = 0; i < count; i++) {
+    const img = covers.nth(i);
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toBeVisible();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+      .toBe(true);
+  }
+});
+
+test("private builds show as private, with no demo link", async ({ page }) => {
+  await page.goto("/projects");
+  const card = page.locator("article", { has: page.getByRole("heading", { name: "REPO RADAR" }) });
+  await expect(card.getByText("private build")).toBeVisible();
+  await expect(card.getByText("in daily use")).toBeVisible();
+  await expect(card.getByRole("link", { name: /try the live demo/i })).toHaveCount(0);
+  // A live build keeps its demo link, opening in a new tab.
+  const live = page.locator("article", { has: page.getByRole("heading", { name: "DUNE RIDER" }) });
+  await expect(live.getByRole("link", { name: "Ride it", exact: true })).toHaveAttribute("target", "_blank");
 });
 
 test("homepage shows the 8-bit SUPER EYE SEE hero with the CRT drive running", async ({ page }) => {

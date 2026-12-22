@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, ImageOff } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ImageOff, Lock } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import NextExit from "@/components/NextExit";
 import Kicker from "@/components/Kicker";
 import { PixelArrow, PixelRule } from "@/components/BitGraphics";
 import { BIT_GREEN } from "@/lib/bit-palette";
 import PageHeader from "@/components/PageHeader";
-import { projects, type ProjectItem } from "@/lib/projects";
+import { isLiveBuild, projects, type ProjectItem } from "@/lib/projects";
 
 const BLOG_URL = "/blog";
 
@@ -21,7 +21,7 @@ export default function Projects() {
       <PageHeader
         section="/projects"
         title="Live builds"
-        intro="The software I'm building right now. Every one is live, so click in and try it. The build notes explain what it does, why it exists and how it works."
+        intro="The software I'm building right now. The live ones are a click away, and the private ones are tools I use every day. The build notes explain what each does, why it exists and how it works."
       >
         <div className="mt-6 flex flex-wrap gap-3">
           <a
@@ -92,11 +92,12 @@ export default function Projects() {
 
 
 function ProjectCard({ project }: { project: ProjectItem }) {
-  const { name, desc, details, tags = [], demo = "#", url, reserved, secondary, screenshot } = project;
+  const { name, desc, details, tags = [], demo, demoLabel, code, url, reserved, secondary, screenshot } = project;
+  const live = isLiveBuild(project);
   return (
     <article className="flex flex-col gap-5 rounded-2xl border border-border bg-card/40 p-5 transition-colors hover:bg-card/60">
       <BrowserFrame url={url}>
-        <ScreenshotCover screenshot={screenshot} name={name} reserved={reserved} />
+        <ScreenshotCover screenshot={screenshot} name={name} reserved={reserved} live={live} />
       </BrowserFrame>
       <div className="flex flex-1 flex-col gap-3.5 px-1 pb-1">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -107,7 +108,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             <span className="inline-flex h-6 items-center rounded-full border border-border bg-muted/40 px-2.5 font-mono text-[10px] uppercase tracking-wider text-muted-text">
               reserved
             </span>
-          ) : (
+          ) : live ? (
             <span
               className="inline-flex h-6 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 font-mono text-[10px] uppercase tracking-wider text-primary"
             >
@@ -116,6 +117,11 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 style={{ boxShadow: "0 0 6px hsl(var(--primary) / 0.6)" }}
               />
               live
+            </span>
+          ) : (
+            <span className="inline-flex h-6 items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 font-mono text-[10px] uppercase tracking-wider text-secondary-text">
+              <Lock size={10} aria-hidden />
+              private build
             </span>
           )}
         </div>
@@ -150,28 +156,41 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             <span className="inline-flex items-center gap-2 font-mono text-[13px] text-muted-text">
               <span className="h-1.5 w-1.5 rounded-full bg-muted-text" /> in the lab
             </span>
-          ) : (
+          ) : live ? (
             <a
               href={demo}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary hover:text-foreground"
             >
-              Try the live demo
+              {demoLabel ?? "Try the live demo"}
               <PixelArrow color={BIT_GREEN} size={7} />
             </a>
+          ) : (
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-text">
+              <span className="h-1.5 w-1.5 rounded-full bg-muted-text" /> in daily use
+            </span>
           )}
-          {secondary && !reserved && (
-            <a
-              href={secondary.href}
-              className="font-mono text-[12px] tracking-wide text-muted-text hover:text-foreground"
-            >
-              {secondary.label}
-            </a>
-          )}
+          {secondary && !reserved && <CardLink href={secondary.href}>{secondary.label}</CardLink>}
+          {code && !reserved && <CardLink href={code}>Read the code</CardLink>}
         </div>
       </div>
     </article>
+  );
+}
+
+/** A quiet text link on a card; external addresses open in a new tab. */
+function CardLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const external = /^https?:\/\//.test(href);
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="inline-flex items-center gap-1 font-mono text-[12px] tracking-wide text-muted-text hover:text-foreground"
+    >
+      {children}
+      {external && <ArrowUpRight size={12} aria-hidden />}
+    </a>
   );
 }
 
@@ -209,10 +228,12 @@ function ScreenshotCover({
   screenshot,
   name,
   reserved,
+  live,
 }: {
   screenshot?: string;
   name: string;
   reserved?: boolean;
+  live?: boolean;
 }) {
   if (reserved) {
     return (
@@ -228,12 +249,13 @@ function ScreenshotCover({
       </div>
     );
   }
-  return <ScreenshotImage screenshot={screenshot} name={name} />;
+  return <ScreenshotImage screenshot={screenshot} name={name} live={live} />;
 }
 
 /* A screenshot, or a CRT "no signal" card when it's missing or fails to load,
- * so a visitor never sees a broken image or a developer note. */
-function ScreenshotImage({ screenshot, name }: { screenshot?: string; name: string }) {
+ * so a visitor never sees a broken image or a developer note. A private build
+ * without a cover says so, rather than promising a screenshot. */
+function ScreenshotImage({ screenshot, name, live = true }: { screenshot?: string; name: string; live?: boolean }) {
   const [failed, setFailed] = useState(false);
   if (!screenshot || failed) {
     return (
@@ -246,9 +268,17 @@ function ScreenshotImage({ screenshot, name }: { screenshot?: string; name: stri
               "repeating-linear-gradient(0deg, transparent 0 3px, hsl(var(--terminal-white) / 0.04) 3px 4px)",
           }}
         />
-        <ImageOff size={20} className="text-signal-green-light" aria-hidden />
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">no signal</div>
-        <div className="font-mono text-[10px] text-terminal-white/50">{name}: screenshot coming soon</div>
+        {live ? (
+          <ImageOff size={20} className="text-signal-green-light" aria-hidden />
+        ) : (
+          <Lock size={20} className="text-signal-green-light" aria-hidden />
+        )}
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
+          {live ? "no signal" : "private channel"}
+        </div>
+        <div className="font-mono text-[10px] text-terminal-white/50">
+          {live ? `${name}: screenshot coming soon` : `${name}: behind a password`}
+        </div>
       </div>
     );
   }

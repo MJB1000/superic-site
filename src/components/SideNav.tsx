@@ -1,14 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
 import { Home, Mail } from "lucide-react";
 import { siteSections, STAY_UPDATED } from "@/lib/nav";
-import { projects } from "@/lib/projects";
+import { latestBuild } from "@/lib/projects";
 import { PixelCorners, PixelHills, PixelRule, PixelStep } from "./BitGraphics";
 import { BIT_GREEN_LIGHT } from "@/lib/bit-palette";
 
-/** The most recent live build, shown as "now building" at the foot of the sidebar. */
-const latestBuild = [...projects]
-  .filter((p) => !p.reserved)
-  .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))[0];
 
 /**
  * Desktop sidebar: a dark CRT panel that continues the homepage hero, so the

@@ -5,16 +5,13 @@ import { lazy, Suspense, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
 import { siteSections, sectionFor } from "@/lib/nav";
-import { projects } from "@/lib/projects";
+import { latestLiveBuild as latestBuild } from "@/lib/projects";
 import { localTools } from "@/lib/tools";
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE, socialPosts } from "@/lib/social";
 import { BIT_GREEN } from "@/lib/bit-palette";
 import { PixelArrow, PixelCorners, PixelRule, PixelStep } from "@/components/BitGraphics";
 import SectionIcon from "@/components/scenes/SectionIcon";
 
-const latestBuild = [...projects]
-  .filter((p) => !p.reserved)
-  .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))[0];
 
 /** The platforms used day to day (shown with the Discoveries example). */
 const STACK = ["Shopify", "Claude", "Codes", "Notion", "Lovable"];
