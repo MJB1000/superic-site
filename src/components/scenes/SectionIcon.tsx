@@ -36,11 +36,10 @@ export default function SectionIcon({ motif, size = 20, className = "" }: { moti
       )}
       {motif === "drivein" && (
         <>
-          <rect x="4" y="0" width="8" height="12" fill="#a1a1aa" />
-          <rect x="5" y="1" width="6" height="10" fill={C.ink} />
-          <polygon points="7,4 7,8 10,6" fill={C.gl} />
-          <rect x="5" y="12" width="1" height="4" fill="#a1a1aa" />
-          <rect x="10" y="12" width="1" height="4" fill="#a1a1aa" />
+          <rect x="3" y="0" width="10" height="16" fill="#a1a1aa" />
+          <rect x="4" y="1" width="8" height="14" fill={C.ink} />
+          <polygon points="6,5 6,11 11,8" fill={C.gl} />
+          <rect x="6" y="1" width="4" height="1" fill="#a1a1aa" />
         </>
       )}
       {motif === "roadside" && (

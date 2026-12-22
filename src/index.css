@@ -309,31 +309,12 @@
   .road-drive-off { animation: road-drive-off 1.8s cubic-bezier(0.55, 0, 0.9, 0.4) 0.5s forwards; }
 }
 
-/* --- Header scenes (src/components/scenes) -------------------------------
- * Each section's header has one looping pixel scene. Motion is opt-in: with
- * reduced motion every scene is a still frame. Movement uses CSS variables so
- * one keyframe serves many sprites: --fx/--fy (from), --tx/--ty (to). */
+/* --- Newsletter header scene (src/components/scenes/Scenes.tsx) -----------
+ * Motion is opt-in: with reduced motion it is a still frame. The four section
+ * headers are canvas loops instead (src/lib/road-loops). */
 @media (prefers-reduced-motion: no-preference) {
-  .scene-move { animation: scene-move var(--dur, 4s) linear var(--delay, 0s) infinite; }
-  .scene-blink { animation: scene-blink var(--dur, 1.2s) steps(1, end) var(--delay, 0s) infinite; }
-  .scene-fade { animation: scene-fade var(--dur, 4s) ease-in-out var(--delay, 0s) infinite; }
-  .scene-flicker { animation: scene-flicker 2.4s steps(1, end) infinite; }
-  .scene-fill { animation: scene-fill var(--dur, 4s) linear var(--delay, 0s) infinite; transform-box: fill-box; transform-origin: left center; }
-  .scene-bypass { animation: scene-bypass var(--dur, 6s) linear var(--delay, 0s) infinite; }
   .scene-flag { animation: scene-flag 4s steps(1, end) infinite; transform-box: fill-box; transform-origin: left bottom; }
   .scene-letter { animation: scene-letter 4s ease-in infinite; }
-  .scene-puff { animation: scene-puff 1.6s ease-out var(--delay, 0s) infinite; }
-}
-@keyframes scene-move { from { transform: translate(var(--fx, 0px), var(--fy, 0px)); } to { transform: translate(var(--tx, 0px), var(--ty, 0px)); } }
-@keyframes scene-blink { 0% { opacity: 1; } 50% { opacity: 0.15; } }
-@keyframes scene-fade { 0%, 20% { opacity: 0; } 35%, 100% { opacity: 1; } }
-@keyframes scene-flicker { 0% { opacity: 1; } 8% { opacity: 0.55; } 12% { opacity: 1; } 61% { opacity: 0.7; } 64% { opacity: 1; } }
-@keyframes scene-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes scene-bypass {
-  0% { transform: translate(0px, 0px); }
-  20% { transform: translate(0px, 58px); }
-  80% { transform: translate(160px, 58px); }
-  100% { transform: translate(160px, 0px); }
 }
 @keyframes scene-flag { 0%, 58% { transform: rotate(-90deg); } 59%, 100% { transform: rotate(0deg); } }
 @keyframes scene-letter {
@@ -342,4 +323,3 @@
   55% { transform: translate(var(--tx, 0px), var(--ty, 0px)); opacity: 1; }
   62%, 100% { transform: translate(var(--tx, 0px), var(--ty, 0px)); opacity: 0; }
 }
-@keyframes scene-puff { 0% { transform: translate(0, 0); opacity: 0.7; } 100% { transform: translate(-6px, -14px); opacity: 0; } }

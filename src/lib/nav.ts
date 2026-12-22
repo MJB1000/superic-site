@@ -13,11 +13,12 @@ export interface SiteSection {
   /** One line for the homepage card bar. */
   blurb: string;
   /** The section's stop on the night drive: its header scene and pixel icon (src/components/scenes). */
-  motif: SceneMotif;
+  motif: RoadMotif;
 }
 
 /** Visual direction: the site is one night drive; each section is a stop with one looping scene. */
-export type SceneMotif = "roadworks" | "interchange" | "drivein" | "roadside" | "postcard";
+export type RoadMotif = "roadworks" | "interchange" | "drivein" | "roadside";
+export type SceneMotif = RoadMotif | "postcard";
 
 export const siteSections: SiteSection[] = [
   {

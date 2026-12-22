@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Every route renders a heading without uncaught errors. Guards the lazily
@@ -27,6 +27,7 @@ test("unknown deep links show the 404 page", async ({ page }) => {
 test("every project cover served from public/projects loads", async ({ page }) => {
   await page.goto("/projects");
   const covers = page.locator('img[src^="/projects/"]');
+  await expect(covers.first()).toBeAttached(); // the page is lazy-loaded; count() alone does not wait
   const count = await covers.count();
   expect(count).toBeGreaterThanOrEqual(6);
   for (let i = 0; i < count; i++) {
@@ -106,11 +107,41 @@ test("each section header shows its own scene", async ({ page }) => {
   }
 });
 
+/** Two reads of a canvas, far enough apart that a running loop must have changed it. */
+async function canvasMoves(page: Page, selector: string) {
+  const canvas = page.locator(selector);
+  await expect(canvas).toBeVisible();
+  await page.waitForTimeout(600); // let it size, draw and (if allowed) start
+  const read = () => canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  const before = await read();
+  await page.waitForTimeout(900);
+  return before !== (await read());
+}
+
+for (const [path, scene] of [
+  ["/projects", "roadworks"],
+  ["/blog", "interchange"],
+  ["/social", "drivein"],
+  ["/tools", "roadside"],
+]) {
+  test(`the ${path} road loop runs`, async ({ page }) => {
+    await page.goto(path);
+    expect(await canvasMoves(page, `header [data-scene="${scene}"] canvas`)).toBe(true);
+  });
+}
+
 test.describe("reduced motion", () => {
-  test("header scenes stand still", async ({ page }) => {
+  test("section road loops stand still", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/blog");
-    const moving = page.locator("header .scene-move").first();
-    await expect(moving).toHaveCSS("animation-name", "none");
+    for (const [path, scene] of [["/projects", "roadworks"], ["/social", "drivein"]]) {
+      await page.goto(path);
+      expect(await canvasMoves(page, `header [data-scene="${scene}"] canvas`), path).toBe(false);
+    }
+  });
+
+  test("the homepage drive stands still", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    expect(await canvasMoves(page, "section canvas >> nth=0")).toBe(false);
   });
 });

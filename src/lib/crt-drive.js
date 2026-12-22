@@ -265,6 +265,8 @@ CRTDrive.prototype._frame = function (t) {
 };
 
 CRTDrive.prototype._ensureLoop = function () {
+  // Reduced motion: scrolling into view or refocusing the tab must not start the drive.
+  if (this.reduced) return;
   if (!this._raf) this._raf = requestAnimationFrame(this._frame);
 };
 

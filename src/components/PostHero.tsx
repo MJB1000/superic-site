@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import MatrixRain from "@/lib/matrix-rain.js";
 import { sectionFor } from "@/lib/nav";
 import { PixelHills, PixelStep } from "./BitGraphics";
-import { InterchangeScene } from "./scenes/Scenes";
+import RoadScene from "./scenes/RoadScene";
 
 const blogSection = sectionFor("/blog");
 
@@ -117,7 +117,7 @@ export default function PostHero({
       />
 
       {animation === "scene" && (
-        <InterchangeScene className="pointer-events-none absolute bottom-[40px] right-[2%] z-[15] hidden w-[42%] max-w-[500px] opacity-90 md:block" />
+        <RoadScene motif={blogSection.motif} className="z-[5] hidden opacity-90 md:block" />
       )}
 
       {/* Horizon + fade into the article, matching PageHeader */}
