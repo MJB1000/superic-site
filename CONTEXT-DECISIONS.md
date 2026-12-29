@@ -156,3 +156,9 @@ workspace rules that govern this project.
   sections condensed to one line + one real example each; the single accent is
   signal green (indigo and the per-section colours retired); every inner page
   opens with the dark pixel banner (`PageHeader`).
+- 2026-12-29 v2 (owner asked for the persona-review fixes with a clear way
+  back): 20 synthetic personas reviewed the live site. Countdown.Studio replaced
+  Dune Rider as the homepage example; the empty Reels & training section left the
+  menus until a reel exists; links that opened social networks' front pages were
+  removed; a countdown walkthrough was added. The 8-bit design was kept. v1 is
+  commit `5997bd4` (branch `v1`); see README → Versions and rolling back.

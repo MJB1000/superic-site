@@ -10,4 +10,5 @@ type: feature
 - Cards link out to Instagram (new tab) and to `/blog/{postSlug}` as "Read the post".
 - Handle used: `@supereyesee` (`INSTAGRAM_HANDLE` in src/lib/social.ts) — confirm/replace if wrong.
 - Nav entries: SideNav + mobile TopNav ("Instagram"), homepage "what lives here" band (4 columns), footer.
+- The section is hidden from every menu while `socialPosts` in `src/lib/social.ts` is empty (2026-12-29). Adding a reel there brings it back. A reel added only in Sanity does not.
 - Empty state is intentional: only real published content is listed.

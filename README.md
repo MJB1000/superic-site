@@ -45,10 +45,12 @@ Environment Variables.
 | --- | --- |
 | `src/pages/` | One file per route. `/` is `Index.tsx` (the 8-bit homepage, CRT effect in `src/lib/crt-drive.js`); the others are lazy-loaded (`src/App.tsx`). |
 | `public/og-image.png`, `favicon.svg` | Link preview image (1200×630) and pixel-road favicon. |
-| `src/lib/nav.ts` | The four site sections (name, number, link). Sidebar, mobile menu, homepage and page headers all read from it. |
+| `src/lib/nav.ts` | The four site sections (name, link, and whether each is `hidden`). Numbers follow from the order. Sidebar, mobile menu, homepage and page headers all read from it. |
 | `src/components/` | Site components; `ui/` is shadcn. `RoadBits` (pixel car + road strip) powers the "next exit" signs (`NextExit`), the signup drive-off and the 404. `PageHeader` is the dark pixel banner every inner page starts with; `home/BuildJourney` is the homepage "follow the build" section. |
-| `src/lib/projects.ts`, `tools.ts`, `config.ts`, `social.ts` | Code-driven content. |
-| `src/lib/sanity.ts` | Sanity client, GROQ queries and content types. Blog posts come from Sanity. |
+| `src/lib/projects.ts`, `tools.ts`, `config.ts` | Code-driven content. `HOMEPAGE_BUILD` in `projects.ts` picks the build the homepage leads with. |
+| `src/lib/social.ts` | Reels, and the social links. Adding a reel brings the Reels & training section back; adding a LinkedIn, X or WhatsApp address shows that link. |
+| `src/lib/posts.ts` | Write-ups kept in the code, listed with the Sanity posts. |
+| `src/lib/sanity.ts` | Sanity client, GROQ queries and content types. Most blog posts come from Sanity. |
 | `api/subscribe.ts` | The only server code: saves signups from every form to the Google Sheet. |
 | `google-apps-script/signups.gs` | The script that lives inside the signup sheet and writes the rows. |
 | `e2e/` | Playwright tests. |
@@ -85,6 +87,37 @@ you pick a tool to send newsletters with.
 
 If you later edit the script, use **Deploy → Manage deployments → Edit → New
 version** so the URL stays the same.
+
+## Versions and rolling back
+
+| Version | What | Saved as |
+| --- | --- | --- |
+| v1 | The site before the persona-review fixes | branch `v1`, commit `5997bd4` |
+| v2 | The persona-review fixes, one commit each | branch `v2`, once it is live |
+
+**Fastest, no code:** in Vercel open `superic-site` → Deployments, find the
+production deployment of commit `5997bd4` and choose **Instant Rollback**. New
+pushes to `main` then stay off the live site until you undo the rollback there.
+
+**In git, all of v2:**
+
+```bash
+git revert --no-edit origin/v1..origin/v2
+```
+
+**One fix only:**
+
+| To bring back | Do this |
+| --- | --- |
+| Reels & training in the menus | remove the `hidden` line in `src/lib/nav.ts` |
+| Dune Rider on the homepage | set `HOMEPAGE_BUILD` to `"dune-rider"` in `src/lib/projects.ts` |
+| The site without the countdown walkthrough | `git revert` the commit "add a plain-English walkthrough" |
+| The old social links | not recommended: they opened front pages. Add real addresses in `src/lib/social.ts` |
+
+The first two each have a browser test in `e2e/routes.spec.ts` to update.
+
+Push `main` afterwards and Vercel deploys the result. Don't force-push `main`,
+and don't move or delete the `v1` branch.
 
 ## Deploying to Vercel
 
