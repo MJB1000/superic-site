@@ -73,7 +73,11 @@ function BuildExample() {
           <p className="mt-2 text-[14px] leading-relaxed text-secondary-text">{homepageBuild.pitch ?? homepageBuild.desc}</p>
           <div className="mt-4 flex flex-wrap gap-4">
             {homepageBuild.demo && <ArrowLink href={homepageBuild.demo}>Try it</ArrowLink>}
-            <ArrowLink to="/projects">Build notes</ArrowLink>
+            {homepageBuild.guide ? (
+              <ArrowLink to={`/blog/${homepageBuild.guide}`}>How to use it</ArrowLink>
+            ) : (
+              <ArrowLink to="/projects">Build notes</ArrowLink>
+            )}
           </div>
         </div>
       </div>

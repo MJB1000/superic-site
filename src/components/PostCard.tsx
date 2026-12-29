@@ -2,12 +2,7 @@ import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import CategoryBadge from "./CategoryBadge";
 import { urlFor, type PostSummary } from "@/lib/sanity";
-
-function estimateReadingTime(excerpt?: string): string {
-  const words = excerpt ? excerpt.split(/\s+/).length : 0;
-  const mins = Math.max(3, Math.round(words / 5) + 3);
-  return `${mins} min read`;
-}
+import { readingTime } from "@/lib/posts";
 
 interface PostCardProps {
   post: PostSummary;
@@ -80,7 +75,7 @@ export default function PostCard({ post, variant = "feed" }: PostCardProps) {
             )}
             <span>{format(new Date(post.publishedAt), "MMM d, yyyy")}</span>
             <span className="text-border">·</span>
-            <span>{estimateReadingTime(post.excerpt)}</span>
+            <span>{readingTime(post)}</span>
           </div>
         </div>
 

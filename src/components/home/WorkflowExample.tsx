@@ -1,24 +1,25 @@
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { sanityClient, queries, type PostSummary } from "@/lib/sanity";
+import { withLocalPosts } from "@/lib/posts";
 import { ArrowLink, ExampleCard } from "./BuildJourney";
 
-/** Step 02's example: the latest systems & workflows post from Sanity. */
+/** Step 02's example: the latest systems & workflows post. */
 export default function WorkflowExample() {
-  const { data, isLoading, isError } = useQuery<PostSummary[]>({
+  const { data, isLoading } = useQuery<PostSummary[]>({
     queryKey: ["latestPosts", 0, 1],
     queryFn: () => sanityClient.fetch(queries.latestPosts(0, 1)),
   });
-  const post = data?.[0];
+  const post = withLocalPosts(data)[0];
   return (
     <ExampleCard>
-      {isLoading ? (
+      {isLoading && !post ? (
         <div className="space-y-2" aria-busy="true">
           <div className="h-4 w-3/4 bg-muted" />
           <div className="h-3 w-full bg-muted" />
           <div className="h-3 w-2/3 bg-muted" />
         </div>
-      ) : post && !isError ? (
+      ) : post ? (
         <>
           {post.publishedAt && (
             <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-primary">

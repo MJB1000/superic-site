@@ -85,6 +85,15 @@ const components: PortableTextComponents = {
         </figure>
       );
     },
+    // An image from public/, used by the posts in src/lib/posts.ts.
+    localImage: ({ value }) => (
+      <figure className="my-8">
+        <img src={value.src} alt={value.alt} className="w-full border border-border" loading="lazy" />
+        {value.caption && (
+          <figcaption className="mt-2 text-center font-mono text-xs text-muted-text">{value.caption}</figcaption>
+        )}
+      </figure>
+    ),
     callout: ({ value }) => {
       const borderColors: Record<string, string> = {
         tip: "border-primary",

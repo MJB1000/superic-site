@@ -92,7 +92,7 @@ export default function Projects() {
 
 
 function ProjectCard({ project }: { project: ProjectItem }) {
-  const { name, desc, details, tags = [], demo, demoLabel, code, url, reserved, secondary, screenshot } = project;
+  const { name, desc, guide, details, tags = [], demo, demoLabel, code, url, reserved, secondary, screenshot } = project;
   const live = isLiveBuild(project);
   return (
     <article className="flex flex-col gap-5 rounded-2xl border border-border bg-card/40 p-5 transition-colors hover:bg-card/60">
@@ -171,6 +171,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               <span className="h-1.5 w-1.5 rounded-full bg-muted-text" /> in daily use
             </span>
           )}
+          {guide && <CardLink href={`/blog/${guide}`}>Read the walkthrough</CardLink>}
           {secondary && !reserved && <CardLink href={secondary.href}>{secondary.label}</CardLink>}
           {code && !reserved && <CardLink href={code}>Read the code</CardLink>}
         </div>

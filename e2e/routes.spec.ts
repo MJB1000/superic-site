@@ -67,6 +67,21 @@ test("the homepage leads with a marketing tool people can open", async ({ page }
   await expect(example.getByRole("link", { name: "Try it" })).toHaveAttribute("href", /countdown/);
 });
 
+test("the countdown walkthrough opens from the homepage and the workflows list", async ({ page }) => {
+  const url = "/blog/replace-paid-countdown-timer-klaviyo";
+  await page.goto("/");
+  await page.getByRole("link", { name: "How to use it" }).click();
+  await expect(page).toHaveURL(new RegExp(`${url}$`));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/replace a paid countdown timer/i);
+  await expect(page.getByRole("heading", { name: "Build your own copy" })).toBeVisible();
+  const shot = page.locator("article img");
+  await shot.scrollIntoViewIfNeeded();
+  await expect.poll(() => shot.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+
+  await page.goto("/blog");
+  await expect(page.locator(`a[href="${url}"]`)).toBeVisible();
+});
+
 test("quick nav lists the sections with something in them, in homepage order, with matching page headers", async ({ page }) => {
   // Mobile keeps its menu closed until tapped, so only check the desktop sidebar here.
   test.skip((page.viewportSize()?.width ?? 1280) < 768, "sidebar is desktop-only");

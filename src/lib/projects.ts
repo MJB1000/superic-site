@@ -11,6 +11,7 @@ export interface ProjectItem {
   name: string;
   url: string;           // displayed in the browser-frame URL bar
   desc: string;          // short pitch shown on the card
+  guide?: string;        // slug of its write-up on /blog
   pitch?: string;        // plain-English version of desc for the homepage
   details?: string;      // long-form build notes, expandable on the card
   tags?: string[];
@@ -69,6 +70,7 @@ A browser with WebGPU: recent Chrome or Edge, Safari on iOS 26, recent Chrome on
   },
   {
     slug: "countdown-studio",
+    guide: "replace-paid-countdown-timer-klaviyo",
     name: "COUNTDOWN.STUDIO",
     url: "countdown-timer-smoky-phi.vercel.app",
     desc:

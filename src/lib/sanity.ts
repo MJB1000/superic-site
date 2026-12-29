@@ -43,6 +43,8 @@ export interface PostSummary {
   publishedAt: string;
   heroImage?: SanityImageSource;
   entryAnimation?: string;
+  /** Set on posts kept in src/lib/posts.ts; Sanity posts get an estimate. */
+  readingMinutes?: number;
   categories?: Category[];
   author?: Author;
 }

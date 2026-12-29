@@ -9,24 +9,21 @@ import AuthorCard from "@/components/AuthorCard";
 import PortableTextRenderer from "@/components/PortableTextRenderer";
 import PostCard from "@/components/PostCard";
 import PostHero, { type HeroAnimationKey } from "@/components/PostHero";
+import { findLocalPost, readingTime } from "@/lib/posts";
 import { playPostAnimation, type AnimationKey } from "@/lib/post-animations";
-
-function estimateReadingTime(excerpt?: string): string {
-  const words = excerpt ? excerpt.split(/\s+/).length : 0;
-  const mins = Math.max(3, Math.round(words / 5) + 3);
-  return `${mins} min read`;
-}
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const titleRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
 
-  const { data: post, isLoading } = useQuery({
+  const local = findLocalPost(slug);
+  const { data: sanityPost, isLoading } = useQuery({
     queryKey: ["post", slug],
     queryFn: () => sanityClient.fetch(queries.singlePost, { slug }),
-    enabled: !!slug,
+    enabled: !!slug && !local,
   });
+  const post = local ?? sanityPost;
 
   const { data: relatedPosts } = useQuery({
     queryKey: ["relatedPosts", post?.categories?.[0]?.slug],
@@ -120,12 +117,14 @@ export default function BlogPost() {
               />
             )}
             {post.author?.name && (
-              <span className="font-medium text-secondary-text">{post.author.name}</span>
+              <>
+                <span className="font-medium text-secondary-text">{post.author.name}</span>
+                <span className="h-1 w-1 rounded-full bg-muted-text" />
+              </>
             )}
-            <span className="h-1 w-1 rounded-full bg-muted-text" />
             <span>{format(new Date(post.publishedAt), "MMM d, yyyy")}</span>
             <span className="h-1 w-1 rounded-full bg-muted-text" />
-            <span>{estimateReadingTime(post.excerpt)}</span>
+            <span>{readingTime(post)}</span>
           </div>
         </header>
 
