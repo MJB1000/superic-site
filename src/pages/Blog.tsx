@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
 import { sanityClient, queries } from "@/lib/sanity";
 import SEOHead from "@/components/SEOHead";
 import NextExit from "@/components/NextExit";
@@ -25,15 +24,7 @@ export default function Blog() {
       <PageHeader
         section="/blog"
         title="Systems & workflows"
-        intro={
-          <>
-            Every workflow and build write-up, newest first. Most have a{" "}
-            <Link to="/social" className="text-signal-green-light underline-offset-4 hover:underline">
-              short walkthrough on Instagram
-            </Link>
-            .
-          </>
-        }
+        intro="Write-ups of the workflows and tools behind the builds, newest first."
       />
 
       <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-4 sm:px-8">

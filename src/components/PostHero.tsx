@@ -134,7 +134,7 @@ export default function PostHero({
       {/* Thesis copy */}
       <div className="relative z-30 mx-auto w-full max-w-[1180px] px-5 pb-24 pt-14 sm:px-8">
         <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
-          <PixelStep n={blogSection.step} />
+          {blogSection.step && <PixelStep n={blogSection.step} />}
           {eyebrow ? `${blogSection.label} · ${eyebrow}` : blogSection.label}
         </p>
         <h1

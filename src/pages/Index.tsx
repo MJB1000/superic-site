@@ -117,14 +117,22 @@ export default function Index() {
         />
       </section>
 
-      {/* Section bar: the same four sections as the sidebar, in the same order */}
+      {/* Section bar: the same sections as the sidebar, in the same order */}
       <section className="border-b border-border bg-card">
-        <div className="mx-auto grid max-w-[1180px] gap-px px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+        <div
+          className={`mx-auto grid max-w-[1180px] gap-px px-5 sm:px-8 ${
+            siteSections.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
           {siteSections.map(({ to, step, label, blurb, motif }) => (
             <Link
               key={to}
               to={to}
-              className="group relative flex flex-col gap-3 border-border py-8 sm:border-l sm:px-7 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+              className={`group relative flex flex-col gap-3 border-border py-8 ${
+                siteSections.length === 3
+                  ? "lg:border-l lg:px-7 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+                  : "sm:border-l sm:px-7 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+              }`}
             >
               <span className="flex items-center gap-2.5">
                 <SectionIcon motif={motif} size={22} />

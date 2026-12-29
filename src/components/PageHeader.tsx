@@ -73,7 +73,7 @@ export default function PageHeader({ section, kicker, title, intro, children, sc
       <div className={`relative z-30 mx-auto max-w-[1180px] px-5 pt-12 sm:px-8 md:pt-16 ${road ? "pb-6 md:pb-16" : "pb-28"} ${motif ? "md:min-h-[360px]" : ""}`}>
         <div className={motif ? "md:max-w-[52%]" : undefined}>
           <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-signal-green-light">
-            {s && <PixelStep n={s.step} />}
+            {s?.step && <PixelStep n={s.step} />}
             {s ? s.label : kicker}
           </p>
           <h1

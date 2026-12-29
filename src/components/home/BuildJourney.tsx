@@ -1,10 +1,10 @@
 /* "Follow the build": the homepage's condensed project journey. Each step is
- * one of the site's four sections (src/lib/nav.ts), told in one line, then
+ * one of the site's sections (src/lib/nav.ts), told in one line, then
  * shown with a real example pulled from the site's own content. */
 import { lazy, Suspense, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
-import { siteSections, sectionFor } from "@/lib/nav";
+import { siteSections } from "@/lib/nav";
 import { latestLiveBuild as latestBuild } from "@/lib/projects";
 import { localTools } from "@/lib/tools";
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE, socialPosts } from "@/lib/social";
@@ -178,7 +178,7 @@ export default function BuildJourney() {
             </h2>
           </div>
           <p className="max-w-[340px] text-[14px] leading-relaxed text-secondary-text">
-            Four parts to the project, each with a real example from it.
+            Each part of the project, with a real example.
           </p>
         </div>
         <div className="mt-6 max-w-[220px]">
@@ -186,8 +186,8 @@ export default function BuildJourney() {
         </div>
 
         <ol className="mt-10 space-y-5">
-          {siteSections.map(({ to }) => {
-            const s = sectionFor(to);
+          {siteSections.map((s) => {
+            const { to } = s;
             const Example = EXAMPLES[to];
             return (
               <li

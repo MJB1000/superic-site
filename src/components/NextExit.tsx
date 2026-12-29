@@ -1,5 +1,5 @@
-/* "Next exit" motorway sign at the end of each section page, so the four
- * sections read as one drive: 01 → 02 → 03 → 04 → back to 01. Names,
+/* "Next exit" motorway sign at the end of each section page, so the
+ * sections read as one drive: 01 → 02 → ... → back to 01. Names,
  * numbers and blurbs come from src/lib/nav.ts. */
 import { Link } from "react-router-dom";
 import { siteSections, type SectionPath } from "@/lib/nav";
