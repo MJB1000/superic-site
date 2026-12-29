@@ -96,6 +96,16 @@ test("the empty Reels page is linked from nowhere, but still opens at its addres
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Reels & training");
 });
 
+test("no link leads to a social network's front page", async ({ page }) => {
+  for (const path of ["/", "/projects", "/newsletter"]) {
+    await page.goto(path);
+    await expect(page.locator("footer")).toBeVisible();
+    const hrefs = await page.locator('a[href^="http"]').evaluateAll((els) => els.map((a) => (a as HTMLAnchorElement).href));
+    const bare = hrefs.filter((h) => /(twitter|x|linkedin|whatsapp|instagram)\.com$/.test(new URL(h).hostname) && new URL(h).pathname === "/");
+    expect(bare, path).toEqual([]);
+  }
+});
+
 test("the link preview image and favicon are served", async ({ request }) => {
   for (const path of ["/og-image.png", "/favicon.svg", "/favicon.ico"]) {
     const res = await request.get(path);

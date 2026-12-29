@@ -24,5 +24,20 @@ export type SocialItem = {
 export const INSTAGRAM_HANDLE = "supereyesee";
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 
+/**
+ * Profiles shown in the footer, and the community link on the homepage. Each
+ * one appears only when it has an address, so an empty string shows nothing.
+ * Use the full address of the real profile, never a site's front page.
+ */
+export const LINKEDIN_URL: string = "";
+export const X_URL: string = "";
+export const WHATSAPP_URL: string = "";
+
+export const profileLinks = [
+  { label: "Instagram", url: INSTAGRAM_URL },
+  { label: "LinkedIn", url: LINKEDIN_URL },
+  { label: "Twitter/X", url: X_URL },
+].filter((p) => p.url);
+
 // Add real posts here (or in the CMS). Empty until content is published.
 export const socialPosts: SocialItem[] = [];

@@ -3,6 +3,7 @@ import NewsletterForm from "./NewsletterForm";
 import BitBand from "./BitBand";
 import { PixelRule } from "./BitGraphics";
 import { STAY_UPDATED, siteSections } from "@/lib/nav";
+import { profileLinks } from "@/lib/social";
 import { useFooterTone } from "./FooterTone";
 
 /** Pages that already end with a signup form, so the footer doesn't repeat it. */
@@ -49,22 +50,17 @@ export default function Footer() {
             ))}
           </nav>
           <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-terminal-white/60 transition-colors hover:text-signal-green-light"
-            >
-              Twitter/X
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-terminal-white/60 transition-colors hover:text-signal-green-light"
-            >
-              LinkedIn
-            </a>
+            {profileLinks.map((p) => (
+              <a
+                key={p.label}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-terminal-white/60 transition-colors hover:text-signal-green-light"
+              >
+                {p.label}
+              </a>
+            ))}
             <Link to="/newsletter" className="text-terminal-white/60 transition-colors hover:text-signal-green-light">
               Newsletter
             </Link>

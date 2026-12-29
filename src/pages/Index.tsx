@@ -10,6 +10,7 @@ import { SpriteCommunity } from "@/components/BitSprites";
 import SectionIcon from "@/components/scenes/SectionIcon";
 import BuildJourney from "@/components/home/BuildJourney";
 import { siteSections, STAY_UPDATED } from "@/lib/nav";
+import { WHATSAPP_URL } from "@/lib/social";
 
 const WORDS = ["SUPER", "EYE", "SEE"];
 
@@ -174,16 +175,18 @@ export default function Index() {
             <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-white/55">
               weekly · unsubscribe anytime
             </p>
-            <a
-              href="https://whatsapp.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-green-light hover:text-terminal-white"
-            >
-              <SpriteCommunity size={28} />
-              Or join the WhatsApp community
-              <PixelArrow color={BIT_GREEN_LIGHT} size={7} />
-            </a>
+            {WHATSAPP_URL && (
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-green-light hover:text-terminal-white"
+              >
+                <SpriteCommunity size={28} />
+                Or join the WhatsApp community
+                <PixelArrow color={BIT_GREEN_LIGHT} size={7} />
+              </a>
+            )}
           </div>
         </div>
       </section>
