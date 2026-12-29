@@ -11,6 +11,7 @@ export interface ProjectItem {
   name: string;
   url: string;           // displayed in the browser-frame URL bar
   desc: string;          // short pitch shown on the card
+  pitch?: string;        // plain-English version of desc for the homepage
   details?: string;      // long-form build notes, expandable on the card
   tags?: string[];
   demo?: string;         // public live link; leave out for a private build
@@ -72,6 +73,8 @@ A browser with WebGPU: recent Chrome or Edge, Safari on iOS 26, recent Chrome on
     url: "countdown-timer-smoky-phi.vercel.app",
     desc:
       "On-brand email & web countdowns — one tool, nine designs. Server-rendered GIFs for the inbox, live JS clocks for the web, identical look in both.",
+    pitch:
+      "A countdown timer for emails and web pages. A brand was paying for a third-party widget in its Klaviyo emails, so I built a replacement. Use it free, with no sign-up.",
     details: `WHAT IT IS
 A self-hosted, brand-agnostic countdown tool — a replacement for paid SaaS countdown widgets. It produces three things: (1) server-rendered countdown images for email (Klaviyo and any ESP), because email can't run code; (2) a live, forever-ticking JavaScript countdown for web pages like a Shopify hype page, driven by the same config; and (3) a dashboard to create, save, edit and delete unlimited timers, choose from 9 designs, set the deadline and timezone, colours, font and units, and copy a paste-ready embed. One tool, two surfaces, identical look in both.
 
@@ -203,7 +206,6 @@ const newestFirst = (a: ProjectItem, b: ProjectItem) =>
 /** The most recently worked-on project, live or private ("now building"). */
 export const latestBuild = projects.filter((p) => !p.reserved).sort(newestFirst)[0];
 
-/** The newest build a visitor can open, with a cover (the homepage example). */
-export const latestLiveBuild = projects
-  .filter((p) => isLiveBuild(p) && p.screenshot)
-  .sort(newestFirst)[0];
+/** The build the homepage leads with. Chosen by hand: the one a marketer can use today, not the newest. */
+const HOMEPAGE_BUILD = "countdown-studio";
+export const homepageBuild = projects.find((p) => p.slug === HOMEPAGE_BUILD);

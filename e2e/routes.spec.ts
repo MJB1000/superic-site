@@ -60,6 +60,13 @@ test("homepage shows the 8-bit SUPER EYE SEE hero with the CRT drive running", a
   await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThan(0);
 });
 
+test("the homepage leads with a marketing tool people can open", async ({ page }) => {
+  await page.goto("/");
+  const example = page.locator("li", { hasText: "All live builds" });
+  await expect(example.getByRole("heading", { level: 3 })).toHaveText("COUNTDOWN.STUDIO");
+  await expect(example.getByRole("link", { name: "Try it" })).toHaveAttribute("href", /countdown/);
+});
+
 test("quick nav lists the sections with something in them, in homepage order, with matching page headers", async ({ page }) => {
   // Mobile keeps its menu closed until tapped, so only check the desktop sidebar here.
   test.skip((page.viewportSize()?.width ?? 1280) < 768, "sidebar is desktop-only");

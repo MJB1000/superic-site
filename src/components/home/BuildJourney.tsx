@@ -5,7 +5,7 @@ import { lazy, Suspense, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
 import { siteSections } from "@/lib/nav";
-import { latestLiveBuild as latestBuild } from "@/lib/projects";
+import { homepageBuild } from "@/lib/projects";
 import { localTools } from "@/lib/tools";
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE, socialPosts } from "@/lib/social";
 import { BIT_GREEN } from "@/lib/bit-palette";
@@ -56,23 +56,23 @@ export function ArrowLink({ to, href, children }: { to?: string; href?: string; 
 }
 
 function BuildExample() {
-  if (!latestBuild) return null;
+  if (!homepageBuild) return null;
   return (
     <ExampleCard>
-      <div className="grid gap-5 sm:grid-cols-[minmax(0,180px)_1fr]">
-        {latestBuild.screenshot && (
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,180px)_1fr] md:grid-cols-1 lg:grid-cols-[minmax(0,180px)_1fr]">
+        {homepageBuild.screenshot && (
           <img
-            src={latestBuild.screenshot}
-            alt={`${latestBuild.name} screenshot`}
+            src={homepageBuild.screenshot}
+            alt={`${homepageBuild.name} screenshot`}
             className="aspect-[16/10] w-full border border-border object-cover object-top"
             loading="lazy"
           />
         )}
         <div>
-          <h3 className="font-mono text-[15px] font-bold tracking-tight text-foreground">{latestBuild.name}</h3>
-          <p className="mt-2 text-[14px] leading-relaxed text-secondary-text">{latestBuild.desc}</p>
+          <h3 className="font-mono text-[15px] font-bold tracking-tight text-foreground">{homepageBuild.name}</h3>
+          <p className="mt-2 text-[14px] leading-relaxed text-secondary-text">{homepageBuild.pitch ?? homepageBuild.desc}</p>
           <div className="mt-4 flex flex-wrap gap-4">
-            {latestBuild.demo && <ArrowLink href={latestBuild.demo}>Try it</ArrowLink>}
+            {homepageBuild.demo && <ArrowLink href={homepageBuild.demo}>Try it</ArrowLink>}
             <ArrowLink to="/projects">Build notes</ArrowLink>
           </div>
         </div>
