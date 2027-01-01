@@ -1,0 +1,64 @@
+/* Type. Sizes repeat the styles in tokens.json: phone values first, desktop from 768px. */
+:root, [data-theme="light"] { --ses-display-ink: var(--foreground); --ses-display-glow: none; }
+[data-theme="dark"] { --ses-display-ink: var(--primary); --ses-display-glow: 0 0 32px color-mix(in srgb, var(--signal-green) 45%, transparent); }
+
+/* Display: Hook Turn, one weight, multiples of 16 only */
+.ses-display-hero, .ses-display-xl, .ses-display-lg, .ses-display-md, .ses-display-sm, .ses-display-xs {
+  margin: 0; font-family: var(--font-display); font-weight: 400; font-style: normal; font-synthesis: none; letter-spacing: 0;
+  color: var(--ses-display-ink); text-wrap: balance;
+}
+.ses-display-hero { font-size: 64px; line-height: 64px; text-transform: uppercase; }
+.ses-display-xl { font-size: 48px; line-height: 48px; }
+.ses-display-lg, .ses-display-md, .ses-display-sm { font-size: 32px; line-height: 36px; }
+.ses-display-xs { font-size: 16px; line-height: 20px; letter-spacing: 1px; }
+.ses-display--foreground { color: var(--foreground); }
+.ses-display--inherit { color: inherit; }
+.ses-display--glow { text-shadow: var(--ses-display-glow); }
+.ses-display-xs.ses-display--glow { text-shadow: none; }
+
+/* Headings: Inter */
+.ses-heading-title, .ses-heading-1, .ses-heading-2, .ses-heading-3, .ses-heading-4 {
+  margin: 0; font-family: var(--font-sans); color: var(--foreground); text-wrap: balance; overflow-wrap: break-word;
+}
+.ses-heading-title { font-size: 32px; line-height: 36px; font-weight: 800; letter-spacing: -0.035em; }
+.ses-heading-1 { font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.035em; }
+.ses-heading-2 { font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.025em; }
+.ses-heading-3 { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.ses-heading-4 { font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.02em; }
+
+/* Text: Inter */
+.ses-text-lead, .ses-text-body, .ses-text-small {
+  margin: 0; font-family: var(--font-sans); font-weight: 400; letter-spacing: 0; color: var(--body-text); text-wrap: pretty; overflow-wrap: break-word;
+}
+.ses-text-lead { font-size: 16px; line-height: 26px; max-width: 52ch; }
+.ses-text-body { font-size: 16px; line-height: 27px; max-width: 65ch; }
+.ses-text-small { font-size: 14px; line-height: 22px; max-width: 65ch; }
+.ses-text--strong { font-weight: 600; color: var(--foreground); }
+.ses-text--secondary { color: var(--secondary-text); }
+.ses-text--muted { color: var(--muted-text); }
+
+/* Labels: JetBrains Mono */
+.ses-label, .ses-kicker { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.ses-label-button { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0; }
+.ses-label-brand { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.ses-meta { margin: 0; font-family: var(--font-mono); font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--muted-text); }
+.ses-kicker { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--primary); }
+.ses-kicker__block { flex: none; width: 6px; height: 6px; background: currentColor; }
+
+/* Code: JetBrains Mono */
+.ses-code-block { font-family: var(--font-mono); font-size: 14px; line-height: 24px; font-weight: 400; letter-spacing: 0; }
+.ses-code-inline { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0; }
+
+@media (min-width: 768px) {
+  .ses-display-hero { font-size: 96px; line-height: 96px; }
+  .ses-display-xl { font-size: 80px; line-height: 80px; }
+  .ses-display-lg { font-size: 64px; line-height: 64px; }
+  .ses-display-md { font-size: 48px; line-height: 52px; }
+  .ses-heading-title { font-size: 48px; line-height: 50px; }
+  .ses-heading-1 { font-size: 40px; line-height: 44px; }
+  .ses-heading-2 { font-size: 30px; line-height: 36px; }
+  .ses-heading-3 { font-size: 22px; line-height: 28px; }
+  .ses-text-lead { font-size: 18px; line-height: 29px; }
+}
+@media print { .ses-display--glow { text-shadow: none; } }
+@media (forced-colors: active) { .ses-kicker__block { background: CanvasText; } }

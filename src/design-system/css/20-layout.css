@@ -1,0 +1,79 @@
+/* Layout and surfaces. Media queries cannot read tokens: 640, 768 and 1024 repeat breakpoint-sm, -md and -lg. */
+
+/* Page frame */
+.ses-shell { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 100vh; background: var(--background); }
+.ses-shell__nav { position: sticky; top: 0; z-index: var(--z-nav); min-height: var(--topbar-height); background: var(--terminal-black); }
+.ses-shell__page { display: flex; flex-direction: column; min-width: 0; }
+.ses-shell__main { flex: 1; min-width: 0; scroll-margin-top: var(--topbar-height); }
+.ses-shell__main:focus { outline: none; }
+.ses-shell--sidebar, .ses-shell--bar { min-height: 0; }
+.ses-shell--sidebar { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+@media (min-width: 1024px) {
+  .ses-shell--auto { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .ses-shell--auto > .ses-shell__nav { height: 100vh; overflow-y: auto; }
+}
+
+/* Widths */
+.ses-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--space-5); }
+.ses-container .ses-container { padding-inline: 0; }
+.ses-measure--prose { max-width: var(--container-prose); }
+.ses-measure--intro { max-width: var(--container-intro); }
+.ses-measure--form { max-width: var(--container-form); }
+.ses-measure--center { margin-inline: auto; }
+
+/* Rhythm */
+.ses-section { padding-block: var(--space-12); }
+.ses-section__rule { border-top: var(--border-width) solid var(--border); padding-top: var(--space-12); }
+.ses-section:has(> .ses-container > .ses-section__rule) { padding-top: 0; }
+.ses-card-grid { --ses-grid-min: 320px; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ses-grid-min)), 1fr)); margin: 0; padding: 0; list-style: none; }
+.ses-card-grid > * { min-width: 0; }
+.ses-card-grid > li { display: grid; }
+.ses-stack { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ses-stack--row { flex-flow: row wrap; }
+
+/* Dark plate. The outer box remembers the page colour for the seam before the plate turns dark. */
+.ses-plate-page { --ses-page: var(--background); }
+.ses-plate { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding-block: var(--space-12); background: var(--terminal-black); color: var(--body-text); }
+.ses-plate__box { position: relative; z-index: var(--z-content); pointer-events: none; }
+.ses-plate__copy { pointer-events: auto; }
+.ses-plate__scene { position: relative; z-index: var(--z-scene); height: var(--scene-height); margin-top: var(--space-6); overflow: hidden; pointer-events: none; }
+.ses-plate__scene > * { width: 100%; height: 100%; }
+.ses-plate__scene :is(button, a) { pointer-events: auto; }
+.ses-plate--seam-top { padding-top: calc(var(--space-12) + var(--seam-height)); }
+.ses-plate--seam-bottom { padding-bottom: calc(var(--space-12) + var(--seam-height)); }
+.ses-plate--scene { padding-bottom: 0; }
+
+/* Textures: decoration only */
+.ses-texture { position: absolute; inset: 0; z-index: var(--z-texture); pointer-events: none; }
+.ses-texture--scanlines { background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--terminal-white) 3%, transparent) 3px var(--texture-pitch)); }
+.ses-texture--grid { background: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / var(--grid-pitch) var(--grid-pitch), linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / var(--grid-pitch) var(--grid-pitch); }
+.ses-texture--dither { background: conic-gradient(color-mix(in srgb, var(--signal-green) 16%, transparent) 25%, transparent 0) 0 0 / var(--texture-pitch) var(--texture-pitch); }
+
+/* Pixel seam: three hard steps of 25%, 50% and 75% cover, in 4px squares */
+.ses-seam { --ses-seam-ink: var(--ses-page, var(--background)); height: var(--seam-height); pointer-events: none; background:
+  conic-gradient(var(--ses-seam-ink) 25%, transparent 0) 0 0px / 8px 8px repeat-x,
+  conic-gradient(var(--ses-seam-ink) 25%, transparent 0) 0 8px / 8px 8px repeat-x,
+  repeating-conic-gradient(var(--ses-seam-ink) 0 25%, transparent 0 50%) 0 16px / 8px 8px repeat-x,
+  repeating-conic-gradient(var(--ses-seam-ink) 0 25%, transparent 0 50%) 0 24px / 8px 8px repeat-x,
+  conic-gradient(transparent 25%, var(--ses-seam-ink) 0) 0 32px / 8px 8px repeat-x,
+  conic-gradient(transparent 25%, var(--ses-seam-ink) 0) 0 40px / 8px 8px repeat-x var(--terminal-black); }
+.ses-seam--dark { transform: scaleY(-1); }
+.ses-seam--edge { position: absolute; inset-inline: 0; z-index: var(--z-texture); background-color: transparent; }
+.ses-seam--at-top { top: 0; }
+.ses-seam--at-bottom { bottom: 0; }
+
+@media (min-width: 640px) { .ses-container { padding-inline: var(--space-8); } }
+@media (min-width: 768px) {
+  .ses-section, .ses-plate { padding-block: var(--space-16); }
+  .ses-section__rule { padding-top: var(--space-16); }
+  .ses-plate--seam-top { padding-top: calc(var(--space-16) + var(--seam-height)); }
+  .ses-plate--seam-bottom { padding-bottom: calc(var(--space-16) + var(--seam-height)); }
+  .ses-plate--scene { min-height: var(--header-min-height); justify-content: center; }
+  .ses-plate--scene .ses-plate__scene { position: absolute; inset: 0; height: auto; margin: 0; }
+  .ses-plate--scene-side .ses-plate__copy { max-width: 52%; }
+  .ses-plate--scene-side .ses-plate__scene { -webkit-mask-image: linear-gradient(90deg, transparent 36%, rgb(0 0 0 / 0.18) 46%, #000 62%); mask-image: linear-gradient(90deg, transparent 36%, rgb(0 0 0 / 0.18) 46%, #000 62%); }
+}
+@media (forced-colors: active) {
+  .ses-texture, .ses-seam { display: none; }
+  .ses-plate { border-block: var(--border-width) solid CanvasText; }
+}

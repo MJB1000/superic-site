@@ -1,49 +1,43 @@
 import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { sanityClient, queries } from "@/lib/sanity";
+import { CardGrid, EmptyState, NextExit, PageHeader, Section, Skeleton } from "@/design-system";
+import PostItem from "@/components/PostItem";
 import SEOHead from "@/components/SEOHead";
-import PageHeader from "@/components/PageHeader";
-import PostGrid from "@/components/PostGrid";
+import { queries, sanityClient, type Category, type PostSummary } from "@/lib/sanity";
 
 export default function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
 
-  const { data: category } = useQuery({
+  const { data: category } = useQuery<Category>({
     queryKey: ["category", slug],
     queryFn: () => sanityClient.fetch(queries.category, { slug }),
     enabled: !!slug,
   });
 
-  const { data: posts, isLoading } = useQuery({
+  const { data: posts = [], isLoading } = useQuery<PostSummary[]>({
     queryKey: ["categoryPosts", slug],
     queryFn: () => sanityClient.fetch(queries.postsByCategory, { categorySlug: slug }),
     enabled: !!slug,
   });
 
+  const name = category?.title || "Category";
+
   return (
     <>
-      <SEOHead
-        title={category?.title || "Category"}
-        description={category?.description || `Posts in ${category?.title || "this category"}`}
-      />
-
-      <PageHeader
-        section="/blog"
-        title={category?.title || "Category"}
-        intro={category?.description}
-      />
-
-      <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-4 sm:px-8">
+      <SEOHead title={name} description={category?.description || `Workflows and write-ups filed under ${name}.`} />
+      <PageHeader section="/blog" title={name} intro={category?.description} />
+      <Section>
         {isLoading ? (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-[280px] animate-pulse rounded-xl bg-card" />
-            ))}
-          </div>
+          <CardGrid>{[1, 2, 3].map((i) => <Skeleton key={i} shape="card" />)}</CardGrid>
+        ) : posts.length > 0 ? (
+          <CardGrid>{posts.map((post) => <PostItem key={post._id} post={post} variant="grid" />)}</CardGrid>
         ) : (
-          <PostGrid posts={posts || []} />
+          <EmptyState icon="file" action={{ label: "See all workflows", href: "/blog" }}>
+            Nothing is filed here yet.
+          </EmptyState>
         )}
-      </div>
+      </Section>
+      <NextExit from="/blog" />
     </>
   );
 }

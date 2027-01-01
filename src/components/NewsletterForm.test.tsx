@@ -4,7 +4,7 @@ import NewsletterForm from "./NewsletterForm";
 
 function submit(email: string) {
   fireEvent.change(screen.getByLabelText("Email address"), { target: { value: email } });
-  fireEvent.click(screen.getByRole("button", { name: "Stay updated" }));
+  fireEvent.click(screen.getByRole("button", { name: /stay updated/i }));
 }
 
 describe("NewsletterForm", () => {
@@ -34,13 +34,13 @@ describe("NewsletterForm", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 502 })));
     render(<NewsletterForm source="footer" />);
     submit("jo@example.com");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong");
+    expect(await screen.findByRole("alert")).toHaveTextContent("It's my end, not your email");
   });
 
   it("shows a retry message when the network fails", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
     render(<NewsletterForm source="footer" />);
     submit("jo@example.com");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong");
+    expect(await screen.findByRole("alert")).toHaveTextContent("It's my end, not your email");
   });
 });

@@ -1,17 +1,13 @@
 ---
 name: Design System
-description: Visual styling, colors, typography, and animations
+description: Where the site's look comes from, and the rules that are easy to break
 type: design
 ---
-# v2 design system (aiwithremy.com-inspired)
+The look is `src/design-system` (delivered 2026-12-30, applied to the site 2027-01-01). Its README lists what differs from the delivered copy.
 
-Light editorial surface, indigo signal, mono labels.
-
-- Background #fafafa (`0 0% 98%`), cards pure white, foreground #1a1a1a.
-- Primary/accent: indigo `243 75% 59%` (#4F46E5). Border `0 0% 90%`.
-- Layout: **left sidebar** nav on desktop (`SideNav`, md+, 228px wide) and a sticky **top bar** on mobile (`TopNav`, below md). Mono uppercase links. *(Corrected 2026-11-26: earlier notes said "top nav, no sidebar", which no longer matched the code.)*
-- Homepage hero: full-width **dark band** (`.panel-dark`, --terminal-black) with matrix rain + centered headline, email capture, mono proof line.
-- Labels use `.label-mono` (JetBrains Mono, 11px, uppercase, 0.14em tracking).
-- Pixel style throughout (2026-12-16): square corners everywhere (Tailwind radius = 0), one green accent, mono uppercase labels, pixel CTAs with an offset shadow. The handwritten accents and the "now" strip were retired.
-- Per-section accents in `src/lib/sectionTheme.ts`: home indigo, blog burnt orange, projects deep cyan, tools violet, reads crimson.
-- Road touches (2026-12-17): each section page ends with a green "next exit" motorway sign to the next section (04 loops to 01); signups end with "You're in. See you down the road." and a pixel car driving off (parked under reduced motion); the 404 is a "Wrong turn" night road with a detour sign that runs straight into the dark footer; link previews use public/og-image.png and the favicon is a pixel night road.
+- Build from its components and tokens. Square corners, no shadows on cards, nothing moves on card hover.
+- Hook Turn only for signs and titles up to 30 characters; longer titles switch to Inter by themselves. Smallest text is 12px.
+- One looping scene per page, in the header, with a pause button. Everything stops under reduced motion.
+- One main button per view.
+- Each section page ends with a green "next exit" sign; signups end with "You're in. See you down the road." and a car driving off; the 404 is "Wrong turn."
+- Tailwind is still installed for layout and `components/ui`. Its colours point at the same tokens and its base reset is off.

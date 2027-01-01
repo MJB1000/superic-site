@@ -10,13 +10,22 @@ export interface LocalTool {
   tags?: string[];
 }
 
+/** What each category is called on the card. */
+export const toolCategories: Record<string, string> = {
+  agents: "AI agents",
+  rag: "AI search",
+  automation: "Automation",
+  devtools: "Build tools",
+  data: "Data",
+  other: "Worth a look",
+};
+
 export const localTools: LocalTool[] = [
   {
     title: "Claude Agent Teams",
     url: "https://code.claude.com/docs/en/agent-teams",
     category: "agents",
-    description:
-      "Anthropic docs on running multi-agent Claude teams — orchestration patterns for parallel sub-agents.",
+    description: "Anthropic's guide to running several Claude agents on one job at the same time.",
     tags: ["claude", "docs", "multi-agent"],
   },
   {
@@ -31,47 +40,42 @@ export const localTools: LocalTool[] = [
     title: "beads",
     url: "https://github.com/gastownhall/beads",
     category: "devtools",
-    description:
-      "Gastown Hall's beads — lightweight building blocks for stringing together agent workflows.",
+    description: "Small building blocks from Gastown Hall for stringing AI agent workflows together.",
     tags: ["agents", "workflows"],
   },
   {
     title: "open-cowork",
     url: "https://github.com/OpenCoworkAI/open-cowork",
     category: "agents",
-    description:
-      "Open-source co-working environment for human + AI agents to operate side by side.",
+    description: "An open-source workspace where people and AI agents work side by side.",
     tags: ["cowork", "agents"],
   },
   {
     title: "gastown",
     url: "https://github.com/gastownhall/gastown",
     category: "devtools",
-    description:
-      "Gastown Hall's main repo — agent tooling and operator-side experiments.",
+    description: "Gastown Hall's main project: tools and experiments for running AI agents.",
     tags: ["agents"],
   },
   {
     title: "diagram-design",
     url: "https://github.com/cathrynlavery/diagram-design",
     category: "devtools",
-    description:
-      "Cathryn Lavery's diagram-design — generative diagrams and system-design visuals from prompts.",
+    description: "Cathryn Lavery's tool for making diagrams and system drawings from a prompt.",
     tags: ["diagrams", "design"],
   },
   {
     title: "banana-claude",
     url: "https://github.com/AgriciDaniel/banana-claude",
     category: "agents",
-    description:
-      "Banana Claude — Claude skill / agent kit for image and asset workflows.",
+    description: "A Claude skill and agent kit for making and editing images.",
     tags: ["claude", "skills"],
   },
   {
     title: "HeyGen HyperFrames",
     url: "https://hyperframes.heygen.com/",
     category: "other",
-    description: "Frame-by-frame AI video composition surface from HeyGen.",
+    description: "Make AI video one frame at a time, from HeyGen.",
     tags: ["video", "ai"],
   },
   {
@@ -86,59 +90,49 @@ export const localTools: LocalTool[] = [
     title: "claude-video-vision",
     url: "https://github.com/jordanrendric/claude-video-vision",
     category: "agents",
-    description:
-      "Give Claude eyes on video — frame extraction + vision pipeline as a skill.",
+    description: "Lets Claude watch a video: it pulls out the frames and reads them.",
     tags: ["claude", "video", "vision"],
   },
   {
     title: "SuperData",
     url: "https://superdata.com.au/",
     category: "data",
-    description: "AU-based data + analytics operator playground.",
+    description: "An Australian data and analytics tool.",
     tags: ["analytics"],
   },
   {
     title: "Swishy",
     url: "https://www.swishy.ai/",
     category: "other",
-    description: "Swishy.ai — AI surface for marketers.",
+    description: "An AI tool for marketers.",
     tags: ["marketing", "ai"],
   },
   {
     title: "You're Just a Text File",
     url: "https://ruben.substack.com/p/youre-just-a-text-file",
     category: "other",
-    description:
-      "Ruben's essay on operating as a structured text file the way LLMs do — reference reading.",
+    description: "Ruben's essay on describing yourself in a text file, the way AI models read you.",
     tags: ["essay", "llm"],
   },
   {
-    title: "Shared note — KKbYXh",
-    url: "https://share.google/KKbYXh8prMzabTIQ6",
-    category: "other",
-    description: "Saved share link from Matthew's stack — untriaged reference.",
-    tags: ["reference"],
-  },
-  {
-    title: "YouTube — YsD7e-bv77k",
+    title: "Saved video",
     url: "https://youtu.be/YsD7e-bv77k",
     category: "other",
-    description: "Saved video reference from Matthew's stack — untriaged.",
+    description: "A video I saved to come back to.",
     tags: ["video"],
   },
   {
     title: "r/claudeskills thread",
     url: "https://www.reddit.com/r/claudeskills/s/NDo5jw8bmy",
     category: "agents",
-    description:
-      "Reddit thread from r/claudeskills — community-surfaced Claude skill pattern.",
+    description: "A Reddit thread from r/claudeskills on a Claude skill people are sharing.",
     tags: ["claude", "skills", "reddit"],
   },
   {
     title: "Web Profits Academy",
     url: "https://webprofitsacademy.com.au/",
     category: "other",
-    description: "AU performance-marketing program reference.",
+    description: "An Australian performance marketing program.",
     tags: ["marketing"],
   },
   {
@@ -146,16 +140,14 @@ export const localTools: LocalTool[] = [
     url: "https://github.com/ruucm/shadergradient",
     category: "devtools",
     language: "TypeScript",
-    description:
-      "Animated GLSL gradients as a drop-in React component.",
+    description: "Moving colour gradients you can drop into a React site.",
     tags: ["shader", "react", "gradient"],
   },
   {
     title: "liquid-logo",
     url: "https://github.com/paper-design/liquid-logo",
     category: "devtools",
-    description:
-      "Paper Design's liquid-logo — fluid, distorted logo treatment shader.",
+    description: "Paper Design's effect that makes a logo look like liquid metal.",
     tags: ["shader", "logo", "design"],
   },
   {
@@ -163,7 +155,7 @@ export const localTools: LocalTool[] = [
     url: "https://github.com/dashersw/liquid-glass-js",
     category: "devtools",
     language: "JavaScript",
-    description: "Liquid Glass effect in plain JS — Apple-style refractive surface.",
+    description: "An Apple-style liquid glass effect in plain JavaScript.",
     tags: ["effect", "ui"],
   },
   {
@@ -171,42 +163,40 @@ export const localTools: LocalTool[] = [
     url: "https://github.com/pmndrs/react-three-fiber",
     category: "devtools",
     language: "TypeScript",
-    description:
-      "React renderer for Three.js — declarative 3D scenes inside React.",
+    description: "Build 3D scenes inside a React site, using Three.js.",
     tags: ["three.js", "react", "3d"],
   },
   {
     title: "open-design",
     url: "https://github.com/nexu-io/open-design",
     category: "devtools",
-    description: "Nexu's open-design — open primitives for AI-assisted UI design.",
+    description: "Nexu's open building blocks for designing interfaces with AI.",
     tags: ["design", "ui"],
   },
   {
     title: "r/AskVibecoders thread",
     url: "https://www.reddit.com/r/AskVibecoders/s/xpJYf8ZHeN",
     category: "other",
-    description:
-      "Reddit thread from r/AskVibecoders — vibe-coding pattern worth pulling apart.",
+    description: "A Reddit thread from r/AskVibecoders with a way of building worth pulling apart.",
     tags: ["reddit", "vibecoding"],
   },
   {
     title: "claude-skills (alirezarezvani)",
     url: "https://github.com/alirezarezvani/claude-skills",
     category: "agents",
-    description: "Curated pack of Claude skills from alirezarezvani.",
+    description: "A curated pack of Claude skills.",
     tags: ["claude", "skills"],
   },
   {
-    title: "Shared note — m9H32tH",
-    url: "https://share.google/m9H32tH5YZiCY01yy",
-    category: "other",
-    description: "Saved share link from Matthew's stack — untriaged reference.",
-    tags: ["reference"],
+    title: "Google Antigravity 2.0",
+    url: "https://antigravity.google/blog/introducing-google-antigravity-2/",
+    category: "agents",
+    description: "Google's desktop app for working with AI agents directly, on Mac, Windows and Linux.",
+    tags: ["agents", "google"],
   },
   {
     title: "LLM Wiki v2",
-    url: "https://share.google/w5F7e8qN4xZOVqPAT",
+    url: "https://gist.github.com/rohitg00/2067ab416f7bbe447c1977edaaa681e2",
     category: "agents",
     description:
       "Extension of Karpathy's LLM Wiki pattern, with lessons from building agent memory.",
@@ -216,8 +206,7 @@ export const localTools: LocalTool[] = [
     title: "cookiy-ai",
     url: "https://github.com/cookiy-ai",
     category: "agents",
-    description:
-      "Cookiy AI org on GitHub — agent + automation experiments to watch.",
+    description: "Cookiy AI's projects on GitHub: agent and automation experiments to watch.",
     tags: ["agents", "org"],
   },
   {

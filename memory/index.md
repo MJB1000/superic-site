@@ -1,10 +1,10 @@
 # Project Memory
 
 ## Core
-Light page body (#fafafa) with ONE accent: 8-bit signal green (primary 160 90% 26%; signal-green-light on dark). Dark CRT sidebar (SideNav, md+) / dark top bar on mobile (TopNav), mono uppercase labels. Every inner page opens with the dark pixel banner (PageHeader). Per-section accent colours were retired 2026-12-16.
-Inter for text, JetBrains Mono for labels/code. Homepage is the 8-bit CRT "night drive" design from SuperEyeSee V2 (ported 2026-12-15).
+The look is the design system in `src/design-system` (2027-01-01): light page body (#FAFAFA), one signal green accent, dark sidebar from 1024px and dark top bar below that. Every inner page opens with a dark pixel banner (PageHeader). Per-section accent colours were retired 2026-12-16.
+Hook Turn (the brand's pixel font) for signs and short titles, Inter for text, JetBrains Mono for labels and code. All self-hosted. Homepage is the 8-bit night drive with the logo's eye on the mountain.
 React (Vite), Tailwind, Sanity CMS (qs95bq7w), hosted on Vercel (left Lovable 2026-11-26). No legacy GitHub API.
-Tone is direct, operator-driven ("Super Eye See (IC)"). Zero "AI" fluff.
+Tone is one marketer talking to another: "I" to "you", plain words, no hype. The name is Super Eye See.
 
 
 ## Memories
@@ -17,6 +17,5 @@ Tone is direct, operator-driven ("Super Eye See (IC)"). Zero "AI" fluff.
 - [Good Reads](features/reads.md) — Configuration for curated essays on /reads
 - [Instagram](features/social.md) — /social page: Instagram reels/carousels as blog companions
 
-- [Labs](features/labs.md) — Interactive project previews from Sanity
 - [Homepage](features/home.md) — Constraints for homepage sections
 - [SEO](tech/seo.md) — Page-specific titles and descriptions

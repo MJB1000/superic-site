@@ -1,0 +1,74 @@
+/* Scenes and small motion. 00-base.css switches every animation off when motion is off. */
+
+/* Scene frame. :where() lets a parent such as Plate set the height. */
+.ses-scene { position: relative; isolation: isolate; width: 100%; overflow: hidden; background: var(--terminal-black); }
+:where(.ses-scene) { height: var(--scene-height); }
+.ses-scene > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ses-scene--road > canvas { image-rendering: pixelated; }
+.ses-scene__vignette, .ses-scene__grille, .ses-scene__lines { position: absolute; inset: 0; pointer-events: none; }
+.ses-scene__vignette { background:
+  radial-gradient(120% 100% at 50% 50%, rgb(17 17 19 / 0.35) 0%, rgb(17 17 19 / 0.8) 62%, rgb(17 17 19 / 0.97) 100%),
+  linear-gradient(180deg, rgb(17 17 19 / 0.65) 0%, rgb(17 17 19 / 0.2) 42%, rgb(17 17 19 / 0.9) 100%); }
+.ses-scene__grille { opacity: 0.18; mix-blend-mode: overlay; background: repeating-linear-gradient(90deg, rgb(255 0 0 / 0.5) 0 1px, rgb(0 255 0 / 0.5) 1px 2px, rgb(0 0 255 / 0.5) 2px 3px); }
+.ses-scene__lines { background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 3px); }
+.ses-scene__toggle { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; }
+
+/* The eye on the mountain: the logo's own glance, for as long as the drive runs */
+.ses-summit-eye { position: absolute; pointer-events: none; }
+.ses-summit-eye svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ses-summit-eye__iris { animation: ses-logo-eye 8s step-end infinite; }
+.ses-summit-eye__pupil { animation: ses-logo-pupil 8s step-end infinite; }
+
+/* Under the copy on phones, the road fades in from the top. */
+@media (max-width: 767px) {
+  .ses-plate__scene > .ses-scene--road > canvas { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%); mask-image: linear-gradient(to bottom, transparent, #000 16%); }
+  .ses-plate--seam-bottom .ses-plate__scene > .ses-scene--postcard { padding-bottom: calc(var(--seam-height) - var(--space-2)); }
+}
+
+/* Postcard */
+.ses-scene--postcard > svg { display: block; width: 100%; height: 100%; }
+.ses-postcard-flag { transform-box: fill-box; transform-origin: left bottom; animation: ses-postcard-flag 4s steps(1, end) infinite; }
+.ses-postcard-letter { animation: ses-postcard-letter 4s ease-in infinite; }
+.ses-scene[data-paused] :is(.ses-postcard-flag, .ses-postcard-letter) { animation-play-state: paused; }
+.ses-scene[data-still] :is(.ses-postcard-flag, .ses-postcard-letter) { animation: none; }
+@keyframes ses-postcard-flag { 0%, 58% { transform: rotate(-90deg); } 59%, 100% { transform: rotate(0deg); } }
+@keyframes ses-postcard-letter {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  55% { transform: translate(264px, 24px); opacity: 1; }
+  62%, 100% { transform: translate(264px, 24px); opacity: 0; }
+}
+@media (min-width: 768px) {
+  .ses-plate--scene-side .ses-plate__scene:has(> .ses-scene--postcard) { -webkit-mask-image: none; mask-image: none; }
+  .ses-plate--scene-side .ses-scene--postcard > svg { position: absolute; right: 2%; bottom: var(--seam-height); width: 46%; max-width: 540px; height: auto; }
+}
+
+/* Pause button */
+.ses-motion-toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); width: var(--size-control-sm); height: var(--size-control-sm); padding: 0; border: var(--border-width) solid var(--input); border-radius: var(--radius); background: var(--card); color: var(--foreground); cursor: pointer; transition: border-color var(--motion-base) var(--ease-pixel), color var(--motion-base) var(--ease-pixel); }
+.ses-motion-toggle.ses-scene__toggle::after { content: ""; position: absolute; inset: calc(-1 * var(--space-1)); }
+.ses-motion-toggle:hover { border-color: var(--primary); color: var(--primary); }
+.ses-motion-toggle--text { width: auto; padding-inline: var(--space-3); }
+
+/* Blinks: three times, then hold */
+@keyframes ses-blink { 50% { opacity: 0; } }
+.ses-blink-cursor { display: inline-block; width: 0.5em; height: 1em; margin-left: 0.5em; vertical-align: -0.12em; background: var(--primary); animation: ses-blink var(--motion-blink) var(--ease-blink) 3; }
+.ses-live-dot { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--secondary-text); }
+.ses-live-dot .label { text-transform: uppercase; }
+.ses-live-dot__block { flex: none; width: 8px; height: 8px; background: var(--primary); animation: ses-blink var(--motion-blink) var(--ease-blink) 3; }
+
+/* Side-on road */
+.ses-road-strip { position: relative; width: 100%; max-width: var(--container-form); height: 22px; overflow: hidden; border-block: 2px solid var(--signal-green); background: repeating-linear-gradient(90deg, var(--signal-green-light) 0 12px, transparent 12px 28px) 0 8px / 28px 2px repeat-x var(--scene-road); }
+.ses-road-strip__car { position: absolute; bottom: 0; left: 8%; }
+.ses-road-strip__car--go { animation: ses-drive-off var(--motion-drive-off) var(--ease-drive-off) 0.5s forwards; }
+@keyframes ses-drive-off { 0% { transform: translateX(0); } 15% { transform: translateX(-4px); } 100% { transform: translateX(110vw); } }
+
+/* Loading: the road runs past until the work is done */
+.ses-road-loader { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--body-text); }
+.ses-road-loader__road { position: relative; flex: none; width: 84px; height: 16px; overflow: hidden; border-block: 2px solid var(--signal-green); background: var(--scene-road); }
+.ses-road-loader__road::before { content: ""; position: absolute; inset: 4px -28px 4px 0; background: repeating-linear-gradient(90deg, var(--signal-green-light) 0 12px, transparent 12px 28px); animation: ses-road-run var(--motion-road-dash) steps(7, end) infinite; }
+@keyframes ses-road-run { to { transform: translateX(-28px); } }
+
+@media (forced-colors: active) {
+  .ses-blink-cursor, .ses-live-dot__block { background: CanvasText; forced-color-adjust: none; }
+  .ses-road-loader__road, .ses-road-strip { forced-color-adjust: none; }
+}

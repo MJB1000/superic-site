@@ -162,3 +162,10 @@ workspace rules that govern this project.
   menus until a reel exists; links that opened social networks' front pages were
   removed; a countdown walkthrough was added. The 8-bit design was kept. v1 is
   commit `5997bd4` (branch `v1`); see README → Versions and rolling back.
+- 2027-01-01 brand guidelines (owner's request): the whole site moved onto the
+  design system in `src/design-system`, with the new logo, the Hook Turn font,
+  the brand wording and a searching eye on the homepage mountain. Replaced and
+  deleted: the previous nav, footer, cards, headers, scenes and CRT code, the
+  unused Labs components, and the per-post CMS animations (`heroAnimation`,
+  `entryAnimation` are ignored). Promises of a weekly email were removed because
+  nothing sends one yet.

@@ -42,35 +42,61 @@ test("every project cover served from public/projects loads", async ({ page }) =
 
 test("private builds show as private, with no demo link", async ({ page }) => {
   await page.goto("/projects");
-  const card = page.locator("article", { has: page.getByRole("heading", { name: "REPO RADAR" }) });
-  await expect(card.getByText("private build")).toBeVisible();
-  await expect(card.getByText("in daily use")).toBeVisible();
-  await expect(card.getByRole("link", { name: /try the live demo/i })).toHaveCount(0);
+  const card = page.locator("article", { has: page.getByRole("heading", { name: "Repo Radar" }) });
+  await expect(card.getByText("Private build", { exact: true })).toBeVisible();
+  await expect(card.getByRole("link", { name: /try it/i })).toHaveCount(0);
   // A live build keeps its demo link, opening in a new tab.
-  const live = page.locator("article", { has: page.getByRole("heading", { name: "DUNE RIDER" }) });
-  await expect(live.getByRole("link", { name: "Ride it", exact: true })).toHaveAttribute("target", "_blank");
+  const live = page.locator("article", { has: page.getByRole("heading", { name: "Dune Rider" }) });
+  await expect(live.getByRole("link", { name: /^ride it/i })).toHaveAttribute("target", "_blank");
 });
 
-test("homepage shows the 8-bit SUPER EYE SEE hero with the CRT drive running", async ({ page }) => {
+test("homepage shows the SUPER EYE SEE hero with the night drive running", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/SUPER\s*EYE\s*SEE/);
-  const canvas = page.locator("section canvas").first();
+  await expect(page.locator(".ses-hero__name")).toHaveText(/super\s*eye\s*see/i);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("I build the AI systems that do the boring marketing work");
+  const canvas = page.locator("header .ses-scene--drive canvas");
   await expect(canvas).toBeVisible();
-  // The CRT effect sizes its canvas to the hero once it starts drawing.
-  await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThan(0);
+  // The drive sizes its canvas to the hero once it starts drawing.
+  await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThan(300);
+});
+
+test("the eye sits on the mountain clear of the hero copy, and looks around", async ({ page }) => {
+  await page.goto("/");
+  const eye = page.locator(".ses-summit-eye");
+  await expect(eye).toBeVisible();
+  const box = (await eye.boundingBox())!;
+  for (const other of [".ses-hero__name > span", ".ses-hero__promise", ".ses-scene--drive .ses-motion-toggle"]) {
+    const rects = await page.locator(other).evaluateAll((els) =>
+      els.map((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const r = range.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      }),
+    );
+    expect(rects.length).toBeGreaterThan(0);
+    for (const r of rects) {
+      const apart = r.x + r.width <= box.x || box.x + box.width <= r.x || r.y + r.height <= box.y || box.y + box.height <= r.y;
+      expect(apart, other).toBe(true);
+    }
+  }
+  const glance = () => eye.locator("g").evaluate((g) => g.getAnimations().length);
+  expect(await glance()).toBe(1);
+  await page.getByRole("button", { name: "Pause all motion" }).click();
+  await expect.poll(glance).toBe(0);
 });
 
 test("the homepage leads with a marketing tool people can open", async ({ page }) => {
   await page.goto("/");
-  const example = page.locator("li", { hasText: "All live builds" });
-  await expect(example.getByRole("heading", { level: 3 })).toHaveText("COUNTDOWN.STUDIO");
-  await expect(example.getByRole("link", { name: "Try it" })).toHaveAttribute("href", /countdown/);
+  const example = page.locator("li", { hasText: "See all live builds" }).locator("article");
+  await expect(example.getByRole("heading", { level: 3 })).toHaveText("Countdown.Studio");
+  await expect(example.getByRole("link", { name: /try it/i })).toHaveAttribute("href", /countdown/);
 });
 
 test("the countdown walkthrough opens from the homepage and the workflows list", async ({ page }) => {
   const url = "/blog/replace-paid-countdown-timer-klaviyo";
   await page.goto("/");
-  await page.getByRole("link", { name: "How to use it" }).click();
+  await page.getByRole("link", { name: "Read the walkthrough" }).click();
   await expect(page).toHaveURL(new RegExp(`${url}$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/replace a paid countdown timer/i);
   await expect(page.getByRole("heading", { name: "Build your own copy" })).toBeVisible();
@@ -86,7 +112,7 @@ test("quick nav lists the sections with something in them, in homepage order, wi
   // Mobile keeps its menu closed until tapped, so only check the desktop sidebar here.
   test.skip((page.viewportSize()?.width ?? 1280) < 768, "sidebar is desktop-only");
   await page.goto("/projects");
-  const nav = page.getByRole("navigation", { name: "Quick nav" }).first();
+  const nav = page.getByRole("navigation", { name: "Main" }).first();
   const labels = (await nav.getByRole("link").allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim().toLowerCase());
   expect(labels).toEqual(["home", "01 live builds", "02 systems & workflows", "03 discoveries"]);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Live builds");
@@ -128,24 +154,30 @@ test("no link leads to a social network's front page", async ({ page }) => {
   }
 });
 
+test("links move between pages without a reload, starting at the top with focus on the content", async ({ page }) => {
+  await page.goto("/projects");
+  await page.evaluate(() => Object.assign(window, { stillHere: true }));
+  await page.getByRole("navigation", { name: "Next section" }).getByRole("link").click();
+  await expect(page).toHaveURL(/\/blog$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Systems & workflows");
+  expect(await page.evaluate(() => "stillHere" in window)).toBe(true);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator("#main")).toBeFocused();
+});
+
+test("no page scrolls sideways or has more than one main heading", async ({ page }) => {
+  for (const path of [...routes, "/blog/replace-paid-countdown-timer-klaviyo", "/no-such-page"]) {
+    await page.goto(path);
+    await expect(page.locator("h1"), path).toHaveCount(1);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over, path).toBeLessThanOrEqual(0);
+  }
+});
+
 test("the link preview image and favicon are served", async ({ request }) => {
   for (const path of ["/og-image.png", "/favicon.svg", "/favicon.ico"]) {
     const res = await request.get(path);
     expect(res.status(), path).toBe(200);
-  }
-});
-
-test("each section header shows its own scene", async ({ page }) => {
-  const scenes: [string, string][] = [
-    ["/projects", "roadworks"],
-    ["/blog", "interchange"],
-    ["/social", "drivein"],
-    ["/tools", "roadside"],
-    ["/newsletter", "postcard"],
-  ];
-  for (const [path, scene] of scenes) {
-    await page.goto(path);
-    await expect(page.locator(`header [data-scene="${scene}"]:visible`).first()).toBeVisible();
   }
 });
 
@@ -160,30 +192,36 @@ async function canvasMoves(page: Page, selector: string) {
   return before !== (await read());
 }
 
-for (const [path, scene] of [
-  ["/projects", "roadworks"],
-  ["/blog", "interchange"],
-  ["/social", "drivein"],
-  ["/tools", "roadside"],
-]) {
+const ROAD = "header .ses-scene--road canvas";
+const DRIVE = "header .ses-scene--drive canvas";
+
+for (const path of ["/projects", "/blog", "/social", "/tools"]) {
   test(`the ${path} road loop runs`, async ({ page }) => {
     await page.goto(path);
-    expect(await canvasMoves(page, `header [data-scene="${scene}"] canvas`)).toBe(true);
+    expect(await canvasMoves(page, ROAD)).toBe(true);
   });
 }
 
-test.describe("reduced motion", () => {
-  test("section road loops stand still", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    for (const [path, scene] of [["/projects", "roadworks"], ["/social", "drivein"]]) {
-      await page.goto(path);
-      expect(await canvasMoves(page, `header [data-scene="${scene}"] canvas`), path).toBe(false);
-    }
-  });
+test("the newsletter page shows the postcard scene", async ({ page }) => {
+  await page.goto("/newsletter");
+  await expect(page.locator("header .ses-scene--postcard")).toBeVisible();
+});
 
-  test("the homepage drive stands still", async ({ page }) => {
+test("the pause button stops the motion and is remembered", async ({ page }) => {
+  await page.goto("/projects");
+  await page.getByRole("button", { name: "Pause all motion" }).click();
+  expect(await canvasMoves(page, ROAD)).toBe(false);
+  await page.goto("/");
+  expect(await canvasMoves(page, DRIVE)).toBe(false);
+});
+
+test.describe("reduced motion", () => {
+  test("every scene stands still, the eye included", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    expect(await canvasMoves(page, "section canvas >> nth=0")).toBe(false);
+    for (const [path, scene] of [["/projects", ROAD], ["/social", ROAD], ["/", DRIVE]]) {
+      await page.goto(path);
+      expect(await canvasMoves(page, scene), path).toBe(false);
+    }
+    expect(await page.locator(".ses-summit-eye g").evaluate((g) => g.getAnimations().length)).toBe(0);
   });
 });

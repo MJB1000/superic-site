@@ -1,0 +1,41 @@
+/* Access: what people ask their device for. Motion is handled in 00-base.css; component-level forced-colours fixes sit beside each component. */
+
+/* Words for screen readers only. .ses-sr is the short form used inside components. */
+.ses-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* A focused control never sits flush with the window edge or under the sticky bar */
+:where(a, button, input, select, textarea, summary, [tabindex]) { scroll-margin-block: var(--space-3); }
+html:has(.ses-shell--auto) { scroll-padding-top: var(--topbar-height); }
+@media (min-width: 1024px) { html:has(.ses-shell--auto) { scroll-padding-top: 0; } }
+
+/* More contrast: grey text steps up, hairlines become real lines, artwork leaves the copy alone */
+@media (prefers-contrast: more) {
+  :root, [data-theme] { --body-text: var(--foreground); --secondary-text: var(--foreground); --muted-text: var(--foreground); --input: var(--foreground); --border: var(--foreground); }
+  :root:not([data-theme="dark"]), [data-theme="light"] { --primary: var(--link-hover); --focus: var(--foreground); }
+  .ses-plate__scene { visibility: hidden; }
+  .ses-texture { display: none; }
+  .ses-display--glow { text-shadow: none; }
+  .ses-arrow-link { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* Forced colours (Windows contrast themes): the system owns colour, so shape has to carry state */
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: Highlight; }
+  .ses-card--live:has(.ses-card__link:focus-visible) { outline-color: Highlight; }
+  .ses-input[aria-invalid="true"] { border-width: var(--border-width-heavy); }
+  .ses-plate__scene { visibility: hidden; }
+  .ses-display--glow { text-shadow: none; }
+}
+
+/* Print: dark plates become ink on paper, and anything that only works on a screen goes */
+@media print {
+  [data-theme="dark"] { --background: transparent; --card: transparent; --muted: transparent; --foreground: var(--terminal-black); --body-text: var(--terminal-black); --secondary-text: var(--terminal-black); --muted-text: var(--terminal-black); --primary: var(--scene-sign); --link-hover: var(--scene-sign); }
+  .ses-plate, .ses-code, .ses-no-signal { background: none; }
+  .ses-plate { min-height: 0 !important; padding-block: var(--space-6) !important; }
+  .ses-plate__copy { max-width: none !important; }
+  .ses-plate__scene, .ses-seam, .ses-texture, .ses-motion-toggle, .ses-signup, .ses-footer__hills, .ses-footer__links, .ses-footer__signup, .ses-toast--floating { display: none !important; }
+  .ses-code > pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ses-prose a[href^="http"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
+  .ses-card, .ses-callout, .ses-code, .ses-figure, .ses-table { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+}
