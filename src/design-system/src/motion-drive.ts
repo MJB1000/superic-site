@@ -12,7 +12,7 @@ const seeded = (seed: number) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-/** Where the eye sits: its top left corner in CSS pixels, on the scene's own pixel grid. */
+/** Where the eye sits while the road runs straight: its top left corner in CSS pixels, on the scene's own pixel grid. */
 export function summitAt(width: number, height: number) {
   const wide = width >= 700;
   const scale = wide ? 4 : 2;
@@ -22,7 +22,7 @@ export function summitAt(width: number, height: number) {
   return { scale, peakX, peakY, x: peakX - 16 * scale, y: peakY - 18 * scale };
 }
 
-export function nightDrive(canvas: HTMLCanvasElement, { summit = false } = {}) {
+export function nightDrive(canvas: HTMLCanvasElement, { summit = false, onSway }: { summit?: boolean; onSway?: (px: number) => void } = {}) {
   const ctx = canvas.getContext('2d', { alpha: false });
   const buf = document.createElement('canvas');
   const bctx = buf.getContext('2d');
@@ -47,6 +47,9 @@ export function nightDrive(canvas: HTMLCanvasElement, { summit = false } = {}) {
     const rnd = seeded(n * 7919);
     const horizon = Math.floor(H * 0.46);
     const z = n * 1.1, xdrift = n * 0.9;
+    // The view turns with the road: everything on or above the horizon swings by this much together.
+    const sway = Math.round(Math.sin(z * 0.01) * W * 0.06);
+    onSway?.(sway * grain);
     const px = (x: number, y: number, lum: number) => {
       const i = (y * W + x) * 4, v = lum * 255;
       d[i] = (v * tint[0]) / 255;
@@ -65,7 +68,7 @@ export function nightDrive(canvas: HTMLCanvasElement, { summit = false } = {}) {
   // Stars (twinkle).
   for (var s = 0; s < stars.length; s++) {
     var st = stars[s];
-    var sx = Math.floor(st.x) % W;
+    var sx = (Math.floor(st.x) + sway + W) % W;
     var sy = Math.floor(st.y);
     if (sy >= 0 && sy < horizon) px(sx, sy, st.b * (0.6 + rnd() * 0.4));
   }
@@ -75,10 +78,11 @@ export function nightDrive(canvas: HTMLCanvasElement, { summit = false } = {}) {
     for (var gx = 0; gx < W; gx++) px(gx, gy, 0.03 + rnd() * noise * 0.35);
   }
 
-  // The mountain the eye sits on: far off, so it never moves. Lit on the left, in shade on the right.
+  // The mountain the eye sits on: too far off to get closer, so it only swings with the view.
+  // Lit on the left, in shade on the right, and lost in the dark towards its foot.
   if (summit) {
     const at = summitAt(cssW, cssH);
-    const mx0 = Math.round(at.peakX / grain), my0 = Math.round(at.peakY / grain);
+    const mx0 = Math.round(at.peakX / grain) + sway, my0 = Math.round(at.peakY / grain);
     const rise = Math.max(1, horizon - my0);
     const reach = Math.round(rise * 1.3);
     const flat = Math.round((at.scale * 5) / grain);
@@ -92,25 +96,31 @@ export function nightDrive(canvas: HTMLCanvasElement, { summit = false } = {}) {
         const deep = my - my0;
         const lit = dx < Math.round(Math.sin(deep * 0.9) * 2 + deep * 0.12);
         const cap = deep < rise * 0.34 + [0, 2, 4, 2, 1, 3][Math.abs(dx >> 1) % 6];
-        px(mx, my, my < top + 1 ? 1 : cap ? (lit ? 0.95 : 0.5) : lit ? 0.5 : 0.24);
+        const haze = 1 - 0.75 * Math.min(1, deep / rise);
+        px(mx, my, haze * (my < top + 1 ? 1 : cap ? (lit ? 0.95 : 0.5) : lit ? 0.5 : 0.24));
       }
     }
   }
 
-  // Hill layers behind the horizon: three parallax bands of sine ridges.
+  // Hill layers: three bands of sine ridges. They rise out of the road's far end and stream
+  // outwards to both sides, faster the nearer they are, so the car drives between them for ever.
   var layers = [
     { amp: H * 0.13, freq: 0.018, off: 0.0, par: 0.10, lum: 0.16 },
     { amp: H * 0.09, freq: 0.030, off: 40.0, par: 0.22, lum: 0.10 },
     { amp: H * 0.055, freq: 0.052, off: 90.0, par: 0.38, lum: 0.06 },
   ];
+  const far = W / 2 + sway, spreadAt = Math.max(40, W * 0.3);
   for (var L = 0; L < layers.length; L++) {
     var la = layers[L];
     for (var hx = 0; hx < W; hx++) {
-      var u = hx + xdrift * la.par + la.off;
+      const away = Math.abs(hx - far);
+      const near = Math.min(1, away / spreadAt);
+      const grow = near * (2 - near);
+      var u = 1.8 * (spreadAt * Math.log(1 + away / spreadAt) - xdrift * la.par) + la.off + (hx < far ? 0 : 130);
       var ridge =
         Math.sin(u * la.freq) * la.amp +
         Math.sin(u * la.freq * 2.3 + 1.7) * la.amp * 0.35;
-      var top = Math.floor(horizon - Math.abs(ridge) * 0.9 - 1);
+      var top = Math.floor(horizon - Math.abs(ridge) * grow * 0.9 - 1);
       if (top < 0) top = 0;
       // silhouette edge is brighter (phosphor rim), body darker
       for (var yy = top; yy < horizon; yy++) {

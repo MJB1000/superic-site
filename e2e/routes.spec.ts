@@ -64,7 +64,12 @@ test("the eye sits on the mountain clear of the hero copy, and looks around", as
   await page.goto("/");
   const eye = page.locator(".ses-summit-eye");
   await expect(eye).toBeVisible();
-  const box = (await eye.boundingBox())!;
+  // It swings with the road, so hold it to the whole width it can reach: 6% of the scene each way.
+  const box = await eye.evaluate((el: HTMLElement) => {
+    const scene = el.parentElement!.getBoundingClientRect();
+    const reach = scene.width * 0.06 + 4;
+    return { x: scene.x + el.offsetLeft - reach, y: scene.y + el.offsetTop, width: el.offsetWidth + reach * 2, height: el.offsetHeight };
+  });
   for (const other of [".ses-hero__name > span", ".ses-hero__promise", ".ses-scene--drive .ses-motion-toggle"]) {
     const rects = await page.locator(other).evaluateAll((els) =>
       els.map((el) => {
@@ -82,6 +87,9 @@ test("the eye sits on the mountain clear of the hero copy, and looks around", as
   }
   const glance = () => eye.locator("g").evaluate((g) => g.getAnimations().length);
   expect(await glance()).toBe(1);
+  const swing = () => eye.evaluate((el: HTMLElement) => el.style.transform);
+  const start = await swing();
+  await expect.poll(swing).not.toBe(start);
   await page.getByRole("button", { name: "Pause all motion" }).click();
   await expect.poll(glance).toBe(0);
 });

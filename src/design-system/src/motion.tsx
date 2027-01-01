@@ -120,21 +120,22 @@ function Scene({ kind, toggle = true, className, children, ...rest }: any) {
 
 /* ---- scenes ---- */
 /** The logo's eye on the drive's mountain. It looks left and right like the logo does, on a loop. */
-function SummitEye() {
-  const ref = React.useRef<HTMLDivElement>(null);
+function SummitEye({ place: ref }: { place: React.RefObject<HTMLDivElement> }) {
   React.useLayoutEffect(() => {
     const scene = ref.current?.parentElement;
     if (!scene) return;
     const place = () => {
       const { width, height } = scene.getBoundingClientRect();
       const at = summitAt(width, height);
-      ref.current!.style.cssText = `left:${at.x}px;top:${at.y}px;width:${summitEye.w * at.scale}px;height:${summitEye.h * at.scale}px`;
+      if (ref.current) Object.assign(ref.current.style, {
+        left: `${at.x}px`, top: `${at.y}px`, width: `${summitEye.w * at.scale}px`, height: `${summitEye.h * at.scale}px`,
+      });
     };
     place();
     const sizes = new ResizeObserver(place);
     sizes.observe(scene);
     return () => sizes.disconnect();
-  }, []);
+  }, [ref]);
   const ink = (name: string) => ({ fill: `var(--${name})` });
   return (
     <div ref={ref} className="ses-summit-eye" aria-hidden="true">
@@ -152,16 +153,19 @@ function SummitEye() {
 
 export function NightDrive({ motion = true, summit = false, ...rest }: any) {
   const ref = React.useRef<HTMLCanvasElement>(null);
+  const eye = React.useRef<HTMLDivElement>(null);
   const on = useMotion() && motion;
   React.useEffect(() => {
     if (!ref.current) return;
-    return runScene(ref.current, nightDrive(ref.current, { summit }), { fps: 24, still: 40, even: false, on });
+    // The scene moves the eye as it draws each frame, so the eye never slips off the mountain.
+    const onSway = (px: number) => { if (eye.current) eye.current.style.transform = `translateX(${px}px)`; };
+    return runScene(ref.current, nightDrive(ref.current, { summit, onSway }), { fps: 24, still: 40, even: false, on });
   }, [on, summit]);
   return (
     <Scene {...rest} kind="drive">
       <canvas ref={ref} aria-hidden="true" />
       <div className="ses-scene__vignette" aria-hidden="true" />
-      {summit && <SummitEye />}
+      {summit && <SummitEye place={eye} />}
       <div className="ses-scene__grille" aria-hidden="true" />
     </Scene>
   );
