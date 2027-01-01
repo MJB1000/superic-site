@@ -4,21 +4,21 @@ import { Helmet } from "react-helmet-async";
 const DEFAULT_OG_IMAGE = "https://supereyesee.com/og-image.png";
 
 interface SEOHeadProps {
+  /** Just the page's name: " | Super Eye See" is added. Leave it out on the homepage. */
   title?: string;
   description?: string;
   ogImage?: string;
   ogType?: string;
-  canonical?: string;
 }
 
+/** Keep the two defaults the same as index.html. */
 export default function SEOHead({
-  title = "Super Eye See | Become an AI Native Super Contributor",
-  description = "One marketer building AI powered brand and growth systems. AI handles the boring work so there's more time for the fun marketing stuff.",
+  title,
+  description = "I'm Matthew, a marketer building AI systems in public. Try the tools, read how they work and copy the workflows.",
   ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
-  canonical,
 }: SEOHeadProps) {
-  const fullTitle = title.includes("Super Eye See") ? title : `${title} — Super Eye See (IC)`;
+  const fullTitle = title ? `${title} | Super Eye See` : "Super Eye See | I build AI systems that do the boring marketing work";
 
   return (
     <Helmet>
@@ -27,13 +27,11 @@ export default function SEOHead({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={ogType} />
-      {canonical && <meta property="og:url" content={canonical} />}
-      {ogImage && <meta property="og:image" content={ogImage} />}
-      {canonical && <link rel="canonical" href={canonical} />}
+      <meta property="og:image" content={ogImage} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
-      {ogImage && <meta name="twitter:image" content={ogImage} />}
+      <meta name="twitter:image" content={ogImage} />
     </Helmet>
   );
 }

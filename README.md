@@ -17,7 +17,7 @@ bun run dev                  # http://localhost:8080
 ```
 
 Without `SIGNUP_SHEET_URL` the site runs normally; signup forms just show
-"Something went wrong" because `/api/subscribe` answers 503.
+"That didn't save" because `/api/subscribe` answers 503.
 
 ## Environment variables
 
@@ -43,10 +43,11 @@ Environment Variables.
 
 | Path | What |
 | --- | --- |
-| `src/pages/` | One file per route. `/` is `Index.tsx` (the 8-bit homepage, CRT effect in `src/lib/crt-drive.js`); the others are lazy-loaded (`src/App.tsx`). |
-| `public/og-image.png`, `favicon.svg` | Link preview image (1200×630) and pixel-road favicon. |
+| `src/pages/` | One file per route. `/` is `Index.tsx` (the 8-bit homepage); the others are lazy-loaded (`src/App.tsx`). |
+| `public/og-image.png`, `favicon.svg` | Link preview image (1200×630) and the logo as the tab icon. |
 | `src/lib/nav.ts` | The four site sections (name, link, and whether each is `hidden`). Numbers follow from the order. Sidebar, mobile menu, homepage and page headers all read from it. |
-| `src/components/` | Site components; `ui/` is shadcn. `RoadBits` (pixel car + road strip) powers the "next exit" signs (`NextExit`), the signup drive-off and the 404. `PageHeader` is the dark pixel banner every inner page starts with; `home/BuildJourney` is the homepage "follow the build" section. |
+| `src/design-system/` | The brand: colours, fonts, logo, icons and every shared component. See its README. |
+| `src/components/` | Site pieces built on the design system: signup form, post cards, article body, page titles. `ui/` is shadcn and currently unused. |
 | `src/lib/projects.ts`, `tools.ts`, `config.ts` | Code-driven content. `HOMEPAGE_BUILD` in `projects.ts` picks the build the homepage leads with. |
 | `src/lib/social.ts` | Reels, and the social links. Adding a reel brings the Reels & training section back; adding a LinkedIn, X or WhatsApp address shows that link. |
 | `src/lib/posts.ts` | Write-ups kept in the code, listed with the Sanity posts. |
@@ -61,11 +62,11 @@ Environment Variables.
 
 ## Newsletter signups
 
-Every form uses `src/components/NewsletterForm.tsx`, which posts
+Every form sends through `src/lib/subscribe.ts`, which posts
 `{ email, source }` to `/api/subscribe`. The function validates the email and
 appends a row to a Google Sheet you own — **Signed up | Email | Form** — via a
-small Google Apps Script web app. `Form` is the `source` (`hero`, `training`,
-`community`, `footer`, `post`, `newsletter`), so you can filter by form. An email
+small Google Apps Script web app. `Form` is the `source` (`hero`,
+`home-newsletter`, `footer`, `post`, `newsletter`), so you can filter by form. An email
 that's already listed isn't added twice, and a hidden honeypot field drops bot
 submissions. No newsletter service and no cost; export the sheet as CSV whenever
 you pick a tool to send newsletters with.

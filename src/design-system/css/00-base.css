@@ -1,0 +1,7 @@
+/* Base: applies wherever the bundle is loaded */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--body-text);font-family:var(--font-sans);font-size:16px;line-height:27px;-webkit-font-smoothing:antialiased}
+[data-theme]{color:var(--body-text)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:var(--size-ring) solid var(--focus);outline-offset:var(--size-ring-offset)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[data-motion="off"] *,[data-motion="off"] *::before,[data-motion="off"] *::after{animation:none!important;transition:none!important}

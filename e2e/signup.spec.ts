@@ -1,14 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** The two homepage forms: the hero and the newsletter section near the bottom. */
+/** The two homepage forms: the hero and the closing panel near the bottom. */
 const homepageForms = [
   { source: "hero", form: (page: Page) => page.locator("form").first(), button: "Stay updated" },
   {
     source: "home-newsletter",
     form: (page: Page) =>
-      page
-        .locator("section", { has: page.getByRole("heading", { name: "Projects and insights you can act on" }) })
-        .locator("form"),
+      page.locator("section", { has: page.getByRole("heading", { name: "Follow the build" }) }).locator("form"),
     button: "Stay updated",
   },
 ];
@@ -29,7 +27,7 @@ test("forms go through /api/subscribe, never straight to Google", async ({ page 
   const response = await responsePromise;
 
   expect(response.status()).toBe(503);
-  await expect(hero.getByRole("alert")).toHaveText(/Something went wrong/);
+  await expect(hero.getByRole("alert")).toHaveText(/It's my end, not your email/);
   expect(directCalls).toEqual([]);
 });
 
